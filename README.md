@@ -1,6 +1,6 @@
 # whois2json (Rust)
 
-[![Version](https://img.shields.io/badge/version-v3.5.0-blue)](#)
+[![Version](https://img.shields.io/badge/version-v3.5.1-blue)](#)
 [![Supported TLDs](https://img.shields.io/badge/TLDs-1353%2F1437-brightgreen)](#capabilities)
 [![License: ISC](https://img.shields.io/badge/license-ISC-lightgrey)](LICENSE)
 
@@ -17,7 +17,7 @@ Part of the 4-language byte-identical **whois2json** client family:
 cargo install --git https://github.com/7c/whois2json-rust
 
 # Or pin a specific release tag:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.5.0
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.5.1
 ```
 
 ## Use as a Library Package
@@ -25,7 +25,7 @@ cargo install --git https://github.com/7c/whois2json-rust --tag v3.5.0
 ```toml
 # Cargo.toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.0" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.1" }
 ```
 
 ```rust

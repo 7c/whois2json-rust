@@ -722,7 +722,7 @@ dependencies = [
 
 [[package]]
 name = "whois2json"
-version = "3.5.0"
+version = "3.5.1"
 dependencies = [
  "chrono",
  "idna",
