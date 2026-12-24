@@ -1,0 +1,33 @@
+# .ac.uk — Jisc / JANET delegated academic sub-registry (whois.ja.net).
+# Routed via rules/overrides.yaml (Nominet RDAP returns 404 for .ac.uk).
+tld: ac.uk
+expectWhoisServer: whois.ja.net
+lineEndings: lf
+detect:
+  - when: { contains: "No such domain" }
+    outcome: free
+  - when:
+      allOf:
+        - { contains: "Domain:" }
+        - { contains: "\t{domain}" }
+    outcome: registered
+  - default: throw
+extract:
+  created:
+    section: { start: "Entry created:", end: "blank" }
+    regex: "^\\s*(.+)"
+    date: en-date
+  updated:
+    section: { start: "Entry updated:", end: "blank" }
+    regex: "^\\s*(.+)"
+    date: en-date
+  expiration:
+    section: { start: "Renewal date:", end: "blank" }
+    regex: "^\\s*(.+)"
+    date: en-date
+  nameservers:
+    section: { start: "Servers:", end: "blank" }
+    transform: [firstToken, lower]
+  registrar:
+    section: { start: "Registered By:", end: "blank" }
+    firstLine: true

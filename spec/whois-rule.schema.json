@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["tld", "detect"],
   "properties": {
-    "tld": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "tld": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
     "expectWhoisServer": { "type": "string", "description": "Throw if the queried server differs." },
     "requireContains": { "type": "array", "items": { "type": "string" }, "description": "Markers that must be present, else throw." },
     "lineEndings": { "enum": ["lf", "crlf"] },

@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://whois2json/spec/overrides.schema.json",
+  "title": "ServerOverrides",
+  "description": "Declarative per-suffix and per-TLD RDAP/WHOIS server overrides (rules/overrides.yaml). Longest matching suffix wins.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overrides"],
+  "properties": {
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "whoisServer": { "type": "string", "minLength": 1 },
+          "rdapServer": { "type": "string", "minLength": 1 },
+          "rule": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

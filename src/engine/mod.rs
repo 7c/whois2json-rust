@@ -31,12 +31,22 @@ impl fmt::Display for WhoisError {
 
 impl std::error::Error for WhoisError {}
 
+/// Declarative per-suffix / delegated sub-registry server override from `rules/overrides.yaml`.
+#[derive(Debug, Clone)]
+pub struct ServerOverride {
+    pub whois_server: Option<String>,
+    pub rdap_server: Option<String>,
+    pub rule: Option<String>,
+    pub note: Option<String>,
+}
+
 /// Compiled rule bundle loaded from `data/rules.generated.json`.
 #[derive(Debug, Clone)]
 pub struct RuleEngine {
     pub status_codes: HashSet<String>,
     pub status_maps: HashMap<String, HashMap<String, String>>,
     pub whois_rules: HashMap<String, Map<String, Value>>,
+    pub overrides: HashMap<String, ServerOverride>,
 }
 
 impl RuleEngine {
@@ -78,11 +88,42 @@ impl RuleEngine {
             }
         }
 
+        let mut overrides = HashMap::new();
+        if let Some(ovs) = root.get("overrides").and_then(|v| v.as_object()) {
+            for (suffix, val) in ovs {
+                if let Some(obj) = val.as_object() {
+                    overrides.insert(
+                        suffix.to_lowercase(),
+                        ServerOverride {
+                            whois_server: obj.get("whoisServer").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                            rdap_server: obj.get("rdapServer").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                            rule: obj.get("rule").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                            note: obj.get("note").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                        },
+                    );
+                }
+            }
+        }
+
         Ok(Self {
             status_codes,
             status_maps,
             whois_rules,
+            overrides,
         })
+    }
+
+    /// Longest-matching suffix override for `domain` (e.g. `ukserp.ac.uk` → `ac.uk`).
+    pub fn find_override(&self, domain: &str) -> Option<&ServerOverride> {
+        let low = domain.trim().trim_end_matches('.').to_lowercase();
+        let labels: Vec<&str> = low.split('.').collect();
+        for i in 1..labels.len() {
+            let suffix = labels[i..].join(".");
+            if let Some(ov) = self.overrides.get(&suffix) {
+                return Some(ov);
+            }
+        }
+        None
     }
 
     /// Load from a file path on disk.
@@ -985,7 +1026,7 @@ fn parse_date_format(v: &str, fmt: &str) -> Result<String, WhoisError> {
                     return Ok(fmt_iso(Utc.from_utc_datetime(&ndt)));
                 }
             }
-            let re2 = cached_re(r"^([0-9]{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\s+([0-9]{4})(?:\s+(?:at\s+)?([0-9]{2}):([0-9]{2}):([0-9]{2}))?");
+            let re2 = cached_re(r"^(?:[A-Za-z]{3,9},?\s+)?([0-9]{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\s+([0-9]{4})(?:\s+(?:at\s+)?([0-9]{2}):([0-9]{2}):([0-9]{2}))?");
             if let Some(caps) = re2.captures(v) {
                 if let Some(mo) = month_index_ci(&caps[2]) {
                     let d = parse_u32(&caps[1], "en-date", v)?;

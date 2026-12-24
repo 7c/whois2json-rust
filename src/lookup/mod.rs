@@ -168,8 +168,23 @@ impl LookupContext {
         p.insert("query".into(), Value::String(query.into()));
         p.insert("kind".into(), Value::String("domain".into()));
         p.insert("host".into(), Value::String(host));
-        p.insert("domain".into(), Value::String(dom));
+        p.insert("domain".into(), Value::String(dom.clone()));
         p.insert("tld".into(), Value::String(tld.clone()));
+        if let Some(ov) = self.engine.find_override(&dom) {
+            if let Some(rdap) = &ov.rdap_server {
+                p.insert("source".into(), Value::String("rdap".into()));
+                p.insert("server".into(), Value::String(rdap.clone()));
+                return p;
+            }
+            if let Some(ws) = &ov.whois_server {
+                let rk = ov.rule.as_deref().unwrap_or(&tld);
+                if self.engine.has_rule(rk) {
+                    p.insert("source".into(), Value::String("whois".into()));
+                    p.insert("server".into(), Value::String(ws.clone()));
+                    return p;
+                }
+            }
+        }
         if let Some(td) = self.tlds.get(&tld) {
             if let Some(rdap) = td.rdap_servers.first() {
                 p.insert("source".into(), Value::String("rdap".into()));
@@ -223,6 +238,48 @@ impl LookupContext {
             .tlds
             .get(&tld)
             .ok_or_else(|| format!("unknown tld: {tld}"))?;
+
+        if let Some(ov) = self.engine.find_override(domain) {
+            let mut ov_rate_limited: Option<&str> = None;
+            if let Some(base) = &ov.rdap_server {
+                match rdap_lookup(domain, base) {
+                    Ok((Some(obj), 200)) => {
+                        let mut r = rdap::map_domain(domain, &tld, base, &obj, &self.engine.status_codes);
+                        r.insert("raw".into(), Value::String(raw_json(&obj)));
+                        return Ok(annotate(r, domain, &tld, base, "rdap"));
+                    }
+                    Ok((obj_opt, 404)) => {
+                        return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, base, "rdap"));
+                    }
+                    Ok((_, 429)) => {
+                        ov_rate_limited = Some(base.as_str());
+                    }
+                    _ => {}
+                }
+            }
+            if let Some(ws) = &ov.whois_server {
+                let rk = ov.rule.as_deref().unwrap_or(&tld);
+                if self.engine.has_rule(rk) {
+                    match whois_lookup(domain, ws).and_then(|raw| {
+                        self.engine.run(domain, rk, ws, &raw).map_err(|e| e.0).map(|mut r| {
+                            r.insert("raw".into(), Value::String(raw));
+                            annotate(r, domain, &tld, ws, "whois")
+                        })
+                    }) {
+                        Ok(r) => return Ok(r),
+                        Err(e) => {
+                            if let Some(base) = ov_rate_limited {
+                                return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+                            }
+                            return Err(e);
+                        }
+                    }
+                }
+            }
+            if let Some(base) = ov_rate_limited {
+                return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+            }
+        }
 
         let mut rdap_rate_limited: Option<&str> = None;
         if let Some(base) = td.rdap_servers.first() {
@@ -509,6 +566,10 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                         continue;
                     }
                     if code == 404 {
+                        let trimmed = body.trim_start().to_ascii_lowercase();
+                        if trimmed.starts_with("<!doctype") || trimmed.starts_with("<html") || trimmed.starts_with("<head") {
+                            return Err(format!("rdap {url}: HTML 404 (server misconfigured)"));
+                        }
                         let obj = serde_json::from_str::<Value>(&body)
                             .ok()
                             .and_then(|v| v.as_object().cloned());
@@ -575,10 +636,13 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                     continue;
                 }
                 if code == 404 {
-                    let obj = resp
-                        .into_string()
+                    let body = resp.into_string().unwrap_or_default();
+                    let trimmed = body.trim_start().to_ascii_lowercase();
+                    if trimmed.starts_with("<!doctype") || trimmed.starts_with("<html") || trimmed.starts_with("<head") {
+                        return Err(format!("rdap {url}: HTML 404 (server misconfigured)"));
+                    }
+                    let obj = serde_json::from_str::<Value>(&body)
                         .ok()
-                        .and_then(|b| serde_json::from_str::<Value>(&b).ok())
                         .and_then(|v| v.as_object().cloned());
                     return Ok((obj, 404));
                 }

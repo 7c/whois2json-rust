@@ -8,12 +8,12 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.8.0" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.9.0" }
 serde_json = "1"
 
 # For offline-only RuleEngine/RDAP-mapper usage with ZERO network/TLS/crypto deps
 # (avoids pulling ureq/rustls/ring into downstream binaries):
-# whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.8.0", default-features = false }
+# whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.9.0", default-features = false }
 ```
 
 > Both `data/rules.generated.json` and `data/tlds.json` are compiled into the crate via `include_str!`, so binaries using this crate require **zero external data files**.

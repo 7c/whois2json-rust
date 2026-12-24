@@ -1,0 +1,73 @@
+# Declarative per-suffix / delegated sub-registry and IANA-synced server overrides.
+# Compiled into data/rules.generated.json ("overrides") and consulted across
+# TypeScript, Go, Rust, and Python BEFORE the parent TLD's default RDAP/WHOIS server.
+#
+# Longest matching suffix wins (e.g. "ac.uk" matches "ukserp.ac.uk" before "uk").
+overrides:
+  # Delegated sub-registries (parent TLD RDAP/WHOIS does not serve these sub-zones)
+  ac.uk:
+    whoisServer: whois.ja.net
+    rule: ac.uk
+    note: "Jisc/JANET operates .ac.uk (whois.ja.net); Nominet RDAP returns 404 for .ac.uk domains."
+
+  # Migrated RDAP endpoints synced with live IANA RDAP bootstrap (ahead of whoisserver-world)
+  click:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  country:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  hiv:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  lifestyle:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  property:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  sexy:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  trust:
+    rdapServer: https://rdap.registry.click/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.registry.click per IANA bootstrap."
+  link:
+    rdapServer: https://rdap.uniregistry.net/rdap/
+    note: "Migrated from rdap.tucowsregistry.net to rdap.uniregistry.net per IANA bootstrap."
+  radio:
+    rdapServer: https://rdap.centralnic.com/radio/
+    note: "Migrated from rdap.nic.radio to rdap.centralnic.com/radio/ per IANA bootstrap."
+  circle:
+    rdapServer: https://rdap.identitydigital.services/rdap/
+    note: "Migrated from rdap.nominet.uk to Identity Digital RDAP per IANA bootstrap."
+  got:
+    rdapServer: https://rdap.identitydigital.services/rdap/
+    note: "Migrated from rdap.nominet.uk to Identity Digital RDAP per IANA bootstrap."
+  jot:
+    rdapServer: https://rdap.identitydigital.services/rdap/
+    note: "Migrated from rdap.nominet.uk to Identity Digital RDAP per IANA bootstrap."
+  safety:
+    rdapServer: https://rdap.identitydigital.services/rdap/
+    note: "Migrated from rdap.nic.safety to Identity Digital RDAP per IANA bootstrap."
+  sina:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated to rdap.ngtld.cn per IANA bootstrap."
+  weibo:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated to rdap.ngtld.cn per IANA bootstrap."
+  xn--55qw42g:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated from rdap.conac.cn to rdap.ngtld.cn per IANA bootstrap."
+  xn--55qx5d:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated from restwhois.ngtld.cn to rdap.ngtld.cn per IANA bootstrap."
+  xn--9krt00a:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated to rdap.ngtld.cn per IANA bootstrap."
+  xn--io0a7i:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated from restwhois.ngtld.cn to rdap.ngtld.cn per IANA bootstrap."
+  xn--zfr164b:
+    rdapServer: https://rdap.ngtld.cn/
+    note: "Migrated from rdap.conac.cn to rdap.ngtld.cn per IANA bootstrap."
