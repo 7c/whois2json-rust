@@ -559,7 +559,7 @@
 | .ieee | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ifm | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ikano | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .il | whois-only | `RF...eq` | `C.XN..` | `D.....` | - |
+| .il | whois-only | `RFV..Eq` | `C.XN..` | `D.....` | - |
 | .im | whois-only | `RF.....` | `..XN..` | `......` | - |
 | .imamat | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .imdb | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1234,7 +1234,7 @@
 | .xn--45br5cyl | whois-only | `rfvpieq` | `cuxnsg` | `dhrw..` | supported (unobserved) |
 | .xn--45brj9c | whois-only | `rfvpieq` | `cuxnsg` | `dhrw..` | supported (unobserved) |
 | .xn--45q11c | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .xn--4dbrk0ce | whois-only | `rf...eq` | `c.xn..` | `d.....` | - |
+| .xn--4dbrk0ce | whois-only | `rfv..eq` | `c.xn..` | `d.....` | - |
 | .xn--4gbrim | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--55qw42g | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--55qx5d | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |

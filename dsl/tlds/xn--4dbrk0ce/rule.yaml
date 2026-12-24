@@ -7,13 +7,15 @@ detect:
     outcome: error
     errorKind: caller
     message: "rate limited"
+  - when: { containsAny: ["marked as disallowed", "Registration for this domain name is not allowed"] }
+    outcome: reserved
   - when: { keyExists: "domain" }
     outcome: registered
   - when: { contains: "No data was found to match the request criteria." }
     outcome: free
   - when: { contains: "By submitting this query, you agree to abide by this policy." }
     outcome: error
-    errorKind: caller
+    errorKind: unknown
     message: "empty response (terms banner only)"
   - default: throw
 extract:
