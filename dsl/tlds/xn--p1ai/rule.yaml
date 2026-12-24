@@ -5,6 +5,10 @@ tld: xn--p1ai
 expectWhoisServer: whois.tcinet.ru
 lineEndings: lf
 detect:
+  - when: { contains: "You have exceeded allowed connection rate" }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
   - when: { containsAny: ['can not be registered', 'blocking:'] }
     outcome: invalid
   - when: { containsAny: ['No entries found'] }

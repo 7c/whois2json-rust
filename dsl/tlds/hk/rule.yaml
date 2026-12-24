@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { matches: "^CMM\\d+" }
     outcome: error
+    errorKind: registry
     message: "registry error / rate limited"
   - when: { contains: "currently not available for registration" }
     outcome: reserved

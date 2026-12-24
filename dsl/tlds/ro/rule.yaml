@@ -5,6 +5,7 @@ expectWhoisServer: whois.rotld.ro
 detect:
   - when: { containsAny: ['Query rate exceeded', 'Too many queries', 'limit exceeded'] }
     outcome: error
+    errorKind: caller
     message: "server error / rate limited"
   - when: { contains: 'No entries found' }
     outcome: free

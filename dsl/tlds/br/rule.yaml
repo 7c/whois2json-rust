@@ -6,6 +6,10 @@ tld: br
 expectWhoisServer: whois.registro.br
 lineEndings: lf
 detect:
+  - when: { containsAny: ["% Query rate limit exceeded", "Query rate limit exceeded"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
   - when: { containsAny: ['not registered', '% No match for', 'No match for {domain}'] }
     outcome: free
   - when: { keyExists: "domain" }

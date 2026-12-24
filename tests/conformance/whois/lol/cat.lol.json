@@ -1,1 +1,1 @@
-{"domain":"cat.lol","whoisServer":"whois.nic.lol","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"server error / rate limited"}}
+{"domain":"cat.lol","whoisServer":"whois.nic.lol","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"rate limited","errorKind":"caller"}}

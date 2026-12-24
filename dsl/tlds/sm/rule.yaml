@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "service temporarily unavailable" }
     outcome: error
+    errorKind: registry
     message: "service temporarily unavailable"
   - when: { contains: "invalid query format" }
     outcome: invalid

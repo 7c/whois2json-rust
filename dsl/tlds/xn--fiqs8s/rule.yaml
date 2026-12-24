@@ -5,6 +5,10 @@ tld: xn--fiqs8s
 expectWhoisServer: whois.cnnic.cn
 lineEndings: crlf
 detect:
+  - when: { contains: "System busy." }
+    outcome: error
+    errorKind: registry
+    message: "server busy"
   - when: { containsAny: ['can not be registered', 'Invalid parameter', 'Out of this registry'] }
     outcome: invalid
   - when: { containsAny: ['No matching record', 'no matching record'] }

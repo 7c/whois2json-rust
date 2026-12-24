@@ -3,6 +3,10 @@ tld: xn--mgberp4a5d4ar
 expectWhoisServer: whois.nic.net.sa
 lineEndings: lf
 detect:
+  - when: { contains: "service is temporarily unavailable" }
+    outcome: error
+    errorKind: registry
+    message: "service temporarily unavailable"
   - when: { contains: "No Match for domain" }
     outcome: free
   - when: { keyExists: "Domain Name" }

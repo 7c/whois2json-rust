@@ -5,6 +5,7 @@ expectWhoisServer: whois.tcinet.ru
 detect:
   - when: { contains: 'You have exceeded allowed connection rate' }
     outcome: error
+    errorKind: caller
     message: "server error / rate limited"
   - when: { contains: 'No entries found' }
     outcome: free

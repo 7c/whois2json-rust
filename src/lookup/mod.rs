@@ -224,6 +224,7 @@ impl LookupContext {
             .get(&tld)
             .ok_or_else(|| format!("unknown tld: {tld}"))?;
 
+        let mut rdap_rate_limited: Option<&str> = None;
         if let Some(base) = td.rdap_servers.first() {
             match rdap_lookup(domain, base) {
                 Ok((Some(obj), 200)) => {
@@ -234,17 +235,33 @@ impl LookupContext {
                 Ok((obj_opt, 404)) => {
                     return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, base, "rdap"));
                 }
+                Ok((_, 429)) => {
+                    rdap_rate_limited = Some(base.as_str());
+                }
                 _ => {} // transient → fall through to WHOIS
             }
         }
 
         if let Some(ws) = td.whois_server.first() {
             if self.engine.has_rule(&tld) {
-                let raw = whois_lookup(domain, ws)?;
-                let mut r = self.engine.run(domain, &tld, ws, &raw).map_err(|e| e.0)?;
-                r.insert("raw".into(), Value::String(raw));
-                return Ok(annotate(r, domain, &tld, ws, "whois"));
+                match whois_lookup(domain, ws).and_then(|raw| {
+                    self.engine.run(domain, &tld, ws, &raw).map_err(|e| e.0).map(|mut r| {
+                        r.insert("raw".into(), Value::String(raw));
+                        annotate(r, domain, &tld, ws, "whois")
+                    })
+                }) {
+                    Ok(r) => return Ok(r),
+                    Err(e) => {
+                        if let Some(base) = rdap_rate_limited {
+                            return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+                        }
+                        return Err(e);
+                    }
+                }
             }
+        }
+        if let Some(base) = rdap_rate_limited {
+            return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
         }
         Err(format!("no RDAP/WHOIS support for: {domain}"))
     }
@@ -256,6 +273,9 @@ impl LookupContext {
             let (obj_opt, code) = rdap_lookup(domain, server)?;
             if code == 404 {
                 return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, server, "rdap"));
+            }
+            if code == 429 {
+                return Ok(annotate(rate_limited_result(), domain, &tld, server, "rdap"));
             }
             if code != 200 {
                 return Err(format!("rdap lookup failed ({code}) for {domain}"));
@@ -378,6 +398,15 @@ fn extract_tld(domain: &str) -> String {
         .to_string()
 }
 
+fn rate_limited_result() -> Map<String, Value> {
+    let mut m = Map::new();
+    m.insert("outcome".into(), Value::String("error".into()));
+    m.insert("error".into(), Value::String("rate limited (HTTP 429)".into()));
+    m.insert("errorKind".into(), Value::String("caller".into()));
+    m.insert("raw".into(), Value::String("{\"status\":429}".into()));
+    m
+}
+
 fn free_result() -> Map<String, Value> {
     let mut m = Map::new();
     m.insert("outcome".into(), Value::String("free".into()));
@@ -465,7 +494,14 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
         for attempt in 0..2 {
             match proxy::proxied_http_get(url, &p, current_timeout(), 5) {
                 Ok((code, body)) => {
-                    if code == 429 || code >= 500 {
+                    if code == 429 {
+                        if attempt == 0 {
+                            std::thread::sleep(Duration::from_secs(1));
+                            continue;
+                        }
+                        return Ok((None, 429));
+                    }
+                    if code >= 500 {
                         last_err = format!("rdap {url}: HTTP {code}");
                         if attempt == 0 {
                             std::thread::sleep(Duration::from_secs(1));
@@ -524,7 +560,14 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                 return Ok((Some(obj), 200));
             }
             Err(ureq::Error::Status(code, resp)) => {
-                if code == 429 || code >= 500 {
+                if code == 429 {
+                    if attempt == 0 {
+                        std::thread::sleep(Duration::from_secs(1));
+                        continue;
+                    }
+                    return Ok((None, 429));
+                }
+                if code >= 500 {
                     last_err = format!("rdap {url}: HTTP {code}");
                     if attempt == 0 {
                         std::thread::sleep(Duration::from_secs(1));

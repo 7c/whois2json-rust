@@ -1,1 +1,1 @@
-{"domain":"derpy.site","whoisServer":"whois.nic.site","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"server error / rate limited"}}
+{"domain":"derpy.site","whoisServer":"whois.nic.site","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"rate limited","errorKind":"caller"}}

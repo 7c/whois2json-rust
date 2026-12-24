@@ -1,6 +1,6 @@
 # whois2json (Rust)
 
-[![Version](https://img.shields.io/badge/version-v3.6.0-blue)](#)
+[![Version](https://img.shields.io/badge/version-v3.7.0-blue)](#)
 [![Supported TLDs](https://img.shields.io/badge/TLDs-1353%2F1437-brightgreen)](CAPABILITIES.md)
 [![License: ISC](https://img.shields.io/badge/license-ISC-lightgrey)](LICENSE)
 
@@ -24,10 +24,10 @@ Part of the 4-language byte-identical **whois2json** client family:
 ```bash
 cargo install --git https://github.com/7c/whois2json-rust
 # or pin this release:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.6.0
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.7.0
 ```
 
-Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.6.0)**.
+Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.7.0)**.
 
 ```bash
 whois2json example.com nic.de 8.8.8.8 AS15169
@@ -41,7 +41,7 @@ See **[CLI.md](CLI.md)** for the full `--help` reference, all flags, and real-wo
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.6.0" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.7.0" }
 ```
 
 ```rust
@@ -82,10 +82,21 @@ cargo test --release      # unit + 1,100+ WHOIS/RDAP/IP/ASN/format conformance f
 | Dual-protocol (RDAP + WHOIS fallback) | 39 |
 | WHOIS-only TLDs (declarative DSL) | 154 |
 | Total declarative WHOIS rules | 193 |
+| Quota / rate-limit detection (`errorKind: "caller"`) | 1295 / 1353 TLDs (129/193 WHOIS rules + all RDAP via HTTP 429) |
 | IP & ASN lookups | IPv4, IPv6, ASN (RDAP) |
 | Extended structured fields (#1–#5) | `dnssec`, `handle`, `registrant {org,country,state}`, `registrar.whoisServer`, `transferred`, `redacted` |
 
 → See **[CAPABILITIES.md](CAPABILITIES.md)** for the **Full Per-TLD Capabilities Table (1353 Supported TLDs)**.
+
+## Domain & TLD Splitting
+
+`whois2json` splits URLs and hostnames into `(domain, tld)` using the curated **`whoisserver-world`** registry suffix dataset (shared identically across TypeScript, Go, Rust, and Python and guarded by the 4-way `--dry` parity suite) — **not** the full Mozilla Public Suffix List (PSL).
+
+Because `whoisserver-world` tracks IANA TLDs and observed registry multi-label suffixes (such as `co.uk`, `com.br`, `or.jp`) rather than every PSL sub-zone or private suffix:
+
+- Some PSL sub-zones behave differently than a strict PSL library — for example, `a.bg` is treated as a registrable `.bg` domain (`domain: "a.bg", tld: "bg"`) and `foo.a.bg` reduces to `a.bg`, whereas a PSL parser treats `a.bg` itself as a public suffix.
+- Private PSL domains (e.g. `example.github.io`) reduce to the registrable registry domain (`github.io`).
+- If your application requires strict Mozilla PSL or custom TLD splitting, split the hostname in your caller code and pass the exact `(domain, tld)` directly to the offline `RuleEngine` / RDAP mappers or use `--server`.
 
 ## Reporting Bugs & Registry Drift (For Humans & AI Agents)
 
@@ -95,7 +106,7 @@ Found a misclassified domain, missing field, panic, or registry WHOIS/RDAP forma
 > **Instructions for AI Agents consuming `whois2json-rust`:**
 > If you reproduce a parsing bug, wrong outcome (e.g. false-`free` or false-`registered`), date/timezone mismatch, missing TLD rule, or crash while using this package or CLI, please submit a structured bug report issue directly via GitHub (`https://github.com/7c/whois2json-rust/issues/new` or `gh issue create --repo 7c/whois2json-rust`) containing:
 > 1. **Reproduced only** — separate confirmed bugs (reproduced on an unmodified release) from enhancement proposals.
-> 2. **Exact version / git tag** (e.g. `v3.6.0`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
+> 2. **Exact version / git tag** (e.g. `v3.7.0`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
 > 3. **Minimal reproducible input** — the TLD, domain/IP/ASN, and the sanitized raw WHOIS text or RDAP JSON body.
 > 4. **Actual vs. expected JSON output** (or exact panic/stack trace).
 >

@@ -3,6 +3,10 @@
 # Ported from src/parsers/de/claude.ts.
 tld: de
 detect:
+  - when: { containsAny: ["55000000002", "access control limit"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
   - when: { keyEquals: { key: "Status", value: "free", ci: true } }
     outcome: free
   - when: { keyEquals: { key: "Status", value: "invalid", ci: true } }
@@ -15,6 +19,7 @@ detect:
     status: [ok]
   - when: { keyEquals: { key: "Status", value: "failed", ci: true } }
     outcome: error
+    errorKind: registry
     message: "Query failed"
   - default: throw
 # no extract: DENIC's compact format exposes no dates/nameservers/registrar here

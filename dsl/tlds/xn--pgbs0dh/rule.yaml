@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { containsAny: ["Authentication failure", "Erreur"] }
     outcome: error
+    errorKind: registry
     message: "server error / authentication failure"
   - when: { contains: "NO OBJECT FOUND!" }
     outcome: free

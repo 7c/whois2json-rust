@@ -1,10 +1,1 @@
-{
-  "domain": "esimplus.mw",
-  "tld": "mw",
-  "whoisServer": "whois.nic.mw",
-  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n\r\n%ERROR:501: internal server error\r\n% \r\n% Query didn't succeed becauseof server-side error. Please try again later.\r\n\r\n\r\n",
-  "expected": {
-    "outcome": "error",
-    "error": "server error"
-  }
-}
+{"domain":"esimplus.mw","tld":"mw","whoisServer":"whois.nic.mw","raw":"% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n\r\n%ERROR:501: internal server error\r\n% \r\n% Query didn't succeed becauseof server-side error. Please try again later.\r\n\r\n\r\n","expected":{"outcome":"error","error":"server error","errorKind":"registry"}}

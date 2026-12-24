@@ -5,6 +5,7 @@ expectWhoisServer: whois.mx
 detect:
   - when: { containsAny: ['Query rate exceeded', 'rate limit', 'Too many'] }
     outcome: error
+    errorKind: caller
     message: "server error / rate limited"
   - when: { containsAny: ['No_Se_Encontro_El_Objeto', 'Object_Not_Found'] }
     outcome: free

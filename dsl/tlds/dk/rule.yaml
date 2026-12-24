@@ -5,6 +5,7 @@ expectWhoisServer: whois.punktum.dk
 detect:
   - when: { containsAny: ['Too many queries', 'rate limit'] }
     outcome: error
+    errorKind: caller
     message: "server error / rate limited"
   - when: { contains: 'No entries found for the selected source' }
     outcome: free

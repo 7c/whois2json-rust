@@ -4,6 +4,10 @@ tld: mg
 expectWhoisServer: whois.nic.mg
 lineEndings: crlf
 detect:
+  - when: { contains: "Server can't process your request" }
+    outcome: error
+    errorKind: registry
+    message: "server error"
   - when: { containsAny: ["The queried object does not exist", "No Object Found", "DOMAIN NOT FOUND"] }
     outcome: free
   - when: { keyExists: "Domain Name" }

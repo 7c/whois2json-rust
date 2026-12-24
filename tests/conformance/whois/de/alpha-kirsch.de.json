@@ -1,1 +1,1 @@
-{"domain":"alpha-kirsch.de","whoisServer":"whois.denic.de","raw":"Domain: alpha-kirsch.de\nStatus: failed\n","expected":{"outcome":"error","error":"Query failed"}}
+{"domain":"alpha-kirsch.de","whoisServer":"whois.denic.de","raw":"Domain: alpha-kirsch.de\nStatus: failed\n","expected":{"outcome":"error","error":"Query failed","errorKind":"registry"}}

@@ -3,6 +3,10 @@ tld: qa
 expectWhoisServer: whois.registry.qa
 lineEndings: lf
 detect:
+  - when: { contains: "Temporary internal failure" }
+    outcome: error
+    errorKind: registry
+    message: "temporary internal failure"
   - when: { containsAny: ["Reserved by QDR", "Reserving by QDR", "reserved for QDR", "Domain Name is not Available"] }
     outcome: reserved
   - when: { contains: "No Data Found" }

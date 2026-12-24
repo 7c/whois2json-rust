@@ -1,1 +1,1 @@
-{"domain":"1hd.pics","whoisServer":"whois.nic.pics","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"server error / rate limited"}}
+{"domain":"1hd.pics","whoisServer":"whois.nic.pics","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"rate limited","errorKind":"caller"}}

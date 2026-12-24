@@ -3,9 +3,14 @@ tld: xn--3e0b707e
 expectWhoisServer: whois.kr
 lineEndings: lf
 detect:
-  - when: { containsAny: ["%%error", "Idle Time Exceeded", "exceeded"] }
+  - when: { containsAny: ["Idle Time Exceeded", "exceeded"] }
     outcome: error
-    message: "server error / rate limited"
+    errorKind: caller
+    message: "rate limited"
+  - when: { contains: "%%error" }
+    outcome: error
+    errorKind: registry
+    message: "server error"
   - when: { contains: "was not found" }
     outcome: free
   - when: { keyExists: "Domain Name" }

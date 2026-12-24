@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { containsAny: ["ERROR:501", "internal server error", "Error fetching WHOIS"] }
     outcome: error
+    errorKind: registry
     message: "server error"
   - when: { containsAny: ["ERROR:101", "no entries found", "No record found"] }
     outcome: free

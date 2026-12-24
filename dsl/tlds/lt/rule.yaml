@@ -3,6 +3,10 @@ tld: lt
 expectWhoisServer: whois.domreg.lt
 lineEndings: lf
 detect:
+  - when: { contains: "Please try again later" }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
   - when: { keyEquals: { key: "Status", value: "available", ci: true } }
     outcome: free
   - when: { keyExists: "Domain" }

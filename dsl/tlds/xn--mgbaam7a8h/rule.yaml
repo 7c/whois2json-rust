@@ -5,9 +5,14 @@ tld: xn--mgbaam7a8h
 expectWhoisServer: whois.aeda.net.ae
 lineEndings: crlf
 detect:
-  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'Access denied or query rate limit', 'WHOIS LIMIT EXCEEDED'] }
+  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'Access denied or query rate limit', 'WHOIS LIMIT EXCEEDED', 'Number of allowed queries exceeded', 'Your request has been rate limited'] }
     outcome: error
-    message: "server error / rate limited"
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ['Unknown error occured', 'Unknown error occurred', 'Server can''t process your request', 'Server is busy now', 'down for maintenance', 'query time out'] }
+    outcome: error
+    errorKind: registry
+    message: "server error"
   - when: { containsAny: ['No Data Found', 'DOMAIN NOT FOUND', 'NOT FOUND'] }
     outcome: free
   - when: { keyExists: "Domain Name" }

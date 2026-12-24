@@ -3,6 +3,10 @@ tld: rs
 expectWhoisServer: whois.rnids.rs
 lineEndings: lf
 detect:
+  - when: { containsAny: ["%ERROR:504", "Service unavailable"] }
+    outcome: error
+    errorKind: registry
+    message: "service unavailable"
   - when: { contains: "ERROR:102" }
     outcome: invalid
   - when: { contains: "ERROR:103" }

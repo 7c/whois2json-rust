@@ -3,6 +3,14 @@ tld: io
 expectWhoisServer: whois.nic.io
 lineEndings: crlf
 detect:
+  - when: { containsAny: ["Query rate exceeded", "Query limit exceeded", "WHOIS LIMIT EXCEEDED", "Number of allowed queries exceeded"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ["Unknown error occured", "Unknown error occurred", "Server is busy now"] }
+    outcome: error
+    errorKind: registry
+    message: "server error"
   - when: { contains: 'Malformed request.' }
     outcome: invalid
   - when: { contains: 'protected by the Identity Digital Domain Homograph Protection policy' }
@@ -16,6 +24,7 @@ detect:
   - when: { keyExists: "Domain Name" }
     outcome: registered
   - default: error
+    errorKind: unknown
     message: "Unrecognized whois response format"
 extract:
   handle:      { kv: "Registry Domain ID" }

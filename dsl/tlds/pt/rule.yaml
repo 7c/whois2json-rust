@@ -3,6 +3,10 @@ tld: pt
 expectWhoisServer: whois.dns.pt
 lineEndings: lf
 detect:
+  - when: { contains: "Error! Try again" }
+    outcome: error
+    errorKind: registry
+    message: "transient error"
   - when: { contains: "No Match" }
     outcome: free
   - when: { keyExists: "Domain" }

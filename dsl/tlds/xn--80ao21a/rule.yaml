@@ -3,6 +3,10 @@ tld: xn--80ao21a
 expectWhoisServer: whois.nic.kz
 lineEndings: lf
 detect:
+  - when: { contains: "Service unavailable, please try again later" }
+    outcome: error
+    errorKind: registry
+    message: "service unavailable"
   - when: { contains: "Nothing found for this query." }
     outcome: free
   - when: { keyExists: "Domain Name............" }

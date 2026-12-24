@@ -1,1 +1,1 @@
-{"domain":"idns.space","whoisServer":"whois.nic.space","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"server error / rate limited"}}
+{"domain":"idns.space","whoisServer":"whois.nic.space","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"rate limited","errorKind":"caller"}}

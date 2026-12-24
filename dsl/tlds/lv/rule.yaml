@@ -3,6 +3,10 @@ tld: lv
 expectWhoisServer: whois.nic.lv
 lineEndings: lf
 detect:
+  - when: { containsAny: ["query_limit_error", "Daily whois request limit"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
   - when: { keyEquals: { key: "Status", value: "free", ci: true } }
     outcome: free
   - when: { keyEquals: { key: "Status", value: "unavailable", ci: true } }

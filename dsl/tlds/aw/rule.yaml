@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "ratelimit exceeded" }
     outcome: error
+    errorKind: caller
     message: "rate limited"
   - when: { contains: " is free" }
     outcome: free

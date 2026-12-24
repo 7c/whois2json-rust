@@ -1,10 +1,1 @@
-{
-  "domain": "33112.sm",
-  "tld": "sm",
-  "whoisServer": "whois.nic.sm",
-  "raw": "% Error: service temporarily unavailable\r\n",
-  "expected": {
-    "outcome": "error",
-    "error": "service temporarily unavailable"
-  }
-}
+{"domain":"33112.sm","tld":"sm","whoisServer":"whois.nic.sm","raw":"% Error: service temporarily unavailable\r\n","expected":{"outcome":"error","error":"service temporarily unavailable","errorKind":"registry"}}

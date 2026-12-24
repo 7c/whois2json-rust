@@ -3,9 +3,14 @@ tld: icu
 expectWhoisServer: whois.nic.icu
 lineEndings: crlf
 detect:
-  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'Access denied or query rate limit', 'WHOIS LIMIT EXCEEDED', 'Number of allowed queries exceeded', 'Unknown error occured', 'Unknown error occurred', 'Server can''t process your request', 'Server is busy now'] }
+  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'Access denied or query rate limit', 'WHOIS LIMIT EXCEEDED', 'Number of allowed queries exceeded', 'Your request has been rate limited'] }
     outcome: error
-    message: "server error / rate limited"
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ['Unknown error occured', 'Unknown error occurred', 'Server can''t process your request', 'Server is busy now', 'down for maintenance', 'query time out'] }
+    outcome: error
+    errorKind: registry
+    message: "server error"
   - when: { containsAny: ['is not valid!', 'violates registry policy'] }
     outcome: invalid
   - when: { containsAny: ['reserved by the registry', 'has been reserved', 'Reserved Domain Name', 'is not available for registration', 'GlobalBlock', 'This name is reserved', 'Reserved by Registry', 'Prohibited String', 'is withheld', 'usage restrictions', 'administrative bundle'] }

@@ -1,10 +1,1 @@
-{
-  "domain": "moviebox.bh",
-  "tld": "bh",
-  "whoisServer": "whois.nic.bh",
-  "raw": "Query rate exceeded, please try again later.\r\n",
-  "expected": {
-    "outcome": "error",
-    "error": "server error / rate limited"
-  }
-}
+{"domain":"moviebox.bh","tld":"bh","whoisServer":"whois.nic.bh","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"rate limited","errorKind":"caller"}}

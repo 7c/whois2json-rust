@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "An error occurred" }
     outcome: error
+    errorKind: registry
     message: "server error"
   - when: { contains: "Domain not found" }
     outcome: free

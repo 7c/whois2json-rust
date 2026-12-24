@@ -1,6 +1,6 @@
 [package]
 name = "whois2json"
-version = "3.6.0"
+version = "3.7.0"
 edition = "2021"
 license = "ISC"
 repository = "https://github.com/7c/whois2json-rust"

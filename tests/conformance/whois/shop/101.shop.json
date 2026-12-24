@@ -1,1 +1,1 @@
-{"domain":"101.shop","whoisServer":"whois.nic.shop","raw":"Server is busy now, please try again later.\n\n","expected":{"outcome":"error","error":"Server is busy"}}
+{"domain":"101.shop","whoisServer":"whois.nic.shop","raw":"Server is busy now, please try again later.\n\n","expected":{"outcome":"error","error":"Server is busy","errorKind":"registry"}}

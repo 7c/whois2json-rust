@@ -3,6 +3,10 @@ tld: jp
 expectWhoisServer: whois.jprs.jp
 lineEndings: lf
 detect:
+  - when: { contains: "Server busy." }
+    outcome: error
+    errorKind: registry
+    message: "server busy"
   - when: { contains: "No match!!" }
     outcome: free
   - when: { matches: "\\[(?:Domain Name|ドメイン名)\\]" }
