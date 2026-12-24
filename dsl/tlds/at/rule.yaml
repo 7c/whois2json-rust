@@ -14,7 +14,7 @@ detect:
     message: "transient registry error"
   - when: { contains: "% nothing found" }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:

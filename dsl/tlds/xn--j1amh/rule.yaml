@@ -5,7 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "No match for domain" }
     outcome: free
-  - when: { keyExists: "Domain Name (PUNYCODE)" }
+  - when: { keyMatchesDomain: "Domain Name (PUNYCODE)" }
     outcome: registered
   - default: throw
 extract:

@@ -7,7 +7,7 @@ lineEndings: lf
 detect:
   - when: { contains: "syntax error" }
     outcome: invalid
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - when: { contains: "NO OBJECT FOUND!" }
     outcome: free

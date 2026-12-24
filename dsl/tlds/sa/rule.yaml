@@ -9,7 +9,7 @@ detect:
     message: "service temporarily unavailable"
   - when: { contains: "No Match for domain" }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: throw
 extract:

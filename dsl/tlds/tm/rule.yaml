@@ -5,7 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "is available for purchase" }
     outcome: free
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - when: { contains: "Domain reserved" }
     outcome: reserved

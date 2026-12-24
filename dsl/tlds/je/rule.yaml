@@ -8,6 +8,7 @@ detect:
   - when:
       allOf:
         - { contains: "Domain:" }
+        - { contains: " {domain}\n" }
         - { contains: "Domain Status:" }
     outcome: registered
   - default: throw

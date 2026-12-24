@@ -498,6 +498,38 @@ fn detect(rule: &Map<String, Value>, raw: &str, domain: &str) -> Result<Detected
     Err(WhoisError::new("unrecognized WHOIS format"))
 }
 
+fn domain_value_matches(actual_raw: &str, domain: &str) -> bool {
+    let Some(tok) = actual_raw.split_whitespace().next() else {
+        return false;
+    };
+    let a = tok.trim_matches('.').to_lowercase();
+    let d = domain.trim().trim_end_matches('.').to_lowercase();
+    if a.is_empty() || d.is_empty() {
+        return false;
+    }
+    if a == d {
+        return true;
+    }
+    let a_labels: Vec<&str> = a.split('.').collect();
+    let d_labels: Vec<&str> = d.split('.').collect();
+    if a_labels.len() != d_labels.len() || a_labels.len() < 2 {
+        return false;
+    }
+    for (al, dl) in a_labels.iter().zip(d_labels.iter()) {
+        if al == dl {
+            continue;
+        }
+        if !al.is_ascii() && dl.starts_with("xn--") {
+            continue;
+        }
+        if !dl.is_ascii() && al.starts_with("xn--") {
+            continue;
+        }
+        return false;
+    }
+    true
+}
+
 fn eval_pred(p: &Map<String, Value>, raw: &str, domain: &str) -> bool {
     let sub = |s: &str| s.replace("{domain}", domain);
     if let Some(v) = p.get("contains").and_then(|x| x.as_str()) {
@@ -515,6 +547,11 @@ fn eval_pred(p: &Map<String, Value>, raw: &str, domain: &str) -> bool {
     }
     if let Some(k) = p.get("keyExists").and_then(|x| x.as_str()) {
         return kv(raw, k).is_some();
+    }
+    if let Some(k) = p.get("keyMatchesDomain").and_then(|x| x.as_str()) {
+        return kv(raw, k)
+            .map(|actual| domain_value_matches(&actual, domain))
+            .unwrap_or(false);
     }
     if let Some(ke) = p.get("keyEquals").and_then(|x| x.as_object()) {
         let k = ke.get("key").and_then(|v| v.as_str()).unwrap_or("");

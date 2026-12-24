@@ -13,7 +13,7 @@ detect:
     outcome: reserved
   - when: { contains: "registration status: invalid" }
     outcome: invalid
-  - when: { keyExists: "DOMAIN NAME" }
+  - when: { keyMatchesDomain: "DOMAIN NAME" }
     outcome: registered
   - default: throw
 extract:

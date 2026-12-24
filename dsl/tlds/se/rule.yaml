@@ -3,7 +3,7 @@
 tld: se
 expectWhoisServer: whois.iis.se
 detect:
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - when: { contains: 'not found.' }
     outcome: free

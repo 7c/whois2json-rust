@@ -9,7 +9,7 @@ detect:
     message: "server error"
   - when: { containsAny: ["ERROR:101", "no entries found", "No record found"] }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:

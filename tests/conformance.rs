@@ -247,6 +247,31 @@ fn test_no_rule_guesses_on_garbage_or_panics_on_unicode_dates() {
         );
     }
 
+    // A3: WHOIS answer for a different domain must never be classified as registered.
+    let a3_mismatches = [
+        ("a.ac", "ac", "whois.nic.ac", "Domain Name: b.ac\r\nCreation Date: 2020-01-01T00:00:00Z\r\nRegistry Expiry Date: 2027-01-01T00:00:00Z\r\n"),
+        ("a.de", "de", "whois.denic.de", "Domain: b.de\nStatus: connect\n"),
+        ("a.tr", "tr", "whois.trabis.gov.tr", "** Domain Name: b.tr\r\nCreated on..............: 2020-Jan-01.\r\n"),
+        ("a.jp", "jp", "whois.jprs.jp", "[Domain Name]                   B.JP\n"),
+        ("a.cl", "cl", "whois.nic.cl", "Domain name: b.cl\nCreation date: 2020-01-01 00:00:00 CLST\n"),
+        ("a.gg", "gg", "whois.gg", "Domain:\n     b.gg\n\nDomain Status:\n     Active\n"),
+        ("a.kg", "kg", "whois.kg", "Domain B.KG (ACTIVE)\n"),
+        ("other.xn--90a3ac", "xn--90a3ac", "whois.rnids.rs", "Domain name: 656.срб\n"),
+    ];
+    for (dom, tld, srv, raw) in a3_mismatches {
+        if let Ok(res) = eng.run(dom, tld, srv, raw) {
+            assert_ne!(
+                res.get("outcome").and_then(|v| v.as_str()),
+                Some("registered"),
+                "A3 regression: {dom} matched wrong domain response: {res:?}"
+            );
+        }
+    }
+    let idn = eng
+        .run("656.xn--90a3ac", "xn--90a3ac", "whois.rnids.rs", "Domain name: 656.срб\n")
+        .expect("IDN echo");
+    assert_eq!(idn.get("outcome").and_then(|v| v.as_str()), Some("registered"));
+
     // A4: RDAP 404 GlobalBlock detection.
     let blocked: Map<String, Value> = serde_json::from_str(
         r#"{"errorCode":404,"notices":[{"title":"Blocked Domain","description":["This name has been blocked by a GlobalBlock service."]}]}"#,

@@ -9,7 +9,7 @@ detect:
     message: "rate limited"
   - when: { contains: "No such domain" }
     outcome: free
-  - when: { keyExists: "domainname" }
+  - when: { keyMatchesDomain: "domainname" }
     outcome: registered
   - default: throw
 extract:

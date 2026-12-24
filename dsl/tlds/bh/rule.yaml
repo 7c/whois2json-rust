@@ -19,7 +19,7 @@ detect:
     outcome: premium
   - when: { containsAny: ['DOMAIN NOT FOUND', 'No Data Found', 'No match for', 'Domain not found', 'No Object Found', 'This query returned 0 objects', 'Status: AVAILABLE', 'The queried object does not exist', 'is available for registration', 'NOT FOUND', 'not found.', 'Not found:'] }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: throw
 extract:

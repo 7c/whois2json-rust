@@ -5,7 +5,7 @@ lineEndings: lf
 detect:
   - when: { contains: "This query returned 0 objects" }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:

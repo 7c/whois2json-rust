@@ -9,7 +9,7 @@ detect:
     outcome: invalid
   - when: { contains: "is reserved and cannot be registered" }
     outcome: reserved
-  - when: { keyExists: "Domain name" }
+  - when: { keyMatchesDomain: "Domain name" }
     outcome: registered
   - default: throw
 extract:

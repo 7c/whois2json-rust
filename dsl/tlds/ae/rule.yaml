@@ -15,7 +15,7 @@ detect:
     message: "server error"
   - when: { containsAny: ['No Data Found', 'DOMAIN NOT FOUND', 'NOT FOUND'] }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: throw
 extract:

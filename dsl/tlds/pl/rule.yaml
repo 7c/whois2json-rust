@@ -13,7 +13,7 @@ detect:
     outcome: invalid
   - when: { contains: 'No information available' }
     outcome: free
-  - when: { keyExists: "DOMAIN NAME" }
+  - when: { keyMatchesDomain: "DOMAIN NAME" }
     outcome: registered
   - default: throw
 extract:

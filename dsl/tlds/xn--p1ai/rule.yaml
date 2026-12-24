@@ -13,7 +13,7 @@ detect:
     outcome: invalid
   - when: { containsAny: ['No entries found'] }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:

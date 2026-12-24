@@ -10,7 +10,7 @@ detect:
   - when:
       allOf:
         - { contains: "Domain:" }
-        - { keyExists: "name" }
+        - { keyMatchesDomain: "name" }
     outcome: registered
   - default: throw
 extract:

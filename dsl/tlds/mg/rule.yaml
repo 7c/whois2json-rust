@@ -10,7 +10,7 @@ detect:
     message: "server error"
   - when: { containsAny: ["The queried object does not exist", "No Object Found", "DOMAIN NOT FOUND"] }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: throw
 extract:

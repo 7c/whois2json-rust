@@ -21,7 +21,7 @@ detect:
     outcome: premium
   - when: { contains: 'Domain not found.' }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: error
     errorKind: unknown

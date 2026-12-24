@@ -11,7 +11,7 @@ detect:
     outcome: invalid
   - when: { contains: "ERROR:103" }
     outcome: free
-  - when: { keyExists: "Domain name" }
+  - when: { keyMatchesDomain: "Domain name" }
     outcome: registered
   - default: throw
 extract:

@@ -3,7 +3,7 @@ tld: bo
 expectWhoisServer: whois.nic.bo
 lineEndings: lf
 detect:
-  - when: { keyExists: "Dominio" }
+  - when: { keyMatchesDomain: "Dominio" }
     outcome: registered
   - when: { containsAny: ["DOMINIO NO REGISTRADO", "solo acepta consultas con dominios .bo"] }
     outcome: free

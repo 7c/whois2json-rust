@@ -3,7 +3,7 @@
 tld: dk
 expectWhoisServer: whois.punktum.dk
 detect:
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - when: { contains: 'No entries found for the selected source' }
     outcome: free

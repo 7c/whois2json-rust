@@ -11,9 +11,9 @@ detect:
     outcome: free
   - when:
       anyOf:
-        - { keyExists: "Registrant name" }
-        - { keyExists: "Domain name" }
-        - { keyExists: "Registrar name" }
+        - { keyMatchesDomain: "Domain name" }
+        - allOf: [{ keyExists: "Registrant name" }, { contains: "d={domain}" }]
+        - allOf: [{ keyExists: "Registrar name" }, { contains: "d={domain}" }]
     outcome: registered
   - default: throw
 extract:

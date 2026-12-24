@@ -9,7 +9,7 @@ detect:
     message: "service unavailable"
   - when: { contains: "Nothing found for this query." }
     outcome: free
-  - when: { keyExists: "Domain Name............" }
+  - when: { keyMatchesDomain: "Domain Name............" }
     outcome: registered
   - default: throw
 extract:

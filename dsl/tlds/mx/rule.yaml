@@ -3,7 +3,7 @@
 tld: mx
 expectWhoisServer: whois.mx
 detect:
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - when: { containsAny: ['No_Se_Encontro_El_Objeto', 'Object_Not_Found'] }
     outcome: free

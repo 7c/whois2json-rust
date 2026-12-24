@@ -3,7 +3,7 @@
 tld: sk
 expectWhoisServer: whois.sk-nic.sk
 detect:
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - when: { contains: 'Domain not found.' }
     outcome: free

@@ -12,7 +12,7 @@ detect:
     message: "rate limited"
   - when: { containsAny: ['not registered', '% No match for', 'No match for {domain}'] }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:

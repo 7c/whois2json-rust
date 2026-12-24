@@ -9,7 +9,7 @@ detect:
     outcome: reserved
   - when: { contains: "No match" }
     outcome: free
-  - when: { keyExists: "Domain name" }
+  - when: { keyMatchesDomain: "Domain name" }
     outcome: registered
   - default: throw
 extract:

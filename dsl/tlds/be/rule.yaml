@@ -11,7 +11,7 @@ detect:
     outcome: free
   - when: { keyEquals: { key: "Status", value: "NOT ALLOWED", ci: true } }
     outcome: invalid
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - default: throw
 extract:

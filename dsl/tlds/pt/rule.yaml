@@ -9,7 +9,7 @@ detect:
     message: "transient error"
   - when: { contains: "No Match" }
     outcome: free
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - default: throw
 extract:

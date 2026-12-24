@@ -9,7 +9,7 @@ detect:
     message: "rate limited"
   - when: { keyEquals: { key: "Status", value: "available", ci: true } }
     outcome: free
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - default: throw
 extract:

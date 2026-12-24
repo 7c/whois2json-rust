@@ -3,7 +3,7 @@
 tld: ro
 expectWhoisServer: whois.rotld.ro
 detect:
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - when: { contains: 'No entries found' }
     outcome: free

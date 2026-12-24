@@ -9,7 +9,7 @@ detect:
     message: "rate limited"
   - when: { containsAny: ["marked as disallowed", "Registration for this domain name is not allowed"] }
     outcome: reserved
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - when: { contains: "No data was found to match the request criteria." }
     outcome: free

@@ -14,7 +14,7 @@ detect:
     outcome: invalid
   - when: { containsAny: ['No match found', 'not found', 'available for registration'] }
     outcome: free
-  - when: { contains: '** Domain Name:' }
+  - when: { keyMatchesDomain: '** Domain Name' }
     outcome: registered
   - default: throw
 extract:

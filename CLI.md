@@ -9,10 +9,10 @@
 cargo install --git https://github.com/7c/whois2json-rust
 
 # Or pin a specific release tag:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.7.2
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.8.0
 ```
 
-Prebuilt native binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, `darwin-amd64`, `windows-amd64` + `SHA256SUMS.txt`) are also attached to **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.7.2)**.
+Prebuilt native binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, `darwin-amd64`, `windows-amd64` + `SHA256SUMS.txt`) are also attached to **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.8.0)**.
 
 ## Complete `--help` Output
 

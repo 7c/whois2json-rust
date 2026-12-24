@@ -9,7 +9,7 @@ detect:
     message: "server error / authentication failure"
   - when: { contains: "NO OBJECT FOUND!" }
     outcome: free
-  - when: { keyExists: "Domain name........." }
+  - when: { keyMatchesDomain: "Domain name........." }
     outcome: registered
   - default: throw
 extract:

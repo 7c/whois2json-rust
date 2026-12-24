@@ -11,10 +11,10 @@ detect:
     outcome: free
   - when: { keyEquals: { key: "Status", value: "invalid", ci: true } }
     outcome: invalid
-  - when: { keyEquals: { key: "Status", value: "redemptionPeriod", ci: true } }
+  - when: { allOf: [{ keyMatchesDomain: "Domain" }, { keyEquals: { key: "Status", value: "redemptionPeriod", ci: true } }] }
     outcome: registered
     status: [redemptionPeriod]
-  - when: { keyEquals: { key: "Status", value: "connect", ci: true } }
+  - when: { allOf: [{ keyMatchesDomain: "Domain" }, { keyEquals: { key: "Status", value: "connect", ci: true } }] }
     outcome: registered
     status: [ok]
   - when: { keyEquals: { key: "Status", value: "failed", ci: true } }

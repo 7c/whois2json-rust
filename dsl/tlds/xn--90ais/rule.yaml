@@ -11,7 +11,7 @@ detect:
     outcome: reserved
   - when: { contains: "object pending auction" }
     outcome: premium
-  - when: { keyExists: "Domain name" }
+  - when: { keyMatchesDomain: "Domain name" }
     outcome: registered
   - default: throw
 extract:

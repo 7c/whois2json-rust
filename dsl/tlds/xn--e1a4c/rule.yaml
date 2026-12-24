@@ -13,7 +13,7 @@ detect:
     outcome: invalid
   - when: { containsAny: ['Status: AVAILABLE'] }   # EURid returns Domain:+Status: AVAILABLE for free names
     outcome: free
-  - when: { keyExists: "Domain" }
+  - when: { keyMatchesDomain: "Domain" }
     outcome: registered
   - default: throw
 extract:

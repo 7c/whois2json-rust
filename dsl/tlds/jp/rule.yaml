@@ -9,7 +9,10 @@ detect:
     message: "server busy"
   - when: { contains: "No match!!" }
     outcome: free
-  - when: { matches: "\\[(?:Domain Name|ドメイン名)\\]" }
+  - when:
+      allOf:
+        - { matches: "\\[(?:Domain Name|ドメイン名)\\]" }
+        - { contains: " {domain}" }
     outcome: registered
   - default: throw
 extract:

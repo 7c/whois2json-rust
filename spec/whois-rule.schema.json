@@ -36,6 +36,7 @@
         "containsAny": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "matches": { "type": "string" },
         "keyExists": { "type": "string" },
+        "keyMatchesDomain": { "type": "string", "description": "True when KV key exists and its normalized domain token matches the queried {domain} (supports Unicode↔punycode IDN echoes)." },
         "keyEquals": {
           "type": "object",
           "additionalProperties": false,

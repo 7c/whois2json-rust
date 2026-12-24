@@ -11,7 +11,7 @@ detect:
     outcome: reserved
   - when: { contains: "No Data Found" }
     outcome: free
-  - when: { keyExists: "Domain Name" }
+  - when: { keyMatchesDomain: "Domain Name" }
     outcome: registered
   - default: throw
 extract:

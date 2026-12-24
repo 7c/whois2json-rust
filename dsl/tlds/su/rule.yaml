@@ -9,7 +9,7 @@ detect:
     message: "server error / rate limited"
   - when: { contains: 'No entries found' }
     outcome: free
-  - when: { keyExists: "domain" }
+  - when: { keyMatchesDomain: "domain" }
     outcome: registered
   - default: throw
 extract:
