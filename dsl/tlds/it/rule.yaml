@@ -8,12 +8,15 @@ lineEndings: lf
 detect:
   - when: { containsAny: ['Service temporarily unavailable'] }
     outcome: error
+    errorKind: registry
     message: "service temporarily unavailable"
+  - when: { keyEquals: { key: "Status", value: "UNASSIGNABLE", ci: true } }
+    outcome: reserved
   - when: { keyEquals: { key: "Status", value: "AVAILABLE" } }
     outcome: free
   - when: { keyExists: "Domain" }
     outcome: registered
-  - default: free
+  - default: throw
 extract:
   dnssec:      { kv: "DNSSEC" }
   created:     { kv: "Created", date: ymdhms }

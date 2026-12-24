@@ -6,11 +6,11 @@ tld: br
 expectWhoisServer: whois.registro.br
 lineEndings: lf
 detect:
-  - when: { contains: 'not registered' }   # "status: not registered" → available
+  - when: { containsAny: ['not registered', '% No match for', 'No match for {domain}'] }
     outcome: free
   - when: { keyExists: "domain" }
     outcome: registered
-  - default: free                            # bare copyright header = available
+  - default: throw
 extract:
   created:     { kv: "created", date: ymd-compact }
   updated:     { kv: "changed", date: ymd-compact }

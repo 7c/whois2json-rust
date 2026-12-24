@@ -1,0 +1,30 @@
+# .mg — NIC-MG Madagascar WHOIS (whois.nic.mg).
+# Standard ICANN/CoCCA key-value WHOIS format; pairs with http://rdap.nic.mg/.
+tld: mg
+expectWhoisServer: whois.nic.mg
+lineEndings: crlf
+detect:
+  - when: { containsAny: ["The queried object does not exist", "No Object Found", "DOMAIN NOT FOUND"] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Registry Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Updated Date", date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar IANA ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }
+    whoisServer: { kv: "Registrar WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

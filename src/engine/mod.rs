@@ -9,7 +9,7 @@ use std::fs;
 use std::path::Path;
 use std::sync::{Mutex, OnceLock};
 
-use chrono::{DateTime, Duration, NaiveDate, NaiveDateTime, TimeZone, Utc};
+use chrono::{DateTime, Duration, NaiveDate, TimeZone, Utc};
 use regex::Regex;
 use serde_json::{Map, Value};
 
@@ -140,6 +140,9 @@ impl RuleEngine {
                     det.message
                 };
                 out.insert("error".into(), Value::String(msg));
+                if let Some(kind) = det.error_kind {
+                    out.insert("errorKind".into(), Value::String(kind));
+                }
                 Ok(out)
             }
             "registered" => self.build_registered(rule, raw, det.fixed_status),
@@ -440,6 +443,7 @@ impl RuleEngine {
 struct Detected {
     outcome: String,
     message: String,
+    error_kind: Option<String>,
     fixed_status: Option<Vec<String>>,
 }
 
@@ -462,6 +466,10 @@ fn detect(rule: &Map<String, Value>, raw: &str, domain: &str) -> Result<Detected
                     .and_then(|v| v.as_str())
                     .unwrap_or("")
                     .to_string(),
+                error_kind: step
+                    .get("errorKind")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string()),
                 fixed_status: opt_str_vec(step.get("status")),
             });
         }
@@ -478,6 +486,10 @@ fn detect(rule: &Map<String, Value>, raw: &str, domain: &str) -> Result<Detected
                         .and_then(|v| v.as_str())
                         .unwrap_or("")
                         .to_string(),
+                    error_kind: step
+                        .get("errorKind")
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.to_string()),
                     fixed_status: opt_str_vec(step.get("status")),
                 });
             }
@@ -604,12 +616,19 @@ fn apply_transforms(v: &str, ts: &[String]) -> String {
 }
 
 fn date_value(raw: &str, spec: &Map<String, Value>) -> Option<String> {
+    let scoped: String;
+    let scope: &str = if let Some(sec) = spec.get("section").and_then(|v| v.as_object()) {
+        scoped = section_lines(raw, sec).join("\n");
+        &scoped
+    } else {
+        raw
+    };
     if let Some(k) = spec.get("kv").and_then(|v| v.as_str()) {
-        return kv(raw, k);
+        return kv(scope, k);
     }
     if let Some(pat) = spec.get("regex").and_then(|v| v.as_str()) {
         let re = cached_re(&format!("(?im){pat}"));
-        let caps = re.captures(raw)?;
+        let caps = re.captures(scope)?;
         let v = caps.get(1)?.as_str().trim();
         if !v.is_empty() {
             return Some(v.to_string());
@@ -704,51 +723,102 @@ fn fmt_iso(dt: DateTime<Utc>) -> String {
 
 fn month_index_ci(s: &str) -> Option<u32> {
     match s.to_ascii_lowercase().as_str() {
-        "jan" => Some(1),
-        "feb" => Some(2),
-        "mar" => Some(3),
-        "apr" => Some(4),
+        "jan" | "january" => Some(1),
+        "feb" | "february" => Some(2),
+        "mar" | "march" => Some(3),
+        "apr" | "april" => Some(4),
         "may" => Some(5),
-        "jun" => Some(6),
-        "jul" => Some(7),
-        "aug" => Some(8),
-        "sep" => Some(9),
-        "oct" => Some(10),
-        "nov" => Some(11),
-        "dec" => Some(12),
+        "jun" | "june" => Some(6),
+        "jul" | "july" => Some(7),
+        "aug" | "august" => Some(8),
+        "sep" | "sept" | "september" => Some(9),
+        "oct" | "october" => Some(10),
+        "nov" | "november" => Some(11),
+        "dec" | "december" => Some(12),
         _ => None,
+    }
+}
+
+fn trailing_tz_minutes(tail: &str) -> i64 {
+    if tail.is_empty() {
+        return 0;
+    }
+    if let Some(c) = cached_re(r"(?i)(?:GMT|UTC)\s*([+-])([0-9]{1,2})(?::([0-9]{2}))?").captures(tail) {
+        let sign: i64 = if &c[1] == "-" { -1 } else { 1 };
+        let h: i64 = c[2].parse().unwrap_or(0);
+        let m: i64 = c.get(3).and_then(|x| x.as_str().parse().ok()).unwrap_or(0);
+        return sign * (h * 60 + m);
+    }
+    if let Some(c) = cached_re(r"([+-])([0-9]{2}):?([0-9]{2})\b").captures(tail) {
+        let sign: i64 = if &c[1] == "-" { -1 } else { 1 };
+        let h: i64 = c[2].parse().unwrap_or(0);
+        let m: i64 = c[3].parse().unwrap_or(0);
+        return sign * (h * 60 + m);
+    }
+    if let Some(c) = cached_re(r"(?i)\b(JST|KST|CLST|CLT|EEST|EET|CEST|CET|BRT|MSK|IST)\b").captures(tail) {
+        return match c[1].to_ascii_uppercase().as_str() {
+            "JST" | "KST" => 540,
+            "CLST" | "BRT" => -180,
+            "CLT" => -240,
+            "EEST" | "MSK" => 180,
+            "EET" | "CEST" => 120,
+            "CET" => 60,
+            "IST" => 330,
+            _ => 0,
+        };
+    }
+    0
+}
+
+fn parse_i32(s: &str, label: &str, v: &str) -> Result<i32, WhoisError> {
+    s.parse::<i32>()
+        .map_err(|_| WhoisError::new(format!("invalid {label} date {v}")))
+}
+
+fn parse_u32(s: &str, label: &str, v: &str) -> Result<u32, WhoisError> {
+    s.parse::<u32>()
+        .map_err(|_| WhoisError::new(format!("invalid {label} date {v}")))
+}
+
+fn parse_opt_u32(m: Option<regex::Match<'_>>, label: &str, v: &str) -> Result<u32, WhoisError> {
+    match m {
+        Some(x) => parse_u32(x.as_str(), label, v),
+        None => Ok(0),
     }
 }
 
 fn parse_date_format(v: &str, fmt: &str) -> Result<String, WhoisError> {
     match fmt {
         "ymd-mon" => {
-            let re = cached_re(r"^(\d{4})-([A-Za-z]{3})-(\d{2})");
+            let re = cached_re(r"^([0-9]{4})-([A-Za-z]{3})-([0-9]{2})");
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-mon date {v}")))?;
-            let y: i32 = caps[1].parse().unwrap();
+            let y = parse_i32(&caps[1], "ymd-mon", v)?;
             let mo = month_index_ci(&caps[2])
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-mon date {v}")))?;
-            let d: u32 = caps[3].parse().unwrap();
-            let nd = NaiveDate::from_ymd_opt(y, mo, d)
+            let d = parse_u32(&caps[3], "ymd-mon", v)?;
+            let ndt = NaiveDate::from_ymd_opt(y, mo, d)
+                .and_then(|nd| nd.and_hms_opt(0, 0, 0))
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-mon date {v}")))?;
-            Ok(fmt_iso(Utc.from_utc_datetime(&nd.and_hms_opt(0, 0, 0).unwrap())))
+            Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
         }
         "ymdhms-tz" => {
             let re = cached_re(
-                r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2}).*\(UTC([+-]?\d{1,2})\)",
+                r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ T]([0-9]{2}):([0-9]{2}):([0-9]{2}).*\(UTC([+-]?[0-9]{1,2})\)",
             );
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid ymdhms-tz date {v}")))?;
-            let y: i32 = caps[1].parse().unwrap();
-            let mo: u32 = caps[2].parse().unwrap();
-            let d: u32 = caps[3].parse().unwrap();
-            let h: u32 = caps[4].parse().unwrap();
-            let mi: u32 = caps[5].parse().unwrap();
-            let s: u32 = caps[6].parse().unwrap();
-            let off: i64 = caps[7].parse().unwrap();
+            let y = parse_i32(&caps[1], "ymdhms-tz", v)?;
+            let mo = parse_u32(&caps[2], "ymdhms-tz", v)?;
+            let d = parse_u32(&caps[3], "ymdhms-tz", v)?;
+            let h = parse_u32(&caps[4], "ymdhms-tz", v)?;
+            let mi = parse_u32(&caps[5], "ymdhms-tz", v)?;
+            let s = parse_u32(&caps[6], "ymdhms-tz", v)?;
+            let off: i64 = caps[7]
+                .parse()
+                .map_err(|_| WhoisError::new(format!("invalid ymdhms-tz date {v}")))?;
             let ndt = NaiveDate::from_ymd_opt(y, mo, d)
                 .and_then(|nd| nd.and_hms_opt(h, mi, s))
                 .ok_or_else(|| WhoisError::new(format!("invalid ymdhms-tz date {v}")))?;
@@ -760,91 +830,139 @@ fn parse_date_format(v: &str, fmt: &str) -> Result<String, WhoisError> {
                 return Ok(fmt_iso(dt.with_timezone(&Utc)));
             }
             if let Ok(nd) = NaiveDate::parse_from_str(v, "%Y-%m-%d") {
-                return Ok(fmt_iso(
-                    Utc.from_utc_datetime(&nd.and_hms_opt(0, 0, 0).unwrap()),
-                ));
+                if let Some(ndt) = nd.and_hms_opt(0, 0, 0) {
+                    return Ok(fmt_iso(Utc.from_utc_datetime(&ndt)));
+                }
             }
             Err(WhoisError::new(format!("invalid date {v}")))
         }
         "ymdhms" => {
-            let s = if v.len() >= 19 { &v[..19] } else { v };
-            let norm = s.replacen('T', " ", 1);
-            let ndt = NaiveDateTime::parse_from_str(&norm, "%Y-%m-%d %H:%M:%S")
-                .map_err(|_| WhoisError::new(format!("invalid ymdhms date {v}")))?;
-            Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
+            let re = cached_re(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ T]([0-9]{2}):([0-9]{2}):([0-9]{2})(.*)$");
+            let caps = re
+                .captures(v)
+                .ok_or_else(|| WhoisError::new(format!("invalid ymdhms date {v}")))?;
+            let y = parse_i32(&caps[1], "ymdhms", v)?;
+            let mo = parse_u32(&caps[2], "ymdhms", v)?;
+            let d = parse_u32(&caps[3], "ymdhms", v)?;
+            let h = parse_u32(&caps[4], "ymdhms", v)?;
+            let mi = parse_u32(&caps[5], "ymdhms", v)?;
+            let s = parse_u32(&caps[6], "ymdhms", v)?;
+            let tz_min = trailing_tz_minutes(&caps[7]);
+            let ndt = NaiveDate::from_ymd_opt(y, mo, d)
+                .and_then(|nd| nd.and_hms_opt(h, mi, s))
+                .ok_or_else(|| WhoisError::new(format!("invalid ymdhms date {v}")))?;
+            Ok(fmt_iso(Utc.from_utc_datetime(&ndt) - Duration::minutes(tz_min)))
         }
         "ymd-compact" => {
-            let s = if v.len() >= 8 { &v[..8] } else { v };
-            let nd = NaiveDate::parse_from_str(s, "%Y%m%d")
-                .map_err(|_| WhoisError::new(format!("invalid ymd-compact date {v}")))?;
-            Ok(fmt_iso(
-                Utc.from_utc_datetime(&nd.and_hms_opt(0, 0, 0).unwrap()),
-            ))
+            let re = cached_re(r"^([0-9]{4})([0-9]{2})([0-9]{2})");
+            let caps = re
+                .captures(v)
+                .ok_or_else(|| WhoisError::new(format!("invalid ymd-compact date {v}")))?;
+            let y = parse_i32(&caps[1], "ymd-compact", v)?;
+            let mo = parse_u32(&caps[2], "ymd-compact", v)?;
+            let d = parse_u32(&caps[3], "ymd-compact", v)?;
+            let ndt = NaiveDate::from_ymd_opt(y, mo, d)
+                .and_then(|nd| nd.and_hms_opt(0, 0, 0))
+                .ok_or_else(|| WhoisError::new(format!("invalid ymd-compact date {v}")))?;
+            Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
         }
         "ymd-dot" => {
-            let re = cached_re(r"^(\d{4})\.\s*(\d{2})\.\s*(\d{2})(?:[ T](\d{2}):(\d{2}):(\d{2}))?");
+            let re = cached_re(r"^([0-9]{4})\.\s*([0-9]{2})\.\s*([0-9]{2})(?:[ T]([0-9]{2}):([0-9]{2}):([0-9]{2}))?");
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-dot date {v}")))?;
-            let y: i32 = caps[1].parse().unwrap();
-            let mo: u32 = caps[2].parse().unwrap();
-            let d: u32 = caps[3].parse().unwrap();
-            let h: u32 = caps.get(4).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let mi: u32 = caps.get(5).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let s: u32 = caps.get(6).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
+            let y = parse_i32(&caps[1], "ymd-dot", v)?;
+            let mo = parse_u32(&caps[2], "ymd-dot", v)?;
+            let d = parse_u32(&caps[3], "ymd-dot", v)?;
+            let h = parse_opt_u32(caps.get(4), "ymd-dot", v)?;
+            let mi = parse_opt_u32(caps.get(5), "ymd-dot", v)?;
+            let s = parse_opt_u32(caps.get(6), "ymd-dot", v)?;
             let ndt = NaiveDate::from_ymd_opt(y, mo, d)
                 .and_then(|nd| nd.and_hms_opt(h, mi, s))
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-dot date {v}")))?;
             Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
         }
         "dmy" => {
-            let re = cached_re(r"^(\d{2})[./-](\d{2})[./-](\d{4})(?:[ T](\d{2}):(\d{2}):(\d{2}))?");
+            let re = cached_re(r"^([0-9]{2})[./-]([0-9]{2})[./-]([0-9]{4})(?:[ T]([0-9]{2}):([0-9]{2}):([0-9]{2}))?(.*)$");
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid dmy date {v}")))?;
-            let d: u32 = caps[1].parse().unwrap();
-            let mo: u32 = caps[2].parse().unwrap();
-            let y: i32 = caps[3].parse().unwrap();
-            let h: u32 = caps.get(4).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let mi: u32 = caps.get(5).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let s: u32 = caps.get(6).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
+            let d = parse_u32(&caps[1], "dmy", v)?;
+            let mo = parse_u32(&caps[2], "dmy", v)?;
+            let y = parse_i32(&caps[3], "dmy", v)?;
+            let h = parse_opt_u32(caps.get(4), "dmy", v)?;
+            let mi = parse_opt_u32(caps.get(5), "dmy", v)?;
+            let s = parse_opt_u32(caps.get(6), "dmy", v)?;
+            let tz_min = if caps.get(4).is_some() { trailing_tz_minutes(&caps[7]) } else { 0 };
             let ndt = NaiveDate::from_ymd_opt(y, mo, d)
                 .and_then(|nd| nd.and_hms_opt(h, mi, s))
                 .ok_or_else(|| WhoisError::new(format!("invalid dmy date {v}")))?;
-            Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
+            Ok(fmt_iso(Utc.from_utc_datetime(&ndt) - Duration::minutes(tz_min)))
         }
         "dmy-mon" => {
-            let re = cached_re(r"^(\d{1,2})[-\s]([A-Za-z]{3})[-\s](\d{4})(?:[ T](\d{2}):(\d{2}):(\d{2}))?");
+            let re = cached_re(r"^([0-9]{1,2})[-\s]([A-Za-z]{3})[-\s]([0-9]{4})(?:[ T]([0-9]{2}):([0-9]{2}):([0-9]{2}))?");
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid dmy-mon date {v}")))?;
-            let d: u32 = caps[1].parse().unwrap();
+            let d = parse_u32(&caps[1], "dmy-mon", v)?;
             let mo = month_index_ci(&caps[2])
                 .ok_or_else(|| WhoisError::new(format!("invalid dmy-mon date {v}")))?;
-            let y: i32 = caps[3].parse().unwrap();
-            let h: u32 = caps.get(4).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let mi: u32 = caps.get(5).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let s: u32 = caps.get(6).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
+            let y = parse_i32(&caps[3], "dmy-mon", v)?;
+            let h = parse_opt_u32(caps.get(4), "dmy-mon", v)?;
+            let mi = parse_opt_u32(caps.get(5), "dmy-mon", v)?;
+            let s = parse_opt_u32(caps.get(6), "dmy-mon", v)?;
             let ndt = NaiveDate::from_ymd_opt(y, mo, d)
                 .and_then(|nd| nd.and_hms_opt(h, mi, s))
                 .ok_or_else(|| WhoisError::new(format!("invalid dmy-mon date {v}")))?;
             Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
         }
         "ymd-slash" => {
-            let re = cached_re(r"^(\d{4})/(\d{2})/(\d{2})(?:[ T](\d{2}):(\d{2}):(\d{2}))?");
+            let re = cached_re(r"^([0-9]{4})/([0-9]{2})/([0-9]{2})(?:[ T]([0-9]{2}):([0-9]{2}):([0-9]{2}))?(.*)$");
             let caps = re
                 .captures(v)
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-slash date {v}")))?;
-            let y: i32 = caps[1].parse().unwrap();
-            let mo: u32 = caps[2].parse().unwrap();
-            let d: u32 = caps[3].parse().unwrap();
-            let h: u32 = caps.get(4).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let mi: u32 = caps.get(5).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
-            let s: u32 = caps.get(6).map(|m| m.as_str().parse().unwrap()).unwrap_or(0);
+            let y = parse_i32(&caps[1], "ymd-slash", v)?;
+            let mo = parse_u32(&caps[2], "ymd-slash", v)?;
+            let d = parse_u32(&caps[3], "ymd-slash", v)?;
+            let h = parse_opt_u32(caps.get(4), "ymd-slash", v)?;
+            let mi = parse_opt_u32(caps.get(5), "ymd-slash", v)?;
+            let s = parse_opt_u32(caps.get(6), "ymd-slash", v)?;
+            let tz_min = if caps.get(4).is_some() { trailing_tz_minutes(&caps[7]) } else { 0 };
             let ndt = NaiveDate::from_ymd_opt(y, mo, d)
                 .and_then(|nd| nd.and_hms_opt(h, mi, s))
                 .ok_or_else(|| WhoisError::new(format!("invalid ymd-slash date {v}")))?;
-            Ok(fmt_iso(Utc.from_utc_datetime(&ndt)))
+            Ok(fmt_iso(Utc.from_utc_datetime(&ndt) - Duration::minutes(tz_min)))
+        }
+        "en-date" => {
+            let re1 = cached_re(r"^(?:[A-Za-z]{3},?\s+)?([A-Za-z]{3,9})\s+([0-9]{1,2})(?:st|nd|rd|th)?,?\s+(?:([0-9]{2}):([0-9]{2}):([0-9]{2})\s+)?([0-9]{4})");
+            if let Some(caps) = re1.captures(v) {
+                if let Some(mo) = month_index_ci(&caps[1]) {
+                    let d = parse_u32(&caps[2], "en-date", v)?;
+                    let h = parse_opt_u32(caps.get(3), "en-date", v)?;
+                    let mi = parse_opt_u32(caps.get(4), "en-date", v)?;
+                    let s = parse_opt_u32(caps.get(5), "en-date", v)?;
+                    let y = parse_i32(&caps[6], "en-date", v)?;
+                    let ndt = NaiveDate::from_ymd_opt(y, mo, d)
+                        .and_then(|nd| nd.and_hms_opt(h, mi, s))
+                        .ok_or_else(|| WhoisError::new(format!("invalid en-date {v}")))?;
+                    return Ok(fmt_iso(Utc.from_utc_datetime(&ndt)));
+                }
+            }
+            let re2 = cached_re(r"^([0-9]{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\s+([0-9]{4})(?:\s+(?:at\s+)?([0-9]{2}):([0-9]{2}):([0-9]{2}))?");
+            if let Some(caps) = re2.captures(v) {
+                if let Some(mo) = month_index_ci(&caps[2]) {
+                    let d = parse_u32(&caps[1], "en-date", v)?;
+                    let y = parse_i32(&caps[3], "en-date", v)?;
+                    let h = parse_opt_u32(caps.get(4), "en-date", v)?;
+                    let mi = parse_opt_u32(caps.get(5), "en-date", v)?;
+                    let s = parse_opt_u32(caps.get(6), "en-date", v)?;
+                    let ndt = NaiveDate::from_ymd_opt(y, mo, d)
+                        .and_then(|nd| nd.and_hms_opt(h, mi, s))
+                        .ok_or_else(|| WhoisError::new(format!("invalid en-date {v}")))?;
+                    return Ok(fmt_iso(Utc.from_utc_datetime(&ndt)));
+                }
+            }
+            Err(WhoisError::new(format!("invalid en-date {v}")))
         }
         _ => Err(WhoisError::new(format!("unsupported date format {fmt}"))),
     }

@@ -8,10 +8,10 @@
 | --- | ---: |
 | TLD dataset | `whoisserver-world 1.1.36` (1437 known TLDs) |
 | **Total supported TLDs** | **1353 / 1437** |
-| RDAP-only TLDs | 1162 |
-| Dual-protocol (RDAP + WHOIS fallback) | 37 |
+| RDAP-only TLDs | 1160 |
+| Dual-protocol (RDAP + WHOIS fallback) | 39 |
 | WHOIS-only TLDs (declarative DSL) | 154 |
-| Total declarative WHOIS rules | 191 |
+| Total declarative WHOIS rules | 193 |
 | IP & ASN lookups | IPv4, IPv6, ASN (RDAP) |
 | Extended structured fields (#1–#5) | `dnssec`, `handle`, `registrant {org,country,state}`, `registrar.whoisServer`, `transferred`, `redacted` |
 
@@ -95,7 +95,7 @@
 | .asda | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .asia | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .associates | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .at | whois-only | `RF....` | `.U.N.G` | `......` | - |
+| .at | whois-only | `RF...e` | `cU.N.G` | `......` | - |
 | .athleta | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .attorney | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .au | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -132,7 +132,7 @@
 | .bbva | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .bcg | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .bcn | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .be | whois-only | `RF..IE` | `.....G` | `......` | - |
+| .be | whois-only | `RF..IE` | `C....G` | `......` | - |
 | .beats | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .beauty | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .beer | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -141,7 +141,7 @@
 | .bestbuy | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .bet | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .bf | whois-only | `RFvpie` | `CUXNSG` | `DHRw..` | inactive, serverHold |
-| .bg | whois-only | `RF..IE` | `...NS.` | `D.....` | inactive |
+| .bg | whois-only | `RFv.IE` | `...NS.` | `D.....` | inactive |
 | .bh | whois-only | `RFvpiE` | `CUXNSG` | `DHRW..` | inactive, pendingDelete, redemptionPeriod, serverHold |
 | .bharti | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .bi | whois-only | `RFVpie` | `CUXNSG` | `DHRw..` | inactive, pendingDelete, serverHold |
@@ -355,7 +355,7 @@
 | .durban | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .dvag | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .dvr | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .dz | whois-only | `RF....` | `.....G` | `......` | - |
+| .dz | whois-only | `RF....` | `c....G` | `......` | - |
 | .earth | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .eat | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ec | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -376,7 +376,7 @@
 | .erni | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .esq | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .estate | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .eu | whois-only | `RF..I.` | `...N.G` | `......` | - |
+| .eu | whois-only | `RF..Ie` | `...N.G` | `......` | - |
 | .eurovision | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .eus | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .events | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -432,7 +432,7 @@
 | .forum | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .foundation | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .fox | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .fr | rdap+whois | `RFv...` | `CUXNSG` | `dhrwtx` | clientHold, inactive, pendingDelete |
+| .fr | rdap+whois | `Rfv..E` | `CUXNSG` | `dhrwtx` | clientHold, inactive, pendingDelete |
 | .free | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .fresenius | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .frl | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -463,7 +463,7 @@
 | .genting | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .george | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .gf | whois-only | `RF..i.` | `.U.N..` | `..R...` | - |
-| .gg | whois-only | `RF....` | `...N.G` | `......` | - |
+| .gg | whois-only | `RF....` | `C..N.G` | `......` | - |
 | .ggee | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .gh | whois-only | `RFvpie` | `CUXNSG` | `DHRw..` | clientHold |
 | .gi | whois-only | `RFvpie` | `CUXNSG` | `DHrw..` | redemptionPeriod |
@@ -558,7 +558,7 @@
 | .ieee | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ifm | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ikano | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .il | whois-only | `RF....` | `C.XN..` | `D.....` | - |
+| .il | whois-only | `RF...e` | `C.XN..` | `D.....` | - |
 | .im | whois-only | `RF....` | `..XN..` | `......` | - |
 | .imamat | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .imdb | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -586,13 +586,13 @@
 | .ismaili | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ist | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .istanbul | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .it | whois-only | `RF...E` | `CUXNSG` | `D.....` | inactive, pendingDelete |
+| .it | whois-only | `RFV..E` | `CUXNSG` | `D.....` | inactive, pendingDelete |
 | .itau | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .itv | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jaguar | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .java | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jcb | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .je | whois-only | `RF....` | `...N.G` | `......` | - |
+| .je | whois-only | `RF....` | `C..N.G` | `......` | - |
 | .jeep | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jetzt | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jewelry | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -615,7 +615,7 @@
 | .kerryhotels | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .kerryproperties | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .kfh | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .kg | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
+| .kg | rdap+whois | `RFv...` | `CUXnsg` | `dhrwtx` | supported (unobserved) |
 | .ki | whois-only | `RFvpiE` | `CUXNSG` | `DHrw..` | supported (unobserved) |
 | .kia | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .kids | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -634,7 +634,7 @@
 | .kuokgroup | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ky | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .kyoto | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .kz | whois-only | `RF....` | `CU..SG` | `..R...` | supported (unobserved) |
+| .kz | whois-only | `RF....` | `CUXNSG` | `..R...` | supported (unobserved) |
 | .la | whois-only | `RFvpie` | `CUXNSG` | `DHrW..` | autoRenewPeriod, clientHold, inactive, pendingDelete, redemptionPeriod, serverHold |
 | .lacaixa | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .lamborghini | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -684,7 +684,7 @@
 | .love | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .lpl | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .lplfinancial | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .ls | whois-only | `RF...E` | `CUXN.G` | `......` | - |
+| .ls | whois-only | `RF...E` | `CuXN.G` | `......` | - |
 | .lt | whois-only | `RF....` | `C.XNSG` | `......` | pendingDelete |
 | .ltd | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ltda | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -724,7 +724,7 @@
 | .menu | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .merck | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .merckmsd | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .mg | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
+| .mg | rdap+whois | `RFv...` | `CUXNSG` | `DHrwtx` | supported (unobserved) |
 | .miami | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .microsoft | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .mini | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -863,8 +863,8 @@
 | .pink | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .pioneer | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .pizza | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .pk | whois-only | `RF....` | `C.X...` | `......` | - |
-| .pl | rdap+whois | `RFv..E` | `CUXnsG` | `Dhrwtx` | supported (unobserved) |
+| .pk | whois-only | `RF..I.` | `C.X...` | `......` | - |
+| .pl | rdap+whois | `RFv.iE` | `CUXnsG` | `Dhrwtx` | supported (unobserved) |
 | .place | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .play | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .playstation | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1135,7 +1135,7 @@
 | .tushu | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .tv | rdap+whois | `RFVpie` | `CUXNSG` | `DHRWtx` | inactive |
 | .tvs | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .tw | rdap+whois | `RFv.IE` | `CuXNSG` | `DHrwtx` | clientHold, inactive, pendingDelete |
+| .tw | rdap+whois | `RFV.IE` | `CuXNSG` | `DHrwtx` | clientHold, inactive, pendingDelete |
 | .tz | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ua | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .ubank | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1233,7 +1233,7 @@
 | .xn--45br5cyl | whois-only | `rfvpie` | `cuxnsg` | `dhrw..` | supported (unobserved) |
 | .xn--45brj9c | whois-only | `rfvpie` | `cuxnsg` | `dhrw..` | supported (unobserved) |
 | .xn--45q11c | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .xn--4dbrk0ce | whois-only | `rf....` | `c.xn..` | `d.....` | - |
+| .xn--4dbrk0ce | whois-only | `rf...e` | `c.xn..` | `d.....` | - |
 | .xn--4gbrim | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--55qw42g | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--55qx5d | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1248,7 +1248,7 @@
 | .xn--80aswg | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--8y0a063a | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--90a3ac | whois-only | `RF..I.` | `CUXNSG` | `D.....` | inactive, serverHold |
-| .xn--90ae | whois-only | `RF..Ie` | `...ns.` | `d.....` | supported (unobserved) |
+| .xn--90ae | whois-only | `rFV.Ie` | `...ns.` | `d.....` | supported (unobserved) |
 | .xn--90ais | whois-only | `rFvPI.` | `cuxn.g` | `......` | - |
 | .xn--9dbq2a | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--9et52u | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1266,7 +1266,7 @@
 | .xn--czru2d | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--d1acj3b | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--d1alf | whois-only | `rF...e` | `cuxn.g` | `......` | - |
-| .xn--e1a4c | whois-only | `RF..I.` | `...N.G` | `......` | - |
+| .xn--e1a4c | whois-only | `RF..Ie` | `...N.G` | `......` | - |
 | .xn--eckvdtc9d | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--efvy88h | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--fct429k | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -1296,7 +1296,7 @@
 | .xn--jlq480n2rg | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--jvr189m | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--kcrx77d1x4a | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .xn--kprw13d | whois-only | `rf..ie` | `c.xnsg` | `......` | supported (unobserved) |
+| .xn--kprw13d | whois-only | `rfv.ie` | `c.xnsg` | `......` | supported (unobserved) |
 | .xn--kpry57d | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--kput3i | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--lgbbat1ad8j | whois-only | `rf....` | `.....g` | `......` | - |
@@ -1334,7 +1334,7 @@
 | .xn--q7ce6a | whois-only | `rfvpie` | `cuxnsg` | `dhrw..` | supported (unobserved) |
 | .xn--q9jyb4c | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--qcka1pmc | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .xn--qxa6a | whois-only | `rf..i.` | `...n.g` | `......` | - |
+| .xn--qxa6a | whois-only | `rf..ie` | `...n.g` | `......` | - |
 | .xn--rhqv96g | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--rovu88b | rdap | `rfv...` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .xn--rvc1e0am3e | whois-only | `rfvpie` | `cuxnsg` | `dhrw..` | supported (unobserved) |

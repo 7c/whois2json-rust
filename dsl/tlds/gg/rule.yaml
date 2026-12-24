@@ -12,6 +12,7 @@ detect:
     outcome: registered
   - default: throw
 extract:
+  created: { regex: "Registered on (.+)", date: en-date }
   nameservers:
     section: { start: "Name servers:", end: "blank" }
     transform: [firstToken, lower]

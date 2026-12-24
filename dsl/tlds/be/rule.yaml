@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { containsAny: ["Excessive querying", "Too many requests"] }
     outcome: error
+    errorKind: caller
     message: "rate limited"
   - when: { keyEquals: { key: "Status", value: "AVAILABLE", ci: true } }
     outcome: free
@@ -14,6 +15,7 @@ detect:
     outcome: registered
   - default: throw
 extract:
+  created:     { kv: "Registered", date: en-date }
   registrar:
     section: { start: "Registrar:", end: "dedent" }
     name: { kv: "Name" }

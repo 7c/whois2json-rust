@@ -3,6 +3,8 @@ tld: pk
 expectWhoisServer: whois.pknic.net.pk
 lineEndings: lf
 detect:
+  - when: { containsAny: ["Errors: Yes.", "This domain cannot be registered"] }
+    outcome: invalid
   - when: { containsAny: ["Status: Not Registered", "Available: Yes"] }
     outcome: free
   - when: { keyExists: "Domain" }

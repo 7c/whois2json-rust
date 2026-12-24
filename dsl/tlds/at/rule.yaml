@@ -4,10 +4,21 @@ tld: at
 expectWhoisServer: whois.nic.at
 lineEndings: lf
 detect:
+  - when: { contains: "% Quota exceeded" }
+    outcome: error
+    errorKind: caller
+    message: "quota exceeded"
+  - when: { contains: "% ERROR -" }
+    outcome: error
+    errorKind: registry
+    message: "transient registry error"
+  - when: { contains: "% nothing found" }
+    outcome: free
   - when: { keyExists: "domain" }
     outcome: registered
-  - default: free
+  - default: throw
 extract:
+  created:     { kv: "registered", date: ymd-compact }
   updated:     { kv: "changed", date: ymd-compact }
   nameservers: { kvMulti: "nserver" }
   registrar:

@@ -5,6 +5,7 @@
   "raw": "Error fetching WHOIS: timed out\r\n",
   "expected": {
     "outcome": "error",
-    "error": "server error"
+    "error": "server error",
+    "errorKind": "registry"
   }
 }

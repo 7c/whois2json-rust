@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.kg",
+  "tld": "kg",
+  "whoisServer": "whois.kg",
+  "raw": "% This is the .kg ccTLD Whois server\n% Register your own domain at https://www.cctld.kg\n% Whois web service - https://www.cctld.kg/whois\n\nDomain WHOIS2JSON-PROBE-FREE-ZZQX9.KG\n\nData not found. This domain is available for registration.\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

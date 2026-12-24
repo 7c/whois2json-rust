@@ -31,6 +31,48 @@ fn is_ignored_status(s: &str) -> bool {
     )
 }
 
+/// Inspect an RDAP HTTP 404 JSON body for registry-blocked / reserved notices
+/// (e.g. Identity Digital GlobalBlock), preventing false-free outcomes.
+pub fn is_blocked_rdap_404(doc: &Map<String, Value>) -> bool {
+    const MARKERS: &[&str] = &[
+        "blocked domain",
+        "globalblock",
+        "blocked by",
+        "reserved domain",
+        "domain is reserved",
+        "prohibited string",
+    ];
+    let mut texts: Vec<&str> = Vec::new();
+    if let Some(t) = doc.get("title").and_then(|v| v.as_str()) {
+        texts.push(t);
+    }
+    if let Some(arr) = doc.get("description").and_then(|v| v.as_array()) {
+        for d in arr {
+            if let Some(s) = d.as_str() {
+                texts.push(s);
+            }
+        }
+    }
+    if let Some(notices) = doc.get("notices").and_then(|v| v.as_array()) {
+        for n in notices {
+            if let Some(nm) = n.as_object() {
+                if let Some(t) = nm.get("title").and_then(|v| v.as_str()) {
+                    texts.push(t);
+                }
+                if let Some(arr) = nm.get("description").and_then(|v| v.as_array()) {
+                    for d in arr {
+                        if let Some(s) = d.as_str() {
+                            texts.push(s);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let joined = texts.join("\n").to_ascii_lowercase();
+    MARKERS.iter().any(|m| joined.contains(m))
+}
+
 /// Map a parsed RDAP domain JSON object to a canonical result map.
 pub fn map_domain(
     _domain: &str,

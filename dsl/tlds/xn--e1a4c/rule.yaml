@@ -5,13 +5,17 @@ tld: xn--e1a4c
 expectWhoisServer: whois.eu
 lineEndings: lf
 detect:
-  - when: { containsAny: ['Invalid pattern', 'You have exceeded the maximum number of requests'] }
+  - when: { contains: 'You have exceeded the maximum number of requests' }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { contains: 'Invalid pattern' }
     outcome: invalid
   - when: { containsAny: ['Status: AVAILABLE'] }   # EURid returns Domain:+Status: AVAILABLE for free names
     outcome: free
   - when: { keyExists: "Domain" }
     outcome: registered
-  - default: free
+  - default: throw
 extract:
   nameservers:
     section: { start: "Name servers:", end: dedent }

@@ -1,1 +1,10 @@
-{"domain":"xn--boxd-4o73c.it","whoisServer":"whois.nic.it","raw":"Service temporarily unavailable.\n","expected":{"outcome":"error","error":"service temporarily unavailable"}}
+{
+  "domain": "xn--boxd-4o73c.it",
+  "whoisServer": "whois.nic.it",
+  "raw": "Service temporarily unavailable.\n",
+  "expected": {
+    "outcome": "error",
+    "error": "service temporarily unavailable",
+    "errorKind": "registry"
+  }
+}

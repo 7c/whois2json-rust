@@ -5,6 +5,7 @@
   "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.10.2\r\n\r\n%ERROR:501: internal server error\r\n% \r\n% Query didn't succeed becauseof server-side error. Please try again later.\r\n\r\n\r\n>>> Terms: Data provided for information purposes only.\n>>> Rate limited; bulk access prohibited.\n\n",
   "expected": {
     "outcome": "error",
-    "error": "server error"
+    "error": "server error",
+    "errorKind": "registry"
   }
 }

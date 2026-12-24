@@ -1,17 +1,29 @@
 [package]
 name = "whois2json"
-version = "3.5.2"
+version = "3.6.0"
 edition = "2021"
 license = "ISC"
 repository = "https://github.com/7c/whois2json-rust"
 homepage = "https://github.com/7c/whois2json-rust"
 description = "RDAP-first domain, IP, and ASN registration lookup to structured JSON (Rust client)"
 
+[features]
+default = ["network"]
+network = ["dep:ureq", "dep:url", "dep:idna", "dep:rustls", "dep:rustls-pki-types", "dep:webpki-roots"]
+
+[[bin]]
+name = "whois2json"
+path = "src/main.rs"
+required-features = ["network"]
+
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-idna = "1"
+idna = { version = "1", optional = true }
 regex = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+rustls-pki-types = { version = "1", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-ureq = "2"
-url = "2"
+ureq = { version = "2", optional = true }
+url = { version = "2", optional = true }
+webpki-roots = { version = "0.26", optional = true }

@@ -189,3 +189,50 @@ fn test_format_conformance() {
         assert_eq!(got, want, "format {fmt} mismatch");
     }
 }
+
+#[test]
+fn test_no_rule_guesses_on_garbage_or_panics_on_unicode_dates() {
+    let eng = RuleEngine::from_file("data/rules.generated.json").expect("load rules");
+    let raw_bundle: Value =
+        serde_json::from_str(&fs::read_to_string("data/rules.generated.json").unwrap()).unwrap();
+    let garbage = [
+        "Too many requests, please try again later.\n",
+        "502 Bad Gateway\n",
+        "Too busy server\n",
+        "-\n",
+        "",
+    ];
+    for (tld, rule) in raw_bundle["whois"].as_object().unwrap() {
+        let srv = rule
+            .get("expectWhoisServer")
+            .and_then(|v| v.as_str())
+            .unwrap_or("whois.example");
+        for raw in garbage {
+            if let Ok(res) = eng.run(&format!("example.{tld}"), tld, srv, raw) {
+                let outcome = res.get("outcome").and_then(|v| v.as_str()).unwrap_or("");
+                assert!(
+                    outcome != "free" && outcome != "registered",
+                    "rule .{tld} guessed {outcome:?} on garbage input {raw:?}"
+                );
+            }
+        }
+    }
+
+    // A6: Arabic-Indic digits must return Err, never panic.
+    assert!(eng
+        .run("a.kr", "kr", "whois.kr", "Domain Name : a.kr\nRegistered Date : ٢٠٠٦. ٠٤. ٠٣.\n")
+        .is_err());
+    // A7: Multi-byte UTF-8 character across byte index 8/19 must return Err, never panic.
+    assert!(eng
+        .run("a.at", "at", "whois.nic.at", "domain: a.at\nchanged: 2024111é 19:36:02\n")
+        .is_err());
+    // A4: RDAP 404 GlobalBlock detection.
+    let blocked: Map<String, Value> = serde_json::from_str(
+        r#"{"errorCode":404,"notices":[{"title":"Blocked Domain","description":["This name has been blocked by a GlobalBlock service."]}]}"#,
+    )
+    .unwrap();
+    assert!(rdap::is_blocked_rdap_404(&blocked));
+    let normal: Map<String, Value> =
+        serde_json::from_str(r#"{"errorCode":404,"title":"Not Found"}"#).unwrap();
+    assert!(!rdap::is_blocked_rdap_404(&normal));
+}

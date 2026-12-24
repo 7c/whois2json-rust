@@ -45,6 +45,7 @@
         "domain": { "type": "string" },
         "source": { "$ref": "#/definitions/source" },
         "error": { "type": "string", "description": "Present only when outcome=error." },
+        "errorKind": { "enum": ["caller", "registry", "domain", "unknown"], "description": "Optional machine-readable error attribution (caller=rate-limit, registry=outage/busy, domain=query-specific)." },
         "handle": { "type": ["string", "null"], "description": "Registry domain handle (RDAP handle / WHOIS Registry Domain ID or ROID)." },
         "dnssec": { "type": ["boolean", "null"], "description": "DNSSEC delegation signed flag (RDAP secureDNS / WHOIS DNSSEC)." },
         "redacted": { "type": ["boolean", "null"], "description": "RFC 9537 RDAP redaction flag (true when redacted[] is non-empty)." },

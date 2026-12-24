@@ -5,11 +5,11 @@
   "raw": "[ JPRS database provides information on network administration. Its use is    ]\r\n[ restricted to network administration purposes. For further information,     ]\r\n[ use 'whois -h whois.jprs.jp help'. To suppress Japanese output, add'/e'     ]\r\n[ at the end of command, e.g. 'whois -h whois.jprs.jp xxx/e'.                 ]\r\nDomain Information: [ドメイン情報]\r\n[Domain Name]                   JPRS.JP\r\n\r\n[登録者名]                      株式会社日本レジストリサービス\r\n[Registrant]                    Japan Registry Services Co.,Ltd.\r\n\r\n[Name Server]                   ns1.jprs.jp\r\n[Name Server]                   ns2.jprs.jp\r\n[Name Server]                   ns3.jprs.jp\r\n[Name Server]                   ns4.jprs.jp\r\n[Signing Key]                   7240 8 2 (\r\n                                E147A85589E24FE0DBB5980C73501B5D\r\n                                D656BE5550714F150BE574AE8777B77D )\r\n\r\n[登録年月日]                    2001/02/02\r\n[有効期限]                      2027/02/28\r\n[状態]                          Active\r\n[ロック状態]                    DomainTransferLocked\r\n[ロック状態]                    AgentChangeLocked\r\n[最終更新]                      2026/03/01 01:05:03 (JST)\r\n\r\nContact Information: [公開連絡窓口]\r\n[名前]                          株式会社日本レジストリサービス\r\n[Name]                          Japan Registry Services Co.,Ltd.\r\n[Email]                         dom-admin@jprs.co.jp\r\n[Web Page]                       \r\n[郵便番号]                      101-0065\r\n[住所]                          東京都千代田区西神田三丁目8番1号\r\n                                千代田ファーストビル東館\r\n[Postal Address]                Tokyo\r\n                                Chiyoda-ku\r\n                                Chiyoda First Bldg. East, 3-8-1 Nishi-Kanda, Japan\r\n[電話番号]                      03-5215-8451\r\n[FAX番号]                       03-5215-8452\r\n\r\n",
   "expected": {
     "outcome": "registered",
-    "created": "2001-02-02T00:00:00.000Z",
-    "updated": "2026-03-01T01:05:03.000Z",
-    "expiration": "2027-02-28T00:00:00.000Z",
-    "nameservers": null,
     "status": null,
+    "nameservers": null,
+    "created": "2001-02-02T00:00:00.000Z",
+    "updated": "2026-02-28T16:05:03.000Z",
+    "expiration": "2027-02-28T00:00:00.000Z",
     "registrar": null
   }
 }

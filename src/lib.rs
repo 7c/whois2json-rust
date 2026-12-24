@@ -6,5 +6,6 @@ pub mod dataset;
 pub mod engine;
 pub mod format;
 pub mod generated;
+#[cfg(feature = "network")]
 pub mod lookup;
 pub mod rdap;

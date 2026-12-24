@@ -5,9 +5,12 @@ lineEndings: lf
 detect:
   - when: { containsAny: ["Nice talking to you", "I have other work to do"] }
     outcome: error
+    errorKind: caller
     message: "rate limited"
   - when: { contains: "registration status: available" }
     outcome: free
+  - when: { contains: "registration status: reserved" }
+    outcome: reserved
   - when: { contains: "registration status: invalid" }
     outcome: invalid
   - when: { keyExists: "DOMAIN NAME" }

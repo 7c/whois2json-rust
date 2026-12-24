@@ -61,6 +61,7 @@ fn render_usage() -> String {
   {o_to}  per-query network timeout in ms (default: 15000, range 500..120000)\n\
   {o_cdir}  on-disk shared JSON cache dir (reusable across TS/Go/Rust/Python CLIs)\n\
   {o_cttl} cache TTL in seconds (default: 3600)\n\
+  {o_proxy}   route RDAP & WHOIS via socks4/socks4a/socks5/socks5h/http/https proxy\n\
   {o_stats}         print a 1-line colored batch summary to stderr\n\
   {o_json}          output JSON, pretty-printed (default)\n\
   {o_cmp}    output JSON, single line (minified)\n\
@@ -104,6 +105,7 @@ fn render_usage() -> String {
         o_to = flag("--timeout <ms>"),
         o_cdir = flag("--cache <dir>"),
         o_cttl = flag("--cache-ttl <sec>"),
+        o_proxy = flag("--proxy <url>"),
         o_stats = flag("--stats"),
         o_json = flag("--json"),
         o_cmp = flag("--compact|-c"),
@@ -315,6 +317,7 @@ fn main() {
     let mut timeout_ms: u64 = 15_000;
     let mut cache_dir: Option<String> = None;
     let mut cache_ttl: i64 = 3600;
+    let mut proxy_url: Option<String> = None;
     let mut help = false;
     let mut fmt_flags: HashMap<&str, bool> = HashMap::new();
 
@@ -391,7 +394,7 @@ fn main() {
                 fmt_flags.insert("csv", true);
             }
             "--data" | "--server" | "--tld" | "-j" | "--concurrency" | "--only" | "--expiring"
-            | "--timeout" | "--cache" | "--cache-ttl" => {
+            | "--timeout" | "--cache" | "--cache-ttl" | "--proxy" => {
                 i += 1;
                 if i >= args.len() {
                     eprintln!("missing value for {a}");
@@ -408,6 +411,7 @@ fn main() {
                     "--timeout" => timeout_ms = parse_to(&v),
                     "--cache" => cache_dir = Some(v),
                     "--cache-ttl" => cache_ttl = parse_ttl(&v),
+                    "--proxy" => proxy_url = Some(v),
                     _ => {}
                 }
             }
@@ -420,6 +424,7 @@ fn main() {
             s if s.starts_with("--timeout=") => timeout_ms = parse_to(&s["--timeout=".len()..]),
             s if s.starts_with("--cache=") => cache_dir = Some(s["--cache=".len()..].to_string()),
             s if s.starts_with("--cache-ttl=") => cache_ttl = parse_ttl(&s["--cache-ttl=".len()..]),
+            s if s.starts_with("--proxy=") => proxy_url = Some(s["--proxy=".len()..].to_string()),
             s if s.starts_with('-') => {
                 eprintln!("unknown flag: {s}");
                 process::exit(2);
@@ -440,6 +445,13 @@ fn main() {
         .map(|s| s.trim().to_lowercase())
         .filter(|s| !s.is_empty())
         .collect();
+
+    if let Some(ref p_url) = proxy_url {
+        if let Err(e) = lookup::set_proxy(Some(p_url)) {
+            eprintln!("Invalid --proxy value: {e}");
+            process::exit(2);
+        }
+    }
 
     let ctx = match LookupContext::init(data_dir.as_deref()) {
         Ok(c) => c,
@@ -483,7 +495,11 @@ fn main() {
 
     let eval_one = |q: &str| -> (Map<String, Value>, bool, bool, bool) {
         if dry {
-            return (ctx.plan(q), false, false, false);
+            let mut plan = ctx.plan(q);
+            if let Some(p) = lookup::get_parsed_proxy() {
+                plan.insert("proxy".into(), Value::String(p.redacted_url()));
+            }
+            return (plan, false, false, false);
         }
         let now = Utc::now();
         let srv_str = server.as_deref().unwrap_or("");

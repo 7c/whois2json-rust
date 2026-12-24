@@ -5,18 +5,18 @@
   "raw": "Search results may not be used for commercial, advertising, recompilation,\nrepackaging, redistribution, reuse, obscuring or other similar activities.\n\nEstonia .ee Top Level Domain WHOIS server\n\nDomain:\nname:       internet.ee\nstatus:     ok (paid and in zone)\nregistered: 2010-08-10 16:43:38 +03:00\nchanged:    2025-05-29 09:38:39 +03:00\nexpire:     2030-02-05\noutzone:    \ndelete:     \n\nRegistrant:\nname:       Eesti Interneti Sihtasutus\norg id:     90010019\ncountry:    EE\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nphone:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    2025-05-29 09:38:39 +03:00\n\nAdministrative contact:\nname:       Not Disclosed - Visit www.internet.ee for webbased WHOIS\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    Not Disclosed - Visit www.internet.ee for webbased WHOIS\n\nTechnical contact:\nname:       Not Disclosed - Visit www.internet.ee for webbased WHOIS\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    Not Disclosed - Visit www.internet.ee for webbased WHOIS\n\nRegistrar:\nname:       Zone Media OÜ\nurl:        http://www.zone.ee\nphone:      +372 6886886\nchanged:    2020-07-01 13:55:58 +03:00\n\nName servers:\nnserver:   b.tld.ee\nnserver:   c.tld.ee\nnserver:   e.tld.ee\nnserver:   x.tld.ee\nchanged:   2019-11-07 12:33:55 +02:00\n\n\nEstonia .ee Top Level Domain WHOIS server\nMore information at http://internet.ee\n",
   "expected": {
     "outcome": "registered",
-    "created": "2010-08-10T16:43:38.000Z",
-    "updated": "2025-05-29T09:38:39.000Z",
-    "expiration": "2030-02-05T00:00:00.000Z",
+    "status": [
+      "ok"
+    ],
     "nameservers": [
       "b.tld.ee",
       "c.tld.ee",
       "e.tld.ee",
       "x.tld.ee"
     ],
-    "status": [
-      "ok"
-    ],
+    "created": "2010-08-10T13:43:38.000Z",
+    "updated": "2025-05-29T06:38:39.000Z",
+    "expiration": "2030-02-05T00:00:00.000Z",
     "registrar": {
       "name": "Zone Media OÜ",
       "url": "http://www.zone.ee",

@@ -5,11 +5,11 @@
   "raw": "NIC Whois server for cTLDs : .tn , .تونس\nAll rights reserved\nCopyright \"Tunisian Internet Agency - https://whois.ati.tn\nSupported ccTLDs : .tn , .تونس\nSectorial domains : .com.tn,.ens.tn,.fin.tn,.gov.tn,.ind.tn,.intl.tn,.nat.tn,.net.tn,.org.tn,.info.tn,.perso.tn,.tourism.tn,.mincom.tn\n\nDomain name.........: mission-excellence.com.tn\nDetails:\nCreation date.......: 18-05-2018 14:56:02 GMT+1\nDomain status.......: Pending cancel\nRegistrar...........: OVH\n\nOwner Contact\nName................: MISSION excellence\nFirst name..........: \nAddress.............: 15, résidence le smimosas, jardins elmanzeh2\r\n2094\r\nAriana\naddress2............: \nCity................: \nstateProvince.......: \nZip code............: \nCountry.............: \nPhone...............: 00000000\nFax.................: \nEmail...............: ms.missionexcellence@gmail.com\n\nAdministrativ contact\nName................: MISSION excellence\nFirst name..........: \nAddress.............: 15, résidence le smimosas, jardins elmanzeh2\r\n2094\r\nAriana\naddress2............: \nCity................: \nstateProvince.......: \nZip code............: \nCountry.............: \nPhone...............: 00000000\nFax.................: \nEmail...............: ms.missionexcellence@gmail.com\n\nTechnical contact\nName................: MISSION excellence\nFirst name..........: \nAddress.............: 15, résidence le smimosas, jardins elmanzeh2\r\n2094\r\nAriana\naddress2............: \nCity................: \nstateProvince.......: \nZip code............: \nCountry.............: \nPhone...............: 00000000\nFax.................: \nEmail...............: ms.missionexcellence@gmail.com\ncancelDue...........: 2026-07-15T12:57:02+01:00\ndnssec..............: unsigned\n\nDNS servers\nName................: dns1.tn.ovh.net.\nName................: ns1.tn.ovh.net.\n\n",
   "expected": {
     "outcome": "registered",
-    "created": "2018-05-18T14:56:02.000Z",
+    "status": null,
+    "nameservers": null,
+    "created": "2018-05-18T13:56:02.000Z",
     "updated": null,
     "expiration": null,
-    "nameservers": null,
-    "status": null,
     "registrar": {
       "name": "OVH",
       "url": null,

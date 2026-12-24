@@ -1,0 +1,19 @@
+# .kg — AsiaInfo / cctld.kg WHOIS (whois.kg).
+# Note: .kg also has RDAP (http://rdap.cctld.kg/); this rule powers WHOIS fallback
+# and offline RuleEngine parsing.
+tld: kg
+expectWhoisServer: whois.kg
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Data not found.", "available for registration"] }
+    outcome: free
+  - when: { matches: "^Domain\\s+\\S+\\s+\\(" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Record created", date: en-date }
+  updated:     { kv: "Record last updated on", date: en-date }
+  expiration:  { kv: "Record expires on", date: en-date }
+  nameservers:
+    section: { start: "Name servers in the listed order:", end: "blank" }
+    transform: [firstToken, lower]

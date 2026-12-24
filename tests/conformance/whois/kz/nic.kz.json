@@ -1,1 +1,24 @@
-{"domain":"nic.kz","tld":"kz","whoisServer":"whois.nic.kz","raw":"Whois Server for the .kz and .xn--80ao21a top level domains.\nThis server is maintained by the KazNIC, the ccTLD manager for the Republic of Kazakhstan.\n\nDomain Name............: nic.kz\n\nRegistrant\nName...................: KazNIC\nOrganization Name......: KazNIC\nStreet Address.........: Ilyashev str. 47/2\nCity...................: Semey\nState..................: VKO\nPostal Code............: 071400\nCountry................: KZ\nPhone Number...........: +77222600006\nFax Number.............: +77222604740\nEmail Address..........: info@nic.kz\n\nAdministrative Contact\nName...................: Gussev, Pavel M.\nOrganization Name......: KazNIC\nStreet Address.........: Ilyashev str. 47/2\nCity...................: Semey\nState..................: VKO\nPostal Code............: 071400\nCountry................: KZ\nPhone Number...........: +77222600006\nFax Number.............: +77222604740\nEmail Address..........: pg@nic.kz\n\nName Server list\n\nName Server............: ns.nic.kz\nIP Address.............: 194.0.21.5, 2001:678:98:1::5\n\nName Server............: ns.relcom.kz\nIP Address.............: 80.241.0.65\n\nName Server............: ns1.nic.kz\nIP Address.............: 185.79.212.7, 2a01:7640:9000::7\n\nDomain created.........: 1999-08-17 21:34:57 (GMT+0:00)\nLast modified..........: 2022-12-05 17:28:31 (GMT+0:00)\nExpiration date........: 2031-01-01 18:59:59 (GMT+0:00)\n\nDomain status..........: ok - Normal state.\n\nRegistrar created......: KAZNIC\nCurrent Registrar......: KAZNIC\n","expected":{"outcome":"registered","created":null,"updated":null,"expiration":null,"nameservers":null,"status":null,"registrar":null,"registrant":{"org":"KazNIC","country":"KZ","state":"VKO"}}}
+{
+  "domain": "nic.kz",
+  "tld": "kz",
+  "whoisServer": "whois.nic.kz",
+  "raw": "Whois Server for the .kz and .xn--80ao21a top level domains.\nThis server is maintained by the KazNIC, the ccTLD manager for the Republic of Kazakhstan.\n\nDomain Name............: nic.kz\n\nRegistrant\nName...................: KazNIC\nOrganization Name......: KazNIC\nStreet Address.........: Ilyashev str. 47/2\nCity...................: Semey\nState..................: VKO\nPostal Code............: 071400\nCountry................: KZ\nPhone Number...........: +77222600006\nFax Number.............: +77222604740\nEmail Address..........: info@nic.kz\n\nAdministrative Contact\nName...................: Gussev, Pavel M.\nOrganization Name......: KazNIC\nStreet Address.........: Ilyashev str. 47/2\nCity...................: Semey\nState..................: VKO\nPostal Code............: 071400\nCountry................: KZ\nPhone Number...........: +77222600006\nFax Number.............: +77222604740\nEmail Address..........: pg@nic.kz\n\nName Server list\n\nName Server............: ns.nic.kz\nIP Address.............: 194.0.21.5, 2001:678:98:1::5\n\nName Server............: ns.relcom.kz\nIP Address.............: 80.241.0.65\n\nName Server............: ns1.nic.kz\nIP Address.............: 185.79.212.7, 2a01:7640:9000::7\n\nDomain created.........: 1999-08-17 21:34:57 (GMT+0:00)\nLast modified..........: 2022-12-05 17:28:31 (GMT+0:00)\nExpiration date........: 2031-01-01 18:59:59 (GMT+0:00)\n\nDomain status..........: ok - Normal state.\n\nRegistrar created......: KAZNIC\nCurrent Registrar......: KAZNIC\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": [
+      "ns.nic.kz",
+      "ns.relcom.kz",
+      "ns1.nic.kz"
+    ],
+    "created": "1999-08-17T21:34:57.000Z",
+    "updated": "2022-12-05T17:28:31.000Z",
+    "expiration": "2031-01-01T18:59:59.000Z",
+    "registrar": null,
+    "registrant": {
+      "org": "KazNIC",
+      "country": "KZ",
+      "state": "VKO"
+    }
+  }
+}

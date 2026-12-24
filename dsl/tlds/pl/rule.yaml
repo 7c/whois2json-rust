@@ -7,8 +7,11 @@ lineEndings: crlf
 detect:
   - when: { containsAny: ['request limit exceeded', 'looping detected'] }
     outcome: error
+    errorKind: caller
     message: "rate limited"
-  - when: { containsAny: ['No information available', 'Wrong format', 'Invalid format'] }
+  - when: { containsAny: ['Wrong format', 'Invalid format'] }
+    outcome: invalid
+  - when: { contains: 'No information available' }
     outcome: free
   - when: { keyExists: "DOMAIN NAME" }
     outcome: registered

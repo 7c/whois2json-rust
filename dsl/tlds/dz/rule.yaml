@@ -9,5 +9,6 @@ detect:
     outcome: registered
   - default: throw
 extract:
+  created: { regex: "^Creation Date:[^\\S\\r\\n]*([0-9]{4}-[0-9]{2}-[0-9]{2})", date: iso }
   registrar:
     name: { kv: "Registrar" }

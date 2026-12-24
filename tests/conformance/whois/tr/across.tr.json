@@ -1,1 +1,10 @@
-{"domain":"across.tr","whoisServer":"whois.trabis.gov.tr","raw":"Timeout","expected":{"outcome":"error","error":"timeout"}}
+{
+  "domain": "across.tr",
+  "whoisServer": "whois.trabis.gov.tr",
+  "raw": "Timeout",
+  "expected": {
+    "outcome": "error",
+    "error": "timeout",
+    "errorKind": "registry"
+  }
+}

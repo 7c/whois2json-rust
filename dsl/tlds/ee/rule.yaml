@@ -14,9 +14,9 @@ detect:
     outcome: registered
   - default: throw
 extract:
-  created:     { regex: "^registered:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
-  updated:     { regex: "^changed:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
-  expiration:  { regex: "^expire:\\s*(\\d{4}-\\d{2}-\\d{2})", date: iso }
+  created:     { regex: "^registered:\\s*(.+)", date: ymdhms }
+  updated:     { regex: "^changed:\\s*(.+)", date: ymdhms }
+  expiration:  { regex: "^expire:\\s*([0-9]{4}-[0-9]{2}-[0-9]{2})", date: iso }
   nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
   status:      { kvMulti: "status", transform: [firstToken], map: epp }
   registrar:

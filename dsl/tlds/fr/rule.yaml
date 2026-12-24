@@ -4,11 +4,15 @@ tld: fr
 expectWhoisServer: whois.nic.fr
 lineEndings: lf
 detect:
+  - when: { containsAny: ['Too busy server', 'Too many requests'] }
+    outcome: error
+    errorKind: registry
+    message: "server busy"
   - when: { containsAny: ['No entries found'] }
     outcome: free
   - when: { keyExists: "domain" }
     outcome: registered
-  - default: free
+  - default: throw
 extract:
   created:     { kv: "created", date: iso }
   updated:     { kv: "last-update", date: iso }

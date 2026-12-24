@@ -4,16 +4,23 @@ tld: tw
 expectWhoisServer: whois.twnic.net.tw
 lineEndings: crlf
 detect:
-  - when: { containsAny: ['Timeout', 'Quota exceeded', 'Service busy'] }
+  - when: { containsAny: ['Quota exceeded'] }
     outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ['Timeout', 'Service busy'] }
+    outcome: error
+    errorKind: registry
     message: "server busy / timeout"
   - when: { containsAny: ['不合規定', 'Invalid'] }
     outcome: invalid
+  - when: { contains: 'reserved name' }
+    outcome: reserved
   - when: { containsAny: ['No Found', 'not found'] }
     outcome: free
   - when: { keyExists: "Domain Name" }
     outcome: registered
-  - default: free
+  - default: throw
 extract:
   created:     { regex: 'Record created on (.+)', date: ymdhms-tz }
   expiration:  { regex: 'Record expires on (.+)', date: ymdhms-tz }

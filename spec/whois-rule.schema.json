@@ -20,7 +20,8 @@
   },
   "definitions": {
     "outcome": { "enum": ["registered", "free", "reserved", "premium", "invalid", "error"] },
-    "dateFormat": { "enum": ["iso", "ymdhms", "ymd-compact", "ymd-dot", "ymd-mon", "ymdhms-tz", "dmy", "dmy-mon", "ymd-slash"] },
+    "errorKind": { "enum": ["caller", "registry", "domain", "unknown"] },
+    "dateFormat": { "enum": ["iso", "ymdhms", "ymd-compact", "ymd-dot", "ymd-mon", "ymdhms-tz", "dmy", "dmy-mon", "ymd-slash", "en-date"] },
     "transform": {
       "type": "array",
       "items": { "enum": ["trim", "lower", "upper", "firstToken", "stripTrailingDot", "stripTrailingComma"] }
@@ -59,6 +60,7 @@
             "when": { "$ref": "#/definitions/predicate" },
             "outcome": { "$ref": "#/definitions/outcome" },
             "message": { "type": "string" },
+            "errorKind": { "$ref": "#/definitions/errorKind" },
             "status": { "type": "array", "items": { "type": "string" } }
           }
         },
@@ -69,6 +71,7 @@
           "properties": {
             "default": { "oneOf": [{ "const": "throw" }, { "$ref": "#/definitions/outcome" }] },
             "message": { "type": "string" },
+            "errorKind": { "$ref": "#/definitions/errorKind" },
             "status": { "type": "array", "items": { "type": "string" } }
           }
         }
@@ -89,6 +92,7 @@
       "properties": {
         "kv": { "type": "string" },
         "regex": { "type": "string", "description": "Capture group 1 holds the date." },
+        "section": { "$ref": "#/definitions/section" },
         "date": { "$ref": "#/definitions/dateFormat" },
         "strategy": { "type": "string" },
         "field": { "type": "string", "description": "Named-strategy parameter (e.g. uk-dates field: registered|lastUpdated|expiry)." },

@@ -9,6 +9,6 @@ detect:
     outcome: registered
   - default: throw
 extract:
-  created:    { regex: "^\\[(?:Created on|登録年月日)\\]\\s*(\\d{4}/\\d{2}/\\d{2})", date: ymd-slash }
-  updated:    { regex: "^\\[(?:Last Updated|最終更新)\\]\\s*(\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymd-slash }
-  expiration: { regex: "^\\[(?:Expires on|有効期限)\\]\\s*(\\d{4}/\\d{2}/\\d{2})", date: ymd-slash }
+  created:    { regex: "^\\[(?:Created on|登録年月日)\\]\\s*([0-9]{4}/[0-9]{2}/[0-9]{2})", date: ymd-slash }
+  updated:    { regex: "^\\[(?:Last Updated|最終更新)\\]\\s*(.+)", date: ymd-slash }
+  expiration: { regex: "^\\[(?:Expires on|有効期限)\\]\\s*([0-9]{4}/[0-9]{2}/[0-9]{2})", date: ymd-slash }

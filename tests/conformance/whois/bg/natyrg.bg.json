@@ -5,6 +5,7 @@
   "raw": "Nice talking to you, I have other work to do, bye!\n",
   "expected": {
     "outcome": "error",
-    "error": "rate limited"
+    "error": "rate limited",
+    "errorKind": "caller"
   }
 }

@@ -1,1 +1,31 @@
-{"domain":"f12bet.cl","tld":"cl","whoisServer":"whois.nic.cl","raw":"Registrant name: Mozyr Sampaio\nRegistrant organisation: F12 Bet\nRegistrar name: Hosting Concepts B.V. d/b/a Registrar.eu\nRegistrar URL: https://www.openprovider.es\nCreation date: 2025-06-19 12:24:09 CLST\nExpiration date: 2026-06-19 12:24:09 CLST\nName server: ines.ns.cloudflare.com\nName server: josh.ns.cloudflare.com\nStatus: Redemption period\n\n%%\n%% For communication with domain contacts please use website.\n%% See https://www.nic.cl/registry/Whois.do?d=f12bet.cl\n%%\n%% Registry Abuse Contact Email: abuse@nic.cl\n%%\n","expected":{"outcome":"registered","created":"2025-06-19T12:24:09.000Z","updated":null,"expiration":"2026-06-19T12:24:09.000Z","nameservers":["ines.ns.cloudflare.com","josh.ns.cloudflare.com"],"status":["redemptionPeriod"],"registrar":{"name":"Hosting Concepts B.V. d/b/a Registrar.eu","url":"https://www.openprovider.es","id":null,"email":null,"phone":null},"registrant":{"org":"F12 Bet","country":null,"state":null}}}
+{
+  "domain": "f12bet.cl",
+  "tld": "cl",
+  "whoisServer": "whois.nic.cl",
+  "raw": "Registrant name: Mozyr Sampaio\nRegistrant organisation: F12 Bet\nRegistrar name: Hosting Concepts B.V. d/b/a Registrar.eu\nRegistrar URL: https://www.openprovider.es\nCreation date: 2025-06-19 12:24:09 CLST\nExpiration date: 2026-06-19 12:24:09 CLST\nName server: ines.ns.cloudflare.com\nName server: josh.ns.cloudflare.com\nStatus: Redemption period\n\n%%\n%% For communication with domain contacts please use website.\n%% See https://www.nic.cl/registry/Whois.do?d=f12bet.cl\n%%\n%% Registry Abuse Contact Email: abuse@nic.cl\n%%\n",
+  "expected": {
+    "outcome": "registered",
+    "status": [
+      "redemptionPeriod"
+    ],
+    "nameservers": [
+      "ines.ns.cloudflare.com",
+      "josh.ns.cloudflare.com"
+    ],
+    "created": "2025-06-19T15:24:09.000Z",
+    "updated": null,
+    "expiration": "2026-06-19T15:24:09.000Z",
+    "registrar": {
+      "name": "Hosting Concepts B.V. d/b/a Registrar.eu",
+      "url": "https://www.openprovider.es",
+      "id": null,
+      "email": null,
+      "phone": null
+    },
+    "registrant": {
+      "org": "F12 Bet",
+      "country": null,
+      "state": null
+    }
+  }
+}

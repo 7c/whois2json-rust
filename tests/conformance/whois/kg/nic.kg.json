@@ -1,0 +1,15 @@
+{
+  "domain": "nic.kg",
+  "tld": "kg",
+  "whoisServer": "whois.kg",
+  "raw": "% This is the .kg ccTLD Whois server\n% Register your own domain at https://www.cctld.kg\n% Whois web service - https://www.cctld.kg/whois\n\nDomain NIC.KG (ACTIVE)\n\nAdministrative Contact:\n   PID: AI-40958-KG\n   Name: KV GmbH\n   Address: Германия DE Osnabrueck Martinistr. 3\n   Email: kv@kg.internetx.com\n   phone: +49-541-95224925\n   fax: +49-541-95224926\n\nTechnical Contact:\n   PID: AI-40958-KG\n   Name: KV GmbH\n   Address: Германия DE Osnabrueck Martinistr. 3\n   Email: kv@kg.internetx.com\n   phone: +49-541-95224925\n   fax: +49-541-95224926\n\nBilling Contact:\n   PID: 12509-KG\n   Name: InterNetX GmbH\n   Address: Германия Bayern Regensburg Johanna-Dachs-Str. 55\n   Email: nic-kg@domains.internetx.de\n   phone: +49-941-59559482\n   fax: +49-941-59579050\n\n\nRecord created: Tue Jan 16 10:31:46 2001\nRecord last updated on:  Tue Mar  3 21:02:44 2026\nRecord expires on: Mon Mar 22 23:59:00 2027\n\nName servers in the listed order:\n\nNS1.WEBSITE.ORG\nNS2.WEBSITE.ORG\n\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": null,
+    "created": "2001-01-16T10:31:46.000Z",
+    "updated": "2026-03-03T21:02:44.000Z",
+    "expiration": "2027-03-22T23:59:00.000Z",
+    "registrar": null
+  }
+}

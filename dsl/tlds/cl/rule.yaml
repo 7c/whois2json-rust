@@ -5,6 +5,7 @@ lineEndings: lf
 detect:
   - when: { containsAny: ["Access blocked.", "temporarily blocked"] }
     outcome: error
+    errorKind: caller
     message: "rate limited"
   - when: { contains: ": no entries found." }
     outcome: free
@@ -16,8 +17,8 @@ detect:
     outcome: registered
   - default: throw
 extract:
-  created:     { regex: "^Creation date:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
-  expiration:  { regex: "^Expiration date:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  created:     { regex: "^Creation date:\\s*(.+)", date: ymdhms }
+  expiration:  { regex: "^Expiration date:\\s*(.+)", date: ymdhms }
   nameservers: { kvMulti: "Name server", transform: [firstToken, lower] }
   status:      { kvMulti: "Status", transform: [trim], map: cl }
   registrar:

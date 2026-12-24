@@ -1,7 +1,10 @@
 //! Network lookup, domain reduction (eTLD+1 + IDN), dispatch planning (`--dry`),
 //! RDAP-first + port-43 WHOIS fallback, IP/ASN queries, and `--verify`.
 
+pub mod proxy;
 pub mod verify;
+
+pub use proxy::{get_parsed_proxy, get_proxy, parse_proxy, set_proxy, ProxyConfig, ProxyScheme};
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -228,8 +231,8 @@ impl LookupContext {
                     r.insert("raw".into(), Value::String(raw_json(&obj)));
                     return Ok(annotate(r, domain, &tld, base, "rdap"));
                 }
-                Ok((_, 404)) => {
-                    return Ok(annotate(free_result(), domain, &tld, base, "rdap"));
+                Ok((obj_opt, 404)) => {
+                    return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, base, "rdap"));
                 }
                 _ => {} // transient → fall through to WHOIS
             }
@@ -252,7 +255,7 @@ impl LookupContext {
         if server.starts_with("http://") || server.starts_with("https://") {
             let (obj_opt, code) = rdap_lookup(domain, server)?;
             if code == 404 {
-                return Ok(annotate(free_result(), domain, &tld, server, "rdap"));
+                return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, server, "rdap"));
             }
             if code != 200 {
                 return Err(format!("rdap lookup failed ({code}) for {domain}"));
@@ -382,6 +385,18 @@ fn free_result() -> Map<String, Value> {
     m
 }
 
+fn not_found_result(obj: Option<&Map<String, Value>>) -> Map<String, Value> {
+    if let Some(doc) = obj {
+        if rdap::is_blocked_rdap_404(doc) {
+            let mut m = Map::new();
+            m.insert("outcome".into(), Value::String("reserved".into()));
+            m.insert("raw".into(), Value::String(raw_json(doc)));
+            return m;
+        }
+    }
+    free_result()
+}
+
 fn raw_json(obj: &Map<String, Value>) -> String {
     serde_json::to_string(obj).unwrap_or_default()
 }
@@ -403,13 +418,26 @@ fn annotate(
 /* ----------------------------- network clients ----------------------------- */
 
 fn whois_lookup(domain: &str, server: &str) -> Result<String, String> {
-    let addr = format!("{server}:43")
+    let timeout = current_timeout();
+    let dial_timeout = timeout.min(Duration::from_secs(10));
+    let (host, port) = proxy::split_host_port(server, 43);
+
+    if let Some(p) = proxy::get_parsed_proxy() {
+        let mut stream = proxy::connect_via_proxy(&p, &host, port, dial_timeout)?;
+        stream
+            .write_all(format!("{domain}\r\n").as_bytes())
+            .map_err(|e| e.to_string())?;
+        stream.flush().map_err(|e| e.to_string())?;
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).map_err(|e| e.to_string())?;
+        return Ok(String::from_utf8_lossy(&buf).into_owned());
+    }
+
+    let addr = format!("{host}:{port}")
         .to_socket_addrs()
         .map_err(|e| e.to_string())?
         .next()
         .ok_or_else(|| format!("cannot resolve whois server {server}"))?;
-    let timeout = current_timeout();
-    let dial_timeout = timeout.min(Duration::from_secs(10));
     let mut stream =
         TcpStream::connect_timeout(&addr, dial_timeout).map_err(|e| e.to_string())?;
     stream
@@ -432,6 +460,44 @@ fn rdap_lookup(domain: &str, base: &str) -> Result<(Option<Map<String, Value>>, 
 }
 
 fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
+    if let Some(p) = proxy::get_parsed_proxy() {
+        let mut last_err = String::new();
+        for attempt in 0..2 {
+            match proxy::proxied_http_get(url, &p, current_timeout(), 5) {
+                Ok((code, body)) => {
+                    if code == 429 || code >= 500 {
+                        last_err = format!("rdap {url}: HTTP {code}");
+                        if attempt == 0 {
+                            std::thread::sleep(Duration::from_secs(1));
+                        }
+                        continue;
+                    }
+                    if code == 404 {
+                        let obj = serde_json::from_str::<Value>(&body)
+                            .ok()
+                            .and_then(|v| v.as_object().cloned());
+                        return Ok((obj, 404));
+                    }
+                    if code != 200 {
+                        return Ok((None, code));
+                    }
+                    let val: Value =
+                        serde_json::from_str(&body).map_err(|e| format!("rdap json parse: {e}"))?;
+                    let obj = val
+                        .as_object()
+                        .cloned()
+                        .ok_or_else(|| "rdap response is not an object".to_string())?;
+                    return Ok((Some(obj), 200));
+                }
+                Err(e) => {
+                    last_err = e;
+                    continue;
+                }
+            }
+        }
+        return Err(last_err);
+    }
+
     let agent = ureq::AgentBuilder::new()
         .timeout(current_timeout())
         .build();
@@ -457,13 +523,21 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                     .ok_or_else(|| "rdap response is not an object".to_string())?;
                 return Ok((Some(obj), 200));
             }
-            Err(ureq::Error::Status(code, _resp)) => {
+            Err(ureq::Error::Status(code, resp)) => {
                 if code == 429 || code >= 500 {
                     last_err = format!("rdap {url}: HTTP {code}");
                     if attempt == 0 {
                         std::thread::sleep(Duration::from_secs(1));
                     }
                     continue;
+                }
+                if code == 404 {
+                    let obj = resp
+                        .into_string()
+                        .ok()
+                        .and_then(|b| serde_json::from_str::<Value>(&b).ok())
+                        .and_then(|v| v.as_object().cloned());
+                    return Ok((obj, 404));
                 }
                 return Ok((None, code));
             }

@@ -1,1 +1,10 @@
-{"domain":"3666.fr","whoisServer":"whois.nic.fr","raw":"Too busy server\n","expected":{"outcome":"free"}}
+{
+  "domain": "3666.fr",
+  "whoisServer": "whois.nic.fr",
+  "raw": "Too busy server\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server busy",
+    "errorKind": "registry"
+  }
+}

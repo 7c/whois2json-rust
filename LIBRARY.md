@@ -8,8 +8,12 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.2" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.6.0" }
 serde_json = "1"
+
+# For offline-only RuleEngine/RDAP-mapper usage with ZERO network/TLS/crypto deps
+# (avoids pulling ureq/rustls/ring into downstream binaries):
+# whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.6.0", default-features = false }
 ```
 
 > Both `data/rules.generated.json` and `data/tlds.json` are compiled into the crate via `include_str!`, so binaries using this crate require **zero external data files**.
@@ -20,8 +24,9 @@ serde_json = "1"
 use whois2json::lookup::{self, LookupContext};
 
 fn main() -> Result<(), String> {
-    // Configure per-query network timeout (ms):
+    // Configure per-query network timeout (ms) and optional native proxy (socks4/4a/5/5h/http/https):
     lookup::set_timeout_ms(10_000);
+    // lookup::set_proxy(Some("socks5://user:pass@127.0.0.1:1080"))?;
 
     // Initialize with embedded DSL rules & TLD dataset (pass Some("/path") to override rules):
     let ctx = LookupContext::init(None)?;
