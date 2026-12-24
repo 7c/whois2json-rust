@@ -1,0 +1,14 @@
+# .jp — JPRS WHOIS (whois.jprs.jp). Handles both default Japanese and /e English responses.
+tld: jp
+expectWhoisServer: whois.jprs.jp
+lineEndings: lf
+detect:
+  - when: { contains: "No match!!" }
+    outcome: free
+  - when: { matches: "\\[(?:Domain Name|ドメイン名)\\]" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { regex: "^\\[(?:Created on|登録年月日)\\]\\s*(\\d{4}/\\d{2}/\\d{2})", date: ymd-slash }
+  updated:    { regex: "^\\[(?:Last Updated|最終更新)\\]\\s*(\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymd-slash }
+  expiration: { regex: "^\\[(?:Expires on|有効期限)\\]\\s*(\\d{4}/\\d{2}/\\d{2})", date: ymd-slash }

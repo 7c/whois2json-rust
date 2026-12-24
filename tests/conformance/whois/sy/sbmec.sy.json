@@ -1,0 +1,9 @@
+{
+  "domain": "sbmec.sy",
+  "tld": "sy",
+  "whoisServer": "whois.tld.sy",
+  "raw": "Domain Name: sbmec.sy\nDomain Status: No Object Found\n>>> Last update of WHOIS database: 2026-06-25T19:30:09.569Z <<<\n\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

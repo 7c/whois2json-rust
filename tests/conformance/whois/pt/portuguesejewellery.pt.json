@@ -1,0 +1,20 @@
+{
+  "domain": "portuguesejewellery.pt",
+  "tld": "pt",
+  "whoisServer": "whois.dns.pt",
+  "raw": "Domain: portuguesejewellery.pt\nDomain Status: Pending Delete\nCreation Date: 27/06/2019 00:00:51\nExpiration Date: 26/06/2026 00:00:51\nOwner Name: \nOwner Address: \nOwner Locality: \nOwner ZipCode: \nOwner Locality ZipCode: \nOwner Country Code: \nOwner Email: \nAdmin Name: 100 LIMITE - SERVIÇOS DE INTERNET ONLINE, LDA\nAdmin Address: Rua 44-A, Nº 2, Edificio Guadiana, Cx. Postal 5129\nAdmin Locality: Barreiro\nAdmin ZipCode: 2831-904\nAdmin Locality ZipCode: Barreiro\nAdmin Country Code: PT\nAdmin Email: dns@100.pt\nName Server: ns1.dnscpanel.com | IPv4:  and IPv6: \nName Server: ns2.dnscpanel.com | IPv4:  and IPv6: \n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2019-06-27T00:00:51.000Z",
+    "updated": null,
+    "expiration": "2026-06-26T00:00:51.000Z",
+    "nameservers": [
+      "ns1.dnscpanel.com",
+      "ns2.dnscpanel.com"
+    ],
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": null
+  }
+}

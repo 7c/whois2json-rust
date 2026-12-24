@@ -1,0 +1,23 @@
+{
+  "domain": "klev.su",
+  "tld": "su",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        KLEV.SU\nstate:         REGISTERED, NOT DELEGATED\nperson:        Private Person\ne-mail:        ya@yobss.ru\nregistrar:     ARDIS-SU\ncreated:       2026-06-24T11:15:23Z\npaid-till:     2027-06-24T11:15:23Z\nfree-date:     2027-07-27\nsource:        TCI\n\nLast updated on 2026-06-27T03:38:01Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-06-24T11:15:23.000Z",
+    "updated": null,
+    "expiration": "2027-06-24T11:15:23.000Z",
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "ARDIS-SU",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

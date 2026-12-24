@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.ls",
+  "tld": "ls",
+  "whoisServer": "whois.nic.ls",
+  "raw": "No record found for 'whois2json-probe-free-zzqx9.ls'.\n>>> Terms: Data provided for information purposes only.\n>>> Rate limited; bulk access prohibited.\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

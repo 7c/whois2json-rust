@@ -1,0 +1,24 @@
+{
+  "domain": "mknet.mk",
+  "tld": "mk",
+  "whoisServer": "whois.marnet.mk",
+  "raw": "% Domain Information over Whois protocol\n%\n% MARnet whois proxy server\n% Timestamp: Sat Jun 27 2026 06:25:18\n\ndomain:       mknet.mk\r\nregistrant:   VMEDIA-R5661\r\nadmin-c:      VMEDIA-C4962\r\nnsset:        VMEDIA-N9566\r\nregistrar:    VMEDIA-REG\r\nstatus:       The domain isn't generated in the zone\r\nstatus:       Domain expired\r\nregistered:   13.04.2023 20:34:20\r\nchanged:      21.09.2025 23:04:41\r\nexpire:       13.04.2026\r\n\r\ncontact:      VMEDIA-R5661\r\nname:         Горан Котевски\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      MK\r\nphone:        DATA REDACTED\r\ne-mail:       kotevskimk@gmail.com\r\nregistrar:    VMEDIA-REG\r\ncreated:      DATA REDACTED\r\n\r\ncontact:      VMEDIA-C4962\r\nname:         Горан Котевски\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      MK\r\nphone:        DATA REDACTED\r\ne-mail:       kotevskimk@gmail.com\r\nregistrar:    VMEDIA-REG\r\ncreated:      DATA REDACTED\r\n\r\nnsset:        VMEDIA-N9566\r\nnserver:      ns1.nmkhost.net \r\nnserver:      ns2.nmkhost.net \r\ntech-c:       VMEDIA-C5269\r\nregistrar:    VMEDIA-REG\r\ncreated:      01.09.2024 15:34:14\r\n\r\ncontact:      VMEDIA-C5269\r\nname:         Горан Котевски\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      MK\r\nphone:        DATA REDACTED\r\ne-mail:       kotevskimk@gmail.com\r\nregistrar:    VMEDIA-REG\r\ncreated:      DATA REDACTED\r\n\r\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2023-04-13T20:34:20.000Z",
+    "updated": "2025-09-21T23:04:41.000Z",
+    "expiration": "2026-04-13T00:00:00.000Z",
+    "nameservers": [
+      "ns1.nmkhost.net",
+      "ns2.nmkhost.net"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "VMEDIA-REG",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "partly.bh",
+  "tld": "bh",
+  "whoisServer": "whois.nic.bh",
+  "raw": "The queried object does not exist: DOMAIN NOT FOUND\r\n\r\n>>> Last update of WHOIS database: 2026-06-27T01:50:30.0Z <<<\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

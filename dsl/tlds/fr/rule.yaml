@@ -1,0 +1,19 @@
+# .fr — AFNIC (whois.nic.fr). RIPE-style flat block; eppstatus (multi) maps via epp
+# (active→ok, associated→skipped); Expiry Date = expiration; last-update = updated.
+tld: fr
+expectWhoisServer: whois.nic.fr
+lineEndings: lf
+detect:
+  - when: { containsAny: ['No entries found'] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: free
+extract:
+  created:     { kv: "created", date: iso }
+  updated:     { kv: "last-update", date: iso }
+  expiration:  { kv: "Expiry Date", date: iso }
+  nameservers: { kvMulti: "nserver" }
+  status:      { kvMulti: "eppstatus", map: epp }
+  registrar:
+    name: { kv: "registrar" }

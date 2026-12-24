@@ -1,0 +1,27 @@
+{
+  "domain": "steamed.st",
+  "tld": "st",
+  "whoisServer": "whois.nic.st",
+  "raw": "Whois Server Version 3.3.2\n\nDomain Name: steamed.st\nRegistrar: NETIM\nName Server: 5273.ns1.abovedomains.com\nName Server: 5273.ns2.abovedomains.com\nStatus: redemptionPeriod, serverHold\nUpdated Date: 2026-06-10\nCreation Date: 2025-04-30\nExpiration Date: 2026-04-30\n\n>>> Last update of whois database: 2026-06-27T03:06:16Z <<<\n\nThe data in the WHOIS database is protected by copyright.\n\nBy submitting a WHOIS query, you agree that you will use this data only for lawful purposes according with the terms and policy that is publicly available on https://www.nic.st/terms-of-service and that, under no circumstances will you use this data to allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations via direct mail, electronic mail, or by telephone; in contravention of any applicable data and privacy protection laws; or to enable high volume, automated, electronic processes that apply to the registry (or its systems).\nCompilation, repackaging, dissemination, or other use of the WHOIS database in its entirety, or of a substantial portion thereof, is not allowed without ST Registry prior written permission.\nBy executing this query, in any manner whatsoever, you agree to abide by these terms. In some limited cases, domains that might appear as available in whois might not actually be available as they could be already registered and the whois not yet updated and/or they could be part of the Restricted list. In this cases, performing a check through your Registrar's (EPP check) will give you the actual status of the domain.\n\nST Registry reserves the right to modify or change these conditions at any time without prior or subsequent notification of any kind.\n\nDOMAIN: steamed.st\n\nREGISTRATION-SERVICE-PROVIDER: NETIM\nURL: www.netim.com\n\ncreated-date:    2025-04-30 05:49:42\nupdated-date:    2026-06-10 00:52:02\nexpiration-date: 2026-04-30 05:49:42\n\nregistrant-organization: GDPR protected\nregistrant-name:         GDPR protected (GDPR protected)\nregistrant-street:       GDPR protected\nregistrant-city:         GDPR protected\nregistrant-state:        GDPR protected\nregistrant-zip:          GDPR protected\nregistrant-country:      FR\nregistrant-phone:        GDPR protected\nregistrant-fax:          GDPR protected\nregistrant-email:        GDPR protected\n\nadmin-organization: GDPR protected\nadmin-name:         GDPR protected (GDPR protected)\nadmin-street:       GDPR protected\nadmin-city:         GDPR protected\nadmin-state:        GDPR protected\nadmin-zip:          GDPR protected\nadmin-country:      FR\nadmin-phone:        GDPR protected\nadmin-fax:          GDPR protected\nadmin-email:        GDPR protected\n\ntech-organization: GDPR protected\ntech-name:         GDPR protected (GDPR protected)\ntech-street:       GDPR protected\ntech-city:         GDPR protected\ntech-state:        GDPR protected\ntech-zip:          GDPR protected\ntech-country:      FR\ntech-phone:        GDPR protected\ntech-fax:          GDPR protected\ntech-email:        GDPR protected\n\nbilling-organization: GDPR protected\nbilling-name:         GDPR protected (GDPR protected)\nbilling-street:       GDPR protected\nbilling-city:         GDPR protected\nbilling-state:        GDPR protected\nbilling-zip:          GDPR protected\nbilling-country:      FR\nbilling-phone:        GDPR protected\nbilling-fax:          GDPR protected\nbilling-email:        GDPR protected\n\nnameserver: 5273.ns1.abovedomains.com\nnameserver: 5273.ns2.abovedomains.com\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-04-30T00:00:00.000Z",
+    "updated": "2026-06-10T00:00:00.000Z",
+    "expiration": "2026-04-30T00:00:00.000Z",
+    "nameservers": [
+      "5273.ns1.abovedomains.com",
+      "5273.ns2.abovedomains.com"
+    ],
+    "status": [
+      "redemptionPeriod",
+      "serverHold"
+    ],
+    "registrar": {
+      "name": "NETIM",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

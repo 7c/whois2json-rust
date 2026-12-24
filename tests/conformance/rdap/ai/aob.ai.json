@@ -1,0 +1,441 @@
+{
+  "domain": "aob.ai",
+  "tld": "ai",
+  "rdapServer": "https://rdap.identitydigital.services/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "Access to RDAP information is provided to assist persons in determining the contents of a domain name registration record in the registry database. The data in this record is provided by Identity Digital or, if the record pertains to a TLD not operated by Identity Digital, then the corresponding primary Registry Operator for informational purposes only, and neither Identity Digital nor the Registry Operator guarantee its accuracy. This service is intended only for query-based access. You agree that you will use this data only for lawful purposes and that, under no circumstances will you use this data to (a) allow, enable, or otherwise support the transmission by e-mail, telephone, or facsimile of mass unsolicited, commercial advertising or solicitations to entities other than the data recipient's own existing customers; or (b) enable high volume, automated, electronic processes that send queries or data to the systems of Identity Digital, a Registrar, or Registry Operator except as reasonably necessary to register domain names or modify existing registrations. When using the RDAP service, please consider the following: the RDAP service is not a replacement for standard EPP commands to the SRS service. RDAP is not considered authoritative for registered domain objects. The RDAP service may be scheduled for downtime during production or OT&E maintenance periods. Queries to the RDAP services are throttled. If too many queries are received from a single IP address within a specified time, the service will begin to reject further queries for a period of time to prevent disruption of RDAP service access. Abuse of the RDAP system through data mining is mitigated by detecting and limiting bulk query access from single sources. Where applicable, the presence of a [Non-Public Data] tag indicates that such data is not made publicly available due to applicable data privacy laws or requirements. Should you wish to contact the registrant, please refer to the RDAP records available through the registrar URL listed above. Access to non-public data may be provided, upon request, where it can be reasonably confirmed that the requester holds a specific legitimate interest and a proper legal basis for accessing the withheld data. Access to the data provided by Identity Digital can be requested by submitting a request via the form found at https://www.identity.digital/about/policies/whois-layered-access/ Identity Digital Inc. and, if applicable, the primary Registry Operators reserve the right to modify these terms at any time. By submitting this query, you agree to abide by this policy."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+            "rel": "terms-of-service",
+            "href": "https://www.identity.digital/policies/rdds-access-policy",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "application/rdap+json"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "ldhName": "aob.ai",
+    "unicodeName": "aob.ai",
+    "nameservers": [
+      {
+        "ldhName": "ns3.afternic.com",
+        "unicodeName": "ns3.afternic.com",
+        "objectClassName": "nameserver",
+        "handle": "747b3fe3c230448cb30fe3e0f0d3c1d3-DONUTS",
+        "status": [
+          "associated"
+        ]
+      },
+      {
+        "ldhName": "ns4.afternic.com",
+        "unicodeName": "ns4.afternic.com",
+        "objectClassName": "nameserver",
+        "handle": "83411f4abb2345f693031e875596d014-DONUTS",
+        "status": [
+          "associated"
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false,
+      "maxSigLife": 1
+    },
+    "objectClassName": "domain",
+    "handle": "aae0850a2f014f51a2d179d64664b1c9-DONUTS",
+    "status": [
+      "client delete prohibited",
+      "client renew prohibited",
+      "client transfer prohibited",
+      "client update prohibited"
+    ],
+    "events": [
+      {
+        "eventAction": "transfer",
+        "eventDate": "2026-06-02T18:52:46.244Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2028-06-06T03:20:25Z"
+      },
+      {
+        "eventAction": "registration",
+        "eventDate": "2022-06-06T03:20:25Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-06-07T18:53:21.804Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:15:14.36Z"
+      }
+    ],
+    "entities": [
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Registration Private"
+            ],
+            [
+              "org",
+              {
+                "type": "work"
+              },
+              "text",
+              "Domains By Proxy, LLC"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.4806242599"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "aob.ai@domainsbyproxy.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "DomainsByProxy.com",
+                  "100 S. Mill Ave, Suite 1600",
+                  ""
+                ],
+                "Tempe",
+                "Arizona",
+                "85281",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant"
+        ],
+        "objectClassName": "entity",
+        "handle": "4dcb5d8c0d8648f5803ae82395ceb80b-DONUTS"
+      },
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Registration Private"
+            ],
+            [
+              "org",
+              {
+                "type": "work"
+              },
+              "text",
+              "Domains By Proxy, LLC"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.4806242599"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "aob.ai@domainsbyproxy.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "DomainsByProxy.com",
+                  "100 S. Mill Ave, Suite 1600",
+                  ""
+                ],
+                "Tempe",
+                "Arizona",
+                "85281",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "technical"
+        ],
+        "objectClassName": "entity",
+        "handle": "528b56664d0a420a8f93979f273cb211-DONUTS"
+      },
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Registration Private"
+            ],
+            [
+              "org",
+              {
+                "type": "work"
+              },
+              "text",
+              "Domains By Proxy, LLC"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.4806242599"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "aob.ai@domainsbyproxy.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "DomainsByProxy.com",
+                  "100 S. Mill Ave, Suite 1600",
+                  ""
+                ],
+                "Tempe",
+                "Arizona",
+                "85281",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "administrative"
+        ],
+        "objectClassName": "entity",
+        "handle": "76fbb35269ea400aa0d637081a1e260e-DONUTS"
+      },
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "GoDaddy.com, LLC"
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "146"
+          }
+        ],
+        "objectClassName": "entity",
+        "handle": "146",
+        "entities": [
+          {
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  ""
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+1.4806242505"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@godaddy.com"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "objectClassName": "entity"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/entity/146",
+            "rel": "self",
+            "href": "https://rdap.identitydigital.services/rdap/entity/146",
+            "type": "application/rdap+json"
+          },
+          {
+            "value": "https://rdap.godaddy.com/v1/",
+            "rel": "about",
+            "href": "https://rdap.godaddy.com/v1/",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+        "rel": "related",
+        "href": "https://rdap.godaddy.com/v1/domain/aob.ai",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+        "rel": "self",
+        "href": "https://rdap.identitydigital.services/rdap/domain/aob.ai",
+        "type": "application/rdap+json"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2022-06-06T03:20:25.000Z",
+    "updated": "2026-06-07T18:53:21.804Z",
+    "expiration": "2028-06-06T03:20:25.000Z",
+    "nameservers": [
+      "ns3.afternic.com",
+      "ns4.afternic.com"
+    ],
+    "status": [
+      "clientDeleteProhibited",
+      "clientRenewProhibited",
+      "clientTransferProhibited",
+      "clientUpdateProhibited"
+    ],
+    "registrar": {
+      "name": "GoDaddy.com, LLC",
+      "url": "https://rdap.identitydigital.services/rdap/entity/146",
+      "id": "146",
+      "email": "abuse@godaddy.com",
+      "phone": "+1.4806242505"
+    },
+    "handle": "aae0850a2f014f51a2d179d64664b1c9-DONUTS",
+    "dnssec": false,
+    "transferred": "2026-06-02T18:52:46.244Z",
+    "redacted": null,
+    "registrant": {
+      "org": "Domains By Proxy, LLC",
+      "country": "US",
+      "state": "Arizona"
+    }
+  }
+}

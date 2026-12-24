@@ -1,0 +1,15 @@
+# .il — ISOC-IL WHOIS (whois.isoc.org.il).
+tld: il
+expectWhoisServer: whois.isoc.org.il
+lineEndings: lf
+detect:
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - when: { contains: "ISOC-IL" }
+    outcome: free
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "assigned", date: dmy }
+  expiration:  { kv: "validity", date: dmy }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }

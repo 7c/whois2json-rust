@@ -1,0 +1,10 @@
+{
+  "domain": "mahamunipagodamandalay.org.mm",
+  "tld": "mm",
+  "whoisServer": "whois.registry.gov.mm",
+  "raw": "Server is busy now, please try again later.\n\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server error / rate limited"
+  }
+}

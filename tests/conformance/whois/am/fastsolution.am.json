@@ -1,0 +1,24 @@
+{
+  "domain": "fastsolution.am",
+  "tld": "am",
+  "whoisServer": "whois.amnic.net",
+  "raw": "%\n%AM TLD whois server #2\n% Please see 'whois -h whois.amnic.net help' for usage.\n%\n\n   Domain name: fastsolution.am\n   Registrar:   globalar (GlobalAR LLC)\n   Status:      on hold\n\n   Registrant:\n      Domain Privacy\n      Byuzandi 1/3\n      Yerevan,  0010\n      AM\n\n   Private contact:\n      GlobalAR\n      LLC\n      Byuzandi 1/3\n      Yerevan, 0010\n      AM\n      info@globalar.com\n      +37460401010\n\n   DNS servers:\n      ns1.reg.am\n      ns2.reg.am\n\n   Registered:    2025-06-13\n   Last modified: 2026-06-13\n   Expires:       2026-06-13\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-06-13T00:00:00.000Z",
+    "updated": "2026-06-13T00:00:00.000Z",
+    "expiration": "2026-06-13T00:00:00.000Z",
+    "nameservers": [
+      "ns1.reg.am",
+      "ns2.reg.am"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "globalar (GlobalAR LLC)",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

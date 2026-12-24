@@ -1,0 +1,9 @@
+{
+  "domain": "parfurmer.lt",
+  "tld": "lt",
+  "whoisServer": "whois.domreg.lt",
+  "raw": "% Hello, this is the DOMREG whois service.\n%\n% By submitting a query you agree not to use the information made\n% available to:\n% - allow, enable or otherwise support the transmission of unsolicited,\n%   commercial advertising or other solicitations whether via email or\n%   otherwise;\n% - target advertising in any possible way;\n% - to cause nuisance in any possible way to the registrants by sending\n%   (whether by automated, electronic processes capable of enabling\n%   high volumes or other possible means) messages to them.\n%\n% Version 0.4\n%\n% For more information please visit https://whois.lt\n%\nDomain:\t\t\tparfurmer.lt\nStatus:\t\t\tavailable\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

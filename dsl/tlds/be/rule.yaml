@@ -1,0 +1,20 @@
+# .be — DNS Belgium WHOIS (whois.dns.be).
+tld: be
+expectWhoisServer: whois.dns.be
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Excessive querying", "Too many requests"] }
+    outcome: error
+    message: "rate limited"
+  - when: { keyEquals: { key: "Status", value: "AVAILABLE", ci: true } }
+    outcome: free
+  - when: { keyEquals: { key: "Status", value: "NOT ALLOWED", ci: true } }
+    outcome: invalid
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  registrar:
+    section: { start: "Registrar:", end: "dedent" }
+    name: { kv: "Name" }
+    url:  { kv: "Website" }

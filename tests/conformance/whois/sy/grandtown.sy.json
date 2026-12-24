@@ -1,0 +1,9 @@
+{
+  "domain": "grandtown.sy",
+  "tld": "sy",
+  "whoisServer": "whois.tld.sy",
+  "raw": "Domain Name: grandtown.sy\nDomain Status: No Object Found\n>>> Last update of WHOIS database: 2026-06-26T10:00:06.692Z <<<\n\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

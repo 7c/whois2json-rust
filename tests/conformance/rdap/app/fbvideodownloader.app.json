@@ -1,0 +1,331 @@
+{
+  "domain": "fbvideodownloader.app",
+  "tld": "app",
+  "rdapServer": "https://pubapi.registry.google/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1"
+    ],
+    "objectClassName": "domain",
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "roles": [
+              "abuse"
+            ],
+            "status": [
+              "active"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Abuse Complaints"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": [
+                      "voice"
+                    ]
+                  },
+                  "uri",
+                  "tel:+1.8556933839"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abusecomplaints@registrarsec.com"
+                ]
+              ]
+            ]
+          }
+        ],
+        "handle": "2475",
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/entity/2475",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "publicIds": [
+          {
+            "identifier": "2475",
+            "type": "IANA Registrar ID"
+          }
+        ],
+        "remarks": [
+          {
+            "description": [
+              "Summary data only. For complete data, send a specific query for the object."
+            ],
+            "title": "Incomplete Data",
+            "type": "object truncated due to unexplainable reasons"
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "RegistrarSEC, LLC"
+            ]
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventActor": "tldregistrar",
+        "eventDate": "2023-03-29T17:14:55.158Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-03-29T17:14:55.158Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:22.970Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-03-04T00:30:56.535Z"
+      }
+    ],
+    "handle": "DF589B60A-APP",
+    "ldhName": "fbvideodownloader.app",
+    "links": [
+      {
+        "href": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app",
+        "rel": "self",
+        "type": "application/rdap+json",
+        "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+      },
+      {
+        "href": "https://rdap.registrarsec.com/rdap/domain/fbvideodownloader.app",
+        "rel": "related",
+        "type": "application/rdap+json",
+        "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+      }
+    ],
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "handle": "1513051_Q9JYB4C-GOOGLE",
+        "ldhName": "a.ns.facebook.com",
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/nameserver/a.ns.facebook.com",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "remarks": [
+          {
+            "description": [
+              "Summary data only. For complete data, send a specific query for the object."
+            ],
+            "title": "Incomplete Data",
+            "type": "object truncated due to unexplainable reasons"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "1509412_Q9JYB4C-GOOGLE",
+        "ldhName": "b.ns.facebook.com",
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/nameserver/b.ns.facebook.com",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "remarks": [
+          {
+            "description": [
+              "Summary data only. For complete data, send a specific query for the object."
+            ],
+            "title": "Incomplete Data",
+            "type": "object truncated due to unexplainable reasons"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "4151ADDEE-GOOGLE",
+        "ldhName": "c.ns.facebook.com",
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/nameserver/c.ns.facebook.com",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "remarks": [
+          {
+            "description": [
+              "Summary data only. For complete data, send a specific query for the object."
+            ],
+            "title": "Incomplete Data",
+            "type": "object truncated due to unexplainable reasons"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "4157C3821-GOOGLE",
+        "ldhName": "d.ns.facebook.com",
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/nameserver/d.ns.facebook.com",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "remarks": [
+          {
+            "description": [
+              "Summary data only. For complete data, send a specific query for the object."
+            ],
+            "title": "Incomplete Data",
+            "type": "object truncated due to unexplainable reasons"
+          }
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false,
+      "zoneSigned": true
+    },
+    "status": [
+      "client delete prohibited",
+      "client transfer prohibited",
+      "client update prohibited"
+    ],
+    "notices": [
+      {
+        "description": [
+          "By querying our Domain Database as part of the RDAP pilot program (RDAP Domain Database), you are agreeing to comply with these terms and acknowledging that your information will be used in accordance with Charleston Road Registry's Privacy Policy (https://www.registry.google/about/privacy.html), so please read the terms and Privacy Policy carefully.",
+          "Any information provided is 'as is' without any guarantee of accuracy.",
+          "Please do not misuse the RDAP Domain Database. It is intended solely for query-based access on an experimental basis and should not be used for or relied upon for any other purpose.",
+          "Don't use the RDAP Domain Database to allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations.",
+          "Don't access our RDAP Domain Database through the use of high volume, automated electronic processes that send queries or data to the systems of Charleston Road Registry or any ICANN-accredited registrar.",
+          "You may only use the information contained in the RDAP Domain Database for lawful purposes.",
+          "Do not compile, repackage, disseminate, or otherwise use the information contained in the RDAP Domain Database in its entirety, or in any substantial portion, without our prior written permission.",
+          "We may retain certain details about queries to our RDAP Domain Database for the purposes of detecting and preventing misuse.",
+          "We reserve the right to restrict or deny your access to the RDAP Domain Database if we suspect that you have failed to comply with these terms.",
+          "We reserve the right to modify or discontinue our participation in the RDAP pilot program and suspend or terminate access to the RDAP Domain Database at any time and for any reason in our sole discretion.",
+          "Reminder that underlying Registrant data may be requested via ICANN's RDRS service (https://rdrs.icann.org/).",
+          "We reserve the right to modify this agreement at any time.",
+          ""
+        ],
+        "links": [
+          {
+            "href": "https://pubapi.registry.google/rdap/help/tos",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          },
+          {
+            "href": "https://www.registry.google/policies/rdap-terms/",
+            "rel": "terms-of-service",
+            "type": "text/html",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "title": "RDAP Terms of Service"
+      },
+      {
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "href": "https://icann.org/epp",
+            "rel": "glossary",
+            "type": "text/html",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "title": "Status Codes"
+      },
+      {
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "href": "https://icann.org/wicf",
+            "rel": "help",
+            "type": "text/html",
+            "value": "https://pubapi.registry.google/rdap/domain/fbvideodownloader.app"
+          }
+        ],
+        "title": "RDDS Inaccuracy Complaint Form"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2023-03-29T17:14:55.158Z",
+    "updated": "2026-03-04T00:30:56.535Z",
+    "expiration": "2027-03-29T17:14:55.158Z",
+    "nameservers": [
+      "a.ns.facebook.com",
+      "b.ns.facebook.com",
+      "c.ns.facebook.com",
+      "d.ns.facebook.com"
+    ],
+    "status": [
+      "clientDeleteProhibited",
+      "clientTransferProhibited",
+      "clientUpdateProhibited"
+    ],
+    "registrar": {
+      "name": "RegistrarSEC, LLC",
+      "url": "https://pubapi.registry.google/rdap/entity/2475",
+      "id": "2475",
+      "email": "abusecomplaints@registrarsec.com",
+      "phone": "+1.8556933839"
+    },
+    "handle": "DF589B60A-APP",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": null,
+    "registrant": null
+  }
+}

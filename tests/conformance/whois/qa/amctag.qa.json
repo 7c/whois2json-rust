@@ -1,0 +1,27 @@
+{
+  "domain": "amctag.qa",
+  "tld": "qa",
+  "whoisServer": "whois.registry.qa",
+  "raw": "Domain Name:                     amctag.qa\r\nLast Modified:                   23-Jun-2026 07:02:45 UTC\r\nRegistrar Name:                  Q HOST TECHNOLOGIES\r\nStatus:                          serverHold (Expired)\r\nStatus:                          serverUpdateProhibited (Expired)\r\n\r\nName Server:                     ns1.boxsecured.com\r\nName Server:                     ns2.boxsecured.com\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": "2026-06-23T07:02:45.000Z",
+    "expiration": null,
+    "nameservers": [
+      "ns1.boxsecured.com",
+      "ns2.boxsecured.com"
+    ],
+    "status": [
+      "serverHold",
+      "serverUpdateProhibited"
+    ],
+    "registrar": {
+      "name": "Q HOST TECHNOLOGIES",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

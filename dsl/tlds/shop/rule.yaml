@@ -1,0 +1,34 @@
+# .shop — GMO Registry (whois.nic.shop). Regular gTLD. Ported from src/parsers/shop/gemini.ts.
+tld: shop
+expectWhoisServer: whois.nic.shop
+lineEndings: crlf
+detect:
+  - when: { contains: 'Server is busy now, please try again later' }
+    outcome: error
+    message: "Server is busy"
+  - when: { contains: 'This is a reserved name.' }
+    outcome: reserved
+  - when: { contains: 'The queried object does not exist: DOMAIN NOT FOUND' }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Registry Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Creation Date",        date: iso, required: true }
+  updated:     { kv: "Updated Date",         date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso, required: true }
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar IANA ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }
+    whoisServer: { kv: "Registrar WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

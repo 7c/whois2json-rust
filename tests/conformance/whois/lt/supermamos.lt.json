@@ -1,0 +1,26 @@
+{
+  "domain": "supermamos.lt",
+  "tld": "lt",
+  "whoisServer": "whois.domreg.lt",
+  "raw": "% Hello, this is the DOMREG whois service.\n%\n% By submitting a query you agree not to use the information made\n% available to:\n% - allow, enable or otherwise support the transmission of unsolicited,\n%   commercial advertising or other solicitations whether via email or\n%   otherwise;\n% - target advertising in any possible way;\n% - to cause nuisance in any possible way to the registrants by sending\n%   (whether by automated, electronic processes capable of enabling\n%   high volumes or other possible means) messages to them.\n%\n% Version 0.4\n%\n% For more information please visit https://whois.lt\n%\nDomain:\t\t\tsupermamos.lt\nStatus:\t\t\tpendingDelete\nRegistered:\t\t2020-06-23\nExpires:\t\t2026-06-24\n%\nRegistrar:\t\tHOSTINGER operations, UAB\nRegistrar website:\thttps://www.hostinger.lt\nRegistrar email:\tTechsupport@hostinger.com\n%\nNameserver:\t\tns1.dns-parking.com\t\nNameserver:\t\tns2.dns-parking.com\t\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2020-06-23T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2026-06-24T00:00:00.000Z",
+    "nameservers": [
+      "ns1.dns-parking.com",
+      "ns2.dns-parking.com"
+    ],
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": {
+      "name": "HOSTINGER operations, UAB",
+      "url": "https://www.hostinger.lt",
+      "id": null,
+      "email": "Techsupport@hostinger.com",
+      "phone": null
+    }
+  }
+}

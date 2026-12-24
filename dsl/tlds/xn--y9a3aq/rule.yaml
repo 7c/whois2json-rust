@@ -1,0 +1,24 @@
+# .xn--y9a3aq — AMNIC WHOIS (whois.amnic.net).
+tld: xn--y9a3aq
+expectWhoisServer: whois.amnic.net
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Wrong top level domain", "Syntax error"] }
+    outcome: invalid
+  - when: { contains: "Reserved name:" }
+    outcome: reserved
+  - when: { contains: "No match" }
+    outcome: free
+  - when: { keyExists: "Domain name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "Registered", date: iso }
+  updated:    { kv: "Last modified", date: iso }
+  expiration: { kv: "Expires", date: iso }
+  nameservers:
+    section: { start: "DNS servers:", end: "blank" }
+    transform: [firstToken, lower]
+  status:     { kvMulti: "Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    name: { kv: "Registrar" }

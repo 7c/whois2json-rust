@@ -1,0 +1,26 @@
+{
+  "domain": "gumilev-center.su",
+  "tld": "su",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        GUMILEV-CENTER.SU\nnserver:       coby.ns.cloudflare.com.\nnserver:       ligia.ns.cloudflare.com.\nstate:         REGISTERED, NOT DELEGATED\nperson:        Private Person\ne-mail:        ivanokirill32@gmail.com\nregistrar:     DOMAINSHOP-SU\ncreated:       2025-11-08T05:25:58Z\npaid-till:     2026-11-08T05:25:58Z\nfree-date:     2026-12-11\nsource:        TCI\n\nLast updated on 2026-06-27T04:18:01Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-11-08T05:25:58.000Z",
+    "updated": null,
+    "expiration": "2026-11-08T05:25:58.000Z",
+    "nameservers": [
+      "coby.ns.cloudflare.com",
+      "ligia.ns.cloudflare.com"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "DOMAINSHOP-SU",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

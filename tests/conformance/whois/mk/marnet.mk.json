@@ -1,0 +1,25 @@
+{
+  "domain": "marnet.mk",
+  "tld": "mk",
+  "whoisServer": "whois.marnet.mk",
+  "raw": "% Domain Information over Whois protocol\n%\n% MARnet whois proxy server\n% Timestamp: Thu Dec 24 2026 15:44:25\n\ndomain:       marnet.mk\r\nregistrant:   MARNET-R08502\r\nadmin-c:      MARNET-C18591\r\nnsset:        MARNET-NS15031\r\nregistrar:    MARNET-REG\r\nregistered:   22.05.2008 14:00:00\r\nchanged:      13.08.2023 16:38:49\r\nexpire:       22.05.2032\r\n\r\ncontact:      MARNET-R08502\r\norg:          Македонска академска истражувачка мрежа Скопје\r\nname:         МАРнет\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      MK\r\nphone:        DATA REDACTED\r\ne-mail:       info@marnet.mk\r\nregistrar:    MARNET-REG\r\ncreated:      DATA REDACTED\r\n\r\ncontact:      MARNET-C18591\r\nname:         Александар Поповски\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      DATA REDACTED\r\naddress:      MK\r\nphone:        DATA REDACTED\r\ne-mail:       info@marnet.mk\r\nregistrar:    MARNET-REG\r\ncreated:      DATA REDACTED\r\n\r\nnsset:        MARNET-NS15031\r\nnserver:      dns.marnet.mk (185.162.192.33)\r\nnserver:      ns1.io.mk \r\nnserver:      ns2.io.mk \r\ntech-c:       MARNET-C18591\r\nregistrar:    MARNET-REG\r\ncreated:      13.08.2023 16:37:55\r\n\r\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2008-05-22T14:00:00.000Z",
+    "updated": "2023-08-13T16:38:49.000Z",
+    "expiration": "2032-05-22T00:00:00.000Z",
+    "nameservers": [
+      "dns.marnet.mk",
+      "ns1.io.mk",
+      "ns2.io.mk"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "MARNET-REG",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.bo",
+  "tld": "bo",
+  "whoisServer": "whois.nic.bo",
+  "raw": "\r\n\r\nwhois.nic.bo solo acepta consultas con dominios .bo",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,13 @@
+# .tg — NICTogo JWhoisServer WHOIS (whois.nic.tg).
+tld: tg
+expectWhoisServer: whois.nic.tg
+lineEndings: lf
+detect:
+  - when: { contains: "NO OBJECT FOUND!" }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { regex: "^Activation:\\.+(\\d{4}-\\d{2}-\\d{2})", date: iso }
+  expiration: { regex: "^Expiration:\\.+(\\d{4}-\\d{2}-\\d{2})", date: iso }

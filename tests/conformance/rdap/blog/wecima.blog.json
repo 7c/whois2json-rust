@@ -1,0 +1,652 @@
+{
+  "domain": "wecima.blog",
+  "tld": "blog",
+  "rdapServer": "https://rdap.blog.fury.ca/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "rdap_level_0",
+      "redacted"
+    ],
+    "handle": "1402694-BLOG",
+    "ldhName": "wecima.blog",
+    "unicodeName": "wecima.blog",
+    "status": [
+      "client transfer prohibited",
+      "server transfer prohibited"
+    ],
+    "port43": "whois.spaceship.com",
+    "links": [
+      {
+        "href": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+        "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+        "rel": "self",
+        "title": "Authoritative URL for this resource",
+        "type": "application/rdap+json"
+      },
+      {
+        "href": "https://rdap.spaceship.com/domain/wecima.blog",
+        "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+        "rel": "related",
+        "title": "Registrar's RDAP URL",
+        "type": "application/rdap+json"
+      }
+    ],
+    "notices": [
+      {
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "title": "Status Codes",
+        "links": [
+          {
+            "href": "https://icann.org/epp",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+            "rel": "glossary",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "Service subject to Terms of Use."
+        ],
+        "title": "Terms of Service",
+        "links": [
+          {
+            "href": "https://www.cira.ca/en/resources/documents/about/website-terms-use",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+            "rel": "terms-of-service",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "title": "RDDS Inaccuracy Complaint Form",
+        "links": [
+          {
+            "href": "https://icann.org/wicf",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+            "rel": "help",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "\nUse of CIRA's WHOIS service is governed by the Terms of Use in its Legal\nNotice, available at https://www.cira.ca/en/resources/documents/about/website-terms-use\n\n(c) 2026 Canadian Internet Registration Authority, (http://www.cira.ca/)"
+        ],
+        "title": "Legal Notice",
+        "links": [
+          {
+            "href": "https://www.cira.ca/en/resources/documents/about/website-terms-use",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/wecima.blog",
+            "rel": "help",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2026-04-27T20:22:57Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-04-27T20:22:57Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-05-02T20:28:16Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:21Z"
+      }
+    ],
+    "nameservers": [
+      {
+        "ldhName": "ns1.o2switch.net",
+        "objectClassName": "nameserver"
+      },
+      {
+        "ldhName": "ns2.o2switch.net",
+        "objectClassName": "nameserver"
+      }
+    ],
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "3862",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Spaceship, Inc."
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "org"
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "registrar"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ],
+            [
+              "url",
+              {
+                "type": "home"
+              },
+              "uri",
+              "https://www.spaceship.com/"
+            ]
+          ]
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "3862",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Abuse Contact"
+                ],
+                [
+                  "kind",
+                  {},
+                  "text",
+                  "individual"
+                ],
+                [
+                  "role",
+                  {},
+                  "text",
+                  "abuse"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                [
+                  "tel",
+                  {
+                    "type": [
+                      "voice"
+                    ]
+                  },
+                  "uri",
+                  "tel:+1.9854014545"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@spaceship.com"
+                ],
+                [
+                  "url",
+                  {
+                    "type": "home"
+                  },
+                  "uri",
+                  "https://www.spaceship.com/"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ]
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "3862"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.spaceship.com/",
+            "value": "https://rdap.spaceship.com/",
+            "rel": "about",
+            "title": "Registrar's RDAP URL",
+            "type": "application/rdap+json"
+          }
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "individual"
+            ],
+            [
+              "org",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "registrant"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant"
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "individual"
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "technical"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "technical"
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "redacted": [
+      {
+        "name": {
+          "description": "Administrative Contact"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Billing Contact"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registry Registrant ID"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Name"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='fn')][3]"
+      },
+      {
+        "name": {
+          "type": "Registrant Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "type": "Registrant City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "type": "Registrant Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "type": "Registrant Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Registrant Url"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registry Tech ID"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Name"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='fn')][3]"
+      },
+      {
+        "name": {
+          "description": "Tech Organization"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "description": "Tech City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "description": "Tech Region"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][4]"
+      },
+      {
+        "name": {
+          "description": "Tech Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "description": "Tech Country"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Url"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "description": "Reseller City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "description": "Reseller Region"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][4]"
+      },
+      {
+        "name": {
+          "description": "Reseller Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "description": "Reseller Country"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Url"
+        },
+        "method": "removal"
+      }
+    ],
+    "objectClassName": "domain"
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-04-27T20:22:57.000Z",
+    "updated": "2026-05-02T20:28:16.000Z",
+    "expiration": "2027-04-27T20:22:57.000Z",
+    "nameservers": [
+      "ns1.o2switch.net",
+      "ns2.o2switch.net"
+    ],
+    "status": [
+      "clientTransferProhibited",
+      "serverTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Spaceship, Inc.",
+      "url": "https://www.spaceship.com/",
+      "id": "3862",
+      "email": "abuse@spaceship.com",
+      "phone": "+1.9854014545",
+      "whoisServer": "whois.spaceship.com"
+    },
+    "handle": "1402694-BLOG",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": null
+  }
+}

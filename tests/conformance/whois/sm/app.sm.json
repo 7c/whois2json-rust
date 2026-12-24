@@ -1,0 +1,9 @@
+{
+  "domain": "app.sm",
+  "tld": "sm",
+  "whoisServer": "whois.nic.sm",
+  "raw": "Reserved Domain.\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

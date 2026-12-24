@@ -1,0 +1,23 @@
+# .sm — NIC.SM WHOIS (whois.nic.sm).
+tld: sm
+expectWhoisServer: whois.nic.sm
+lineEndings: lf
+detect:
+  - when: { contains: "service temporarily unavailable" }
+    outcome: error
+    message: "service temporarily unavailable"
+  - when: { contains: "invalid query format" }
+    outcome: invalid
+  - when: { contains: "No entries found." }
+    outcome: free
+  - when: { contains: "Reserved Domain." }
+    outcome: reserved
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created: { kv: "Registration date", date: dmy }
+  nameservers:
+    section: { start: "DNS Servers:", end: "blank" }
+    transform: [firstToken, lower]
+  status: { kvMulti: "Status", transform: [firstToken, lower], map: epp }

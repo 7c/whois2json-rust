@@ -1,0 +1,9 @@
+{
+  "domain": "blog.om",
+  "tld": "om",
+  "whoisServer": "whois.registry.om",
+  "raw": "Reserved Domain Name\r\nURL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\r\n>>> Last update of WHOIS database: 2026-06-27T04:20:24Z <<<\r\n\r\nhttps://tra.gov.om\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "domain": "abcdefgh.site",
+  "tld": "site",
+  "rdapServer": "https://rdap.radix.host/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "redacted"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "The WHOIS information provided in this page has been redacted",
+          "in compliance with ICANN's Temporary Specification for gTLD",
+          "Registration Data.",
+          "",
+          "The data in this record is provided by Tucows Registry for informational",
+          "purposes only, and it does not guarantee its accuracy. Tucows Registry is",
+          "authoritative for whois information in top-level domains it operates",
+          "under contract with the Internet Corporation for Assigned Names and",
+          "Numbers. Whois information from other top-level domains is provided by",
+          "a third-party under license to Tucows Registry.",
+          "",
+          "This service is intended only for query-based access. By using this",
+          "service, you agree that you will use any data presented only for lawful",
+          "purposes and that, under no circumstances will you use (a) data",
+          "acquired for the purpose of allowing, enabling, or otherwise supporting",
+          "the transmission by e-mail, telephone, facsimile or other",
+          "communications mechanism of mass  unsolicited, commercial advertising",
+          "or solicitations to entities other than your existing  customers; or",
+          "(b) this service to enable high volume, automated, electronic processes",
+          "that send queries or data to the systems of any Registrar or any",
+          "Registry except as reasonably necessary to register domain names or",
+          "modify existing domain name registrations.",
+          "",
+          "Tucows Registry reserves the right to modify these terms at any time. By",
+          "submitting this query, you agree to abide by this policy. All rights",
+          "reserved."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+            "rel": "terms-of-service",
+            "href": "https://rdap.radix.host/",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "redacted": [
+      {
+        "name": {
+          "type": "Registrant Contact"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')]",
+        "pathLang": "jsonpath",
+        "method": "removal"
+      }
+    ],
+    "objectClassName": "domain",
+    "handle": "D304368598-CNIC",
+    "ldhName": "abcdefgh.site",
+    "unicodeName": "abcdefgh.site",
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "handle": "H3861566-CNIC",
+        "ldhName": "dns7.parkpage.foundationapi.com",
+        "unicodeName": "dns7.parkpage.foundationapi.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:31.806Z"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "H3861569-CNIC",
+        "ldhName": "dns8.parkpage.foundationapi.com",
+        "unicodeName": "dns8.parkpage.foundationapi.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:31.806Z"
+          }
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "1913",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Namify Domains Inc"
+            ],
+            [
+              "adr",
+              {
+                "cc": "SC"
+              },
+              "text",
+              [
+                "",
+                "",
+                "303 Aarti Chambers, Victoria",
+                "Mahe",
+                "mahe",
+                "038988",
+                ""
+              ]
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.4152256600"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "uri",
+              "tel:+1.5122332920"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "registrarcontact@namify.tech"
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "1913"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "CO_257377bb97f5d40ba34beb4d51ad8e6a-RADIX",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Namify Domains"
+                ],
+                [
+                  "adr",
+                  {
+                    "cc": "AE"
+                  },
+                  "text",
+                  [
+                    "",
+                    "",
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    "Dubai",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+1.4152256600"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@namify.tech"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "events": [
+              {
+                "eventAction": "last update of RDAP database",
+                "eventDate": "2026-06-25T13:14:31.806Z"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdapserver.net/",
+            "rel": "about",
+            "href": "https://rdap.radix.host/rdap/entity/1913",
+            "type": "application/rdap+json"
+          }
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:31.806Z"
+          }
+        ]
+      }
+    ],
+    "status": [
+      "client transfer prohibited",
+      "auto renew period"
+    ],
+    "links": [
+      {
+        "value": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+        "rel": "related",
+        "href": "https://rdapserver.net/domain/abcdefgh.site",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+        "rel": "self",
+        "href": "https://rdap.radix.host/rdap/domain/abcdefgh.site",
+        "type": "application/rdap+json"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventActor": "dotserve",
+        "eventDate": "2022-06-21T13:40:22.000Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-06-21T23:59:59.000Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-06-22T01:01:36.119Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:31.806Z"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2022-06-21T13:40:22.000Z",
+    "updated": "2026-06-22T01:01:36.119Z",
+    "expiration": "2027-06-21T23:59:59.000Z",
+    "nameservers": [
+      "dns7.parkpage.foundationapi.com",
+      "dns8.parkpage.foundationapi.com"
+    ],
+    "status": [
+      "clientTransferProhibited",
+      "autoRenewPeriod"
+    ],
+    "registrar": {
+      "name": "Namify Domains Inc",
+      "url": "https://rdap.radix.host/rdap/entity/1913",
+      "id": "1913",
+      "email": "abuse@namify.tech",
+      "phone": "+1.4152256600"
+    },
+    "handle": "D304368598-CNIC",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": null
+  }
+}

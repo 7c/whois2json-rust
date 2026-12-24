@@ -1,0 +1,329 @@
+{
+  "domain": "artishok.ai",
+  "tld": "ai",
+  "rdapServer": "https://rdap.identitydigital.services/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "Access to RDAP information is provided to assist persons in determining the contents of a domain name registration record in the registry database. The data in this record is provided by Identity Digital or, if the record pertains to a TLD not operated by Identity Digital, then the corresponding primary Registry Operator for informational purposes only, and neither Identity Digital nor the Registry Operator guarantee its accuracy. This service is intended only for query-based access. You agree that you will use this data only for lawful purposes and that, under no circumstances will you use this data to (a) allow, enable, or otherwise support the transmission by e-mail, telephone, or facsimile of mass unsolicited, commercial advertising or solicitations to entities other than the data recipient's own existing customers; or (b) enable high volume, automated, electronic processes that send queries or data to the systems of Identity Digital, a Registrar, or Registry Operator except as reasonably necessary to register domain names or modify existing registrations. When using the RDAP service, please consider the following: the RDAP service is not a replacement for standard EPP commands to the SRS service. RDAP is not considered authoritative for registered domain objects. The RDAP service may be scheduled for downtime during production or OT&E maintenance periods. Queries to the RDAP services are throttled. If too many queries are received from a single IP address within a specified time, the service will begin to reject further queries for a period of time to prevent disruption of RDAP service access. Abuse of the RDAP system through data mining is mitigated by detecting and limiting bulk query access from single sources. Where applicable, the presence of a [Non-Public Data] tag indicates that such data is not made publicly available due to applicable data privacy laws or requirements. Should you wish to contact the registrant, please refer to the RDAP records available through the registrar URL listed above. Access to non-public data may be provided, upon request, where it can be reasonably confirmed that the requester holds a specific legitimate interest and a proper legal basis for accessing the withheld data. Access to the data provided by Identity Digital can be requested by submitting a request via the form found at https://www.identity.digital/about/policies/whois-layered-access/ Identity Digital Inc. and, if applicable, the primary Registry Operators reserve the right to modify these terms at any time. By submitting this query, you agree to abide by this policy."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+            "rel": "terms-of-service",
+            "href": "https://www.identity.digital/policies/rdds-access-policy",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "application/rdap+json"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "ldhName": "artishok.ai",
+    "unicodeName": "artishok.ai",
+    "nameservers": [
+      {
+        "ldhName": "ns4qxz.name.com",
+        "unicodeName": "ns4qxz.name.com",
+        "objectClassName": "nameserver",
+        "handle": "4240ee305add4b0699c2f2b7774c9ed0-DONUTS",
+        "status": [
+          "associated"
+        ]
+      },
+      {
+        "ldhName": "ns1dnx.name.com",
+        "unicodeName": "ns1dnx.name.com",
+        "objectClassName": "nameserver",
+        "handle": "8b15575241bf499b9c0bc92943c0b869-DONUTS",
+        "status": [
+          "associated"
+        ]
+      },
+      {
+        "ldhName": "ns2hkt.name.com",
+        "unicodeName": "ns2hkt.name.com",
+        "objectClassName": "nameserver",
+        "handle": "90b78ba4ccd34141b438f545f4b592a9-DONUTS",
+        "status": [
+          "associated"
+        ]
+      },
+      {
+        "ldhName": "ns3ghw.name.com",
+        "unicodeName": "ns3ghw.name.com",
+        "objectClassName": "nameserver",
+        "handle": "edf301b47c2a432b9412d46dd970db11-DONUTS",
+        "status": [
+          "associated"
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false,
+      "maxSigLife": 1
+    },
+    "objectClassName": "domain",
+    "handle": "476e1cd7aa654a8f8c85be7e73fcecc1-DONUTS",
+    "status": [
+      "client transfer prohibited"
+    ],
+    "events": [
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-03-19T20:45:44.131Z"
+      },
+      {
+        "eventAction": "registration",
+        "eventDate": "2025-03-19T20:45:44.131Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2025-04-06T22:04:42.084Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:15:16.835Z"
+      }
+    ],
+    "entities": [
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Redacted For Privacy"
+            ],
+            [
+              "org",
+              {
+                "type": "work"
+              },
+              "text",
+              "Domain Protection Services, Inc."
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.7208009072"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "uri",
+              "tel:+1.7209758725"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "artishok.ai@protecteddomainservices.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "PO Box 1769",
+                  "",
+                  ""
+                ],
+                "Denver",
+                "CO",
+                "80201",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant",
+          "technical",
+          "administrative"
+        ],
+        "objectClassName": "entity",
+        "handle": "e8ef03d11118415090e5a23f76bbefc7-DONUTS"
+      },
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Name.com, Inc."
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "625"
+          }
+        ],
+        "objectClassName": "entity",
+        "handle": "625",
+        "entities": [
+          {
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  ""
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+1.7203101849"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@name.com"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "objectClassName": "entity"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/entity/625",
+            "rel": "self",
+            "href": "https://rdap.identitydigital.services/rdap/entity/625",
+            "type": "application/rdap+json"
+          },
+          {
+            "value": "https://namerdap.systems/",
+            "rel": "about",
+            "href": "https://namerdap.systems/",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+        "rel": "related",
+        "href": "https://namerdap.systems/domain/artishok.ai",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+        "rel": "self",
+        "href": "https://rdap.identitydigital.services/rdap/domain/artishok.ai",
+        "type": "application/rdap+json"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-03-19T20:45:44.131Z",
+    "updated": "2025-04-06T22:04:42.084Z",
+    "expiration": "2027-03-19T20:45:44.131Z",
+    "nameservers": [
+      "ns4qxz.name.com",
+      "ns1dnx.name.com",
+      "ns2hkt.name.com",
+      "ns3ghw.name.com"
+    ],
+    "status": [
+      "clientTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Name.com, Inc.",
+      "url": "https://rdap.identitydigital.services/rdap/entity/625",
+      "id": "625",
+      "email": "abuse@name.com",
+      "phone": "+1.7203101849"
+    },
+    "handle": "476e1cd7aa654a8f8c85be7e73fcecc1-DONUTS",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": null,
+    "registrant": {
+      "org": "Domain Protection Services, Inc.",
+      "country": "US",
+      "state": "CO"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# .im — NIC.IM WHOIS (whois.nic.im).
+tld: im
+expectWhoisServer: whois.nic.im
+lineEndings: lf
+detect:
+  - when: { contains: "was not found." }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  expiration:  { kv: "Expiry Date", date: dmy }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower, stripTrailingDot] }

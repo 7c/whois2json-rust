@@ -1,0 +1,9 @@
+{
+  "domain": "exatonline.sa",
+  "tld": "sa",
+  "whoisServer": "whois.nic.net.sa",
+  "raw": "No Match for domain: exatonline.sa",
+  "expected": {
+    "outcome": "free"
+  }
+}

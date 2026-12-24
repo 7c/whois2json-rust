@@ -1,0 +1,26 @@
+{
+  "domain": "huobi.mw",
+  "tld": "mw",
+  "whoisServer": "whois.nic.mw",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n% Timestamp: Thu Jun 25 05:35:47 2026\r\n\r\ndomain:       huobi.mw\r\nregistrant:   RWE00118A642\r\nadmin-c:      RWE00118A642\r\nnsset:        RW-12621711-2\r\nregistrar:    101DOMAIN-REG\r\nregistered:   02.03.2018 10:30:14\r\nchanged:      02.12.2021 17:42:50\r\nexpire:       02.03.2028\r\n\r\ncontact:      RWE00118A642\r\norg:          Vcarps Limited\r\nname:         KIWOON KIM\r\naddress:      Keyway Chambers, 3rd Floor, Quastisky Building\r\naddress:      Road Town\r\naddress:      VG1110\r\naddress:      VG\r\nphone:        +86.13570507319\r\nfax-no:       +86.13570507319\r\ne-mail:       domain@idcicp.com\r\nregistrar:    101DOMAIN-REG\r\ncreated:      02.03.2018 10:30:14\r\nchanged:      21.07.2025 14:12:34\r\n\r\nnsset:        RW-12621711-2\r\nnserver:      ns-1956.awsdns-52.co.uk \r\nnserver:      ns-39.awsdns-04.com \r\nnserver:      ns-977.awsdns-58.net \r\nnserver:      ns-1493.awsdns-58.org \r\ntech-c:       RWE00118A642\r\nregistrar:    101DOMAIN-REG\r\ncreated:      02.12.2021 17:42:50\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2018-03-02T10:30:14.000Z",
+    "updated": "2021-12-02T17:42:50.000Z",
+    "expiration": "2028-03-02T00:00:00.000Z",
+    "nameservers": [
+      "ns-1956.awsdns-52.co.uk",
+      "ns-39.awsdns-04.com",
+      "ns-977.awsdns-58.net",
+      "ns-1493.awsdns-58.org"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "101DOMAIN-REG",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

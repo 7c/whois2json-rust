@@ -1,0 +1,9 @@
+{
+  "domain": "idixshop.ma",
+  "tld": "ma",
+  "whoisServer": "whois.registre.ma",
+  "raw": "Domain Name: idixshop.ma\r\nThe queried object does not exist: No Object Found\r\n>>> Last update of WHOIS database: 2026-06-27T12:32:52.943Z <<<\r\n\r\nLe service Whois permet la vérification de la disponibilité d’un nom de domaine « .ma » et l’identification de son titulaire. La base de données Whois est maintenue à jour par les prestataires, à chaque fois qu’une modification sur les données enregistrées leur est communiquée par le titulaire. Tout usage abusif du service WHOIS et des données d’identification qu’il publie engage la responsabilité des personnes concernées. \r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

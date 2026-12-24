@@ -1,0 +1,31 @@
+{
+  "domain": "xn--libreftbol-sdb.pe",
+  "tld": "pe",
+  "whoisServer": "kero.yachay.pe",
+  "raw": "Domain Name: xn--libreftbol-sdb.pe\nUnicode Name: libref?tbol.pe\nSponsoring Registrar: NIC.PE\nDomain Status: clientDeleteProhibited\nDomain Status: clientRenewProhibited\nDomain Status: serverDeleteProhibited\nDomain Status: clientTransferProhibited\nDomain Status: serverRenewProhibited\nDomain Status: inactive\nDomain Status: serverTransferProhibited\nDomain Status: clientUpdateProhibited\nDomain Status: serverUpdateProhibited\nRegistrant Name: julio guzman delgado\nAdmin Name: julio guzman delgado\nAdmin Email: julitomasna70@gmail.com\n>>> Last update of WHOIS database: 2026-06-27T01:55:21.65Z <<<\n\nLa informacion de esta pagina se provee exclusivamente para fines relacionados con la delegacion de nombres de dominios, su publicidad y la operacion del DNS administrado por el NIC .Pe.\r\n\r\nQueda absolutamente prohibido el uso de los datos proporcionados para cualquier otra finalidad distinta a la indicada, incluyendo el envio de correo electronico comercial no solicitado, de acuerdo a lo dispuesto en la Ley N 28493 - Ley Peruana Antispam.\r\n\r\nLa base de datos generada a partir del sistema de delegacion de nombres de dominio peruanos esta protegida por las leyes nacionales de Propiedad Intelectual y los tratados internacionales que sobre la materia ha suscrito el Peru. En ese sentido, su autorizacion es exclusivamente para visualizar y conocer el contenido de la misma, por lo que queda expresamente prohibida su reproduccion, comunicacion, distribucion, transformacion y cualquier otro uso distinto al autorizado.\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": [
+      "clientDeleteProhibited",
+      "clientRenewProhibited",
+      "serverDeleteProhibited",
+      "clientTransferProhibited",
+      "serverRenewProhibited",
+      "inactive",
+      "serverTransferProhibited",
+      "clientUpdateProhibited",
+      "serverUpdateProhibited"
+    ],
+    "registrar": {
+      "name": "NIC.PE",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

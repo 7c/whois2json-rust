@@ -1,0 +1,17 @@
+# .bn — BNNIC Brunei WHOIS (whois.bnnic.bn).
+tld: bn
+expectWhoisServer: whois.bnnic.bn
+lineEndings: lf
+detect:
+  - when: { contains: "Domain Not Found" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "Creation Date", date: dmy-mon }
+  updated:    { kv: "Modified Date", date: dmy-mon }
+  expiration: { kv: "Expiration Date", date: dmy-mon }
+  status:     { kvMulti: "Domain Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    name: { kv: "Registrar" }

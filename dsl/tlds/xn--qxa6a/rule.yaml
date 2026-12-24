@@ -1,0 +1,22 @@
+# .xn--qxa6a — IDN twin of .eu (whois.eu).
+# in WHOIS. Registrar Name/Website live in the "Registrar:" section; nameservers
+# are bare lines in the "Name servers:" section. Free = no Domain: line.
+tld: xn--qxa6a
+expectWhoisServer: whois.eu
+lineEndings: lf
+detect:
+  - when: { containsAny: ['Invalid pattern', 'You have exceeded the maximum number of requests'] }
+    outcome: invalid
+  - when: { containsAny: ['Status: AVAILABLE'] }   # EURid returns Domain:+Status: AVAILABLE for free names
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: free
+extract:
+  nameservers:
+    section: { start: "Name servers:", end: dedent }
+    transform: [firstToken]
+  registrar:
+    section: { start: "Registrar:", end: dedent }
+    name: { kv: "Name" }
+    url:  { kv: "Website" }

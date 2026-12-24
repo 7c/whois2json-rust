@@ -1,0 +1,9 @@
+{
+  "domain": "13.sm",
+  "tld": "sm",
+  "whoisServer": "whois.nic.sm",
+  "raw": "% Error: invalid query format\r\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

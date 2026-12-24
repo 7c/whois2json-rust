@@ -1,0 +1,21 @@
+# .xn--90a3ac (.срб) — RNIDS WHOIS (whois.rnids.rs), IDN twin of .rs.
+tld: xn--90a3ac
+expectWhoisServer: whois.rnids.rs
+lineEndings: lf
+detect:
+  - when: { contains: "ERROR:102" }
+    outcome: invalid
+  - when: { contains: "ERROR:103" }
+    outcome: free
+  - when: { keyExists: "Domain name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC signed" }
+  created:     { kv: "Registration date", date: dmy }
+  updated:     { kv: "Modification date", date: dmy }
+  expiration:  { kv: "Expiration date", date: dmy }
+  nameservers: { kvMulti: "DNS", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain status", transform: [firstToken], map: rs }
+  registrar:
+    name: { kv: "Registrar" }

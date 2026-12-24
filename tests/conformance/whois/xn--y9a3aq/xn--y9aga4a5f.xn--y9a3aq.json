@@ -1,0 +1,9 @@
+{
+  "domain": "xn--y9aga4a5f.xn--y9a3aq",
+  "tld": "xn--y9a3aq",
+  "whoisServer": "whois.amnic.net",
+  "raw": "%\n%AM TLD whois server #2\n% Please see 'whois -h whois.amnic.net help' for usage.\n%\n\nNo match\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

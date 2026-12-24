@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.aw",
+  "tld": "aw",
+  "whoisServer": "whois.nic.aw",
+  "raw": "whois2json-probe-free-zzqx9.aw is free\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

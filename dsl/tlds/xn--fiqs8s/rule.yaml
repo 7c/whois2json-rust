@@ -1,0 +1,23 @@
+# .cn — CNNIC (whois.cnnic.cn). Registry-specific labels: Registration/Expiration
+# Time (space datetime, UTC), Sponsoring Registrar. EPP status (pendingVerification
+# is non-canonical → skipped by the lenient status mapper). Hand-written.
+tld: xn--fiqs8s
+expectWhoisServer: whois.cnnic.cn
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['can not be registered', 'Invalid parameter', 'Out of this registry'] }
+    outcome: invalid
+  - when: { containsAny: ['No matching record', 'no matching record'] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "ROID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Registration Time", date: ymdhms }
+  expiration:  { kv: "Expiration Time", date: ymdhms }
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Sponsoring Registrar" }

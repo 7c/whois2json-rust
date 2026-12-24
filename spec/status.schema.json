@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://whois2json/spec/status.schema.json",
+  "title": "StatusVocabulary",
+  "description": "Canonical domain-status codes + named per-registry maps (rules/status/epp.yaml). The `codes` list is the ONLY vocabulary allowed in result status[]; maps translate registry tokens into it (unmapped/unknown tokens are skipped by the engine).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["codes", "maps"],
+  "properties": {
+    "codes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-zA-Z]+$" },
+      "description": "RFC 8056 camelCase EPP codes + 'ok'/'unknown'. Mirrors DomainStatusItem in src/parsers/root.ts."
+    },
+    "maps": {
+      "type": "object",
+      "description": "name -> { rawToken: canonicalCode }. `epp` is identity + the active->ok synonym.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "string" }
+      }
+    }
+  }
+}

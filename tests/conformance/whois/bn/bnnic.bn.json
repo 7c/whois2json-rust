@@ -1,0 +1,23 @@
+{
+  "domain": "bnnic.bn",
+  "tld": "bn",
+  "whoisServer": "whois.bnnic.bn",
+  "raw": "\r\n----------------------------------------------------------------------  \r\n BNNIC WHOIS Server\r\n---------------------------------------------------------------------- \r\n\r\nThe following data is provided for information purposes only.\r\n\r\nRegistrar:   IMAGINE SDN BHD\r\n\r\n    Domain Name:\t\tBNNIC.BN \r\n    Creation Date:\t\t13-Feb-2014 00:00:00\r\n    Modified Date:\t\t13-Feb-2016 00:45:04\r\n    Expiration Date:\t\t13-Feb-2027 00:00:00\r\n    Domain Status:\t\tok\r\n\r\n\r\n    Registrant:\r\n\r\n        Name:           Aliffian Hj Awg Damit - (BNC1318T)      \r\n        Email:          aliffian.damit@aiti.gov.bn \r\n        \r\n        \r\n\r\n\r\n    Administrative Contact:\r\n          \r\n        Name:           Aliffian Hj Awg Damit - (BNC1318T)\r\n        Email:          aliffian.damit@aiti.gov.bn \r\n        \r\n        \r\n\r\n\r\n    Technical Contact:\r\n        \r\n        Name:           Aliffian Hj Awg Damit - (BNC1318T)\r\n        Email:          aliffian.damit@aiti.gov.bn \r\n        \r\n        \r\n\r\n\r\n    Name Servers:\r\n        NS104.BRUNET.BN  (202.93.223.25, 202.160.6.206)\r\n        NS204.BRUNET.BN  (202.93.223.25, 202.160.6.206)\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2014-02-13T00:00:00.000Z",
+    "updated": "2016-02-13T00:45:04.000Z",
+    "expiration": "2027-02-13T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "IMAGINE SDN BHD",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

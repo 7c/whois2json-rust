@@ -1,0 +1,13 @@
+# .xn--mgba3a4f16a — IDN twin of .ir (whois.nic.ir).
+tld: xn--mgba3a4f16a
+expectWhoisServer: whois.nic.ir
+lineEndings: lf
+detect:
+  - when: { containsAny: ["ERROR:101", "no entries found"] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  expiration:  { kv: "expire-date", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }

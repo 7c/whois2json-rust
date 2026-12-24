@@ -1,0 +1,21 @@
+# .mx — NIC Mexico (whois.mx), WHOIS-only.
+# KV format; `No_Se_Encontro_El_Objeto` for free; `DNS:` for nameservers.
+tld: mx
+expectWhoisServer: whois.mx
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'rate limit', 'Too many'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { containsAny: ['No_Se_Encontro_El_Objeto', 'Object_Not_Found'] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Created On", date: iso }
+  updated:     { kv: "Last Updated On", date: iso }
+  expiration:  { kv: "Expiration Date", date: iso }
+  nameservers: { kvMulti: "DNS", transform: [firstToken] }
+  registrar:
+    name: { kv: "Registrar" }
+    url:  { kv: "URL" }

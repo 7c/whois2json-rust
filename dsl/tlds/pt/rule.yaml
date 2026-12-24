@@ -1,0 +1,15 @@
+# .pt — DNS.PT WHOIS (whois.dns.pt).
+tld: pt
+expectWhoisServer: whois.dns.pt
+lineEndings: lf
+detect:
+  - when: { contains: "No Match" }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Creation Date", date: dmy }
+  expiration:  { kv: "Expiration Date", date: dmy }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [trim], map: pt }

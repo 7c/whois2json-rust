@@ -1,0 +1,9 @@
+{
+  "domain": "xn--e1afpuhk.xn--90a3ac",
+  "tld": "xn--90a3ac",
+  "whoisServer": "whois.rnids.rs",
+  "raw": "%ERROR:103: Domain is not registered",
+  "expected": {
+    "outcome": "free"
+  }
+}

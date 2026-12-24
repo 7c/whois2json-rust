@@ -1,0 +1,17 @@
+{
+  "domain": "goto.tm",
+  "tld": "tm",
+  "whoisServer": "whois.nic.tm",
+  "raw": "\nDomain : goto.tm\nStatus : pendingDelete\nExpiry : 2025-01-14\nDelete : 2025-04-15 00:30\n\n\nDomain reserved\n\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": "2025-01-14T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": null
+  }
+}

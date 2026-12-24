@@ -1,0 +1,19 @@
+# .qa — Qatar Domains Registry WHOIS (whois.registry.qa).
+tld: qa
+expectWhoisServer: whois.registry.qa
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Reserved by QDR", "Reserving by QDR", "reserved for QDR", "Domain Name is not Available"] }
+    outcome: reserved
+  - when: { contains: "No Data Found" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  updated:     { kv: "Last Modified", date: dmy-mon }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Registrar Name" }
+    id:   { kv: "Registrar ID" }

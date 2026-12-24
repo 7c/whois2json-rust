@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.ee",
+  "tld": "ee",
+  "whoisServer": "whois.tld.ee",
+  "raw": "\nDomain not found\n\nEstonia .ee Top Level Domain WHOIS server\nMore information at http://internet.ee\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

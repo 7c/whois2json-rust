@@ -1,0 +1,21 @@
+# .ru — TCI (whois.tcinet.ru). RIPE-style flat block; `state:` is a CSV of which
+# the first token classifies (REGISTERED→ok via the `ru` status map); nserver has
+# a trailing dot; paid-till = expiration.
+tld: xn--p1ai
+expectWhoisServer: whois.tcinet.ru
+lineEndings: lf
+detect:
+  - when: { containsAny: ['can not be registered', 'blocking:'] }
+    outcome: invalid
+  - when: { containsAny: ['No entries found'] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "created", date: iso }
+  expiration:  { kv: "paid-till", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [stripTrailingDot] }
+  status:      { kvMulti: "state", transform: [firstToken, stripTrailingComma], map: ru }
+  registrar:
+    name: { kv: "registrar" }

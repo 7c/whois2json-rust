@@ -1,0 +1,301 @@
+{
+  "domain": "becons.ai",
+  "tld": "ai",
+  "rdapServer": "https://rdap.identitydigital.services/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "Access to RDAP information is provided to assist persons in determining the contents of a domain name registration record in the registry database. The data in this record is provided by Identity Digital or, if the record pertains to a TLD not operated by Identity Digital, then the corresponding primary Registry Operator for informational purposes only, and neither Identity Digital nor the Registry Operator guarantee its accuracy. This service is intended only for query-based access. You agree that you will use this data only for lawful purposes and that, under no circumstances will you use this data to (a) allow, enable, or otherwise support the transmission by e-mail, telephone, or facsimile of mass unsolicited, commercial advertising or solicitations to entities other than the data recipient's own existing customers; or (b) enable high volume, automated, electronic processes that send queries or data to the systems of Identity Digital, a Registrar, or Registry Operator except as reasonably necessary to register domain names or modify existing registrations. When using the RDAP service, please consider the following: the RDAP service is not a replacement for standard EPP commands to the SRS service. RDAP is not considered authoritative for registered domain objects. The RDAP service may be scheduled for downtime during production or OT&E maintenance periods. Queries to the RDAP services are throttled. If too many queries are received from a single IP address within a specified time, the service will begin to reject further queries for a period of time to prevent disruption of RDAP service access. Abuse of the RDAP system through data mining is mitigated by detecting and limiting bulk query access from single sources. Where applicable, the presence of a [Non-Public Data] tag indicates that such data is not made publicly available due to applicable data privacy laws or requirements. Should you wish to contact the registrant, please refer to the RDAP records available through the registrar URL listed above. Access to non-public data may be provided, upon request, where it can be reasonably confirmed that the requester holds a specific legitimate interest and a proper legal basis for accessing the withheld data. Access to the data provided by Identity Digital can be requested by submitting a request via the form found at https://www.identity.digital/about/policies/whois-layered-access/ Identity Digital Inc. and, if applicable, the primary Registry Operators reserve the right to modify these terms at any time. By submitting this query, you agree to abide by this policy."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+            "rel": "terms-of-service",
+            "href": "https://www.identity.digital/policies/rdds-access-policy",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "application/rdap+json"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "ldhName": "becons.ai",
+    "unicodeName": "becons.ai",
+    "nameservers": [
+      {
+        "ldhName": "baiyun.ns.giantpanda.com",
+        "unicodeName": "baiyun.ns.giantpanda.com",
+        "objectClassName": "nameserver",
+        "handle": "44d91c422fb94772967292f21af9d7d0-DONUTS",
+        "status": [
+          "associated"
+        ]
+      },
+      {
+        "ldhName": "meilan.ns.giantpanda.com",
+        "unicodeName": "meilan.ns.giantpanda.com",
+        "objectClassName": "nameserver",
+        "handle": "442e3c57e60a445a98873b12740117ac-DONUTS",
+        "status": [
+          "associated"
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false,
+      "maxSigLife": 1
+    },
+    "objectClassName": "domain",
+    "handle": "d375545b70024ed78e6539dd8ca53bd8-DONUTS",
+    "status": [
+      "client transfer prohibited"
+    ],
+    "events": [
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-03-14T21:41:38Z"
+      },
+      {
+        "eventAction": "registration",
+        "eventDate": "2023-03-14T21:41:38Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-02-10T19:54:53.928Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:15:23.047Z"
+      }
+    ],
+    "entities": [
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Dynadot Privacy Service"
+            ],
+            [
+              "org",
+              {
+                "type": "work"
+              },
+              "text",
+              "Super Privacy Service LTD c/o Dynadot"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.6505854708"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "privacy@dynadot.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "PO Box 701",
+                  "",
+                  ""
+                ],
+                "San Mateo",
+                "California",
+                "94401",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant",
+          "technical",
+          "administrative"
+        ],
+        "objectClassName": "entity",
+        "handle": "f459c1810c57431da6e3bbdd7d7ed357-DONUTS"
+      },
+      {
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Dynadot Inc"
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "472"
+          }
+        ],
+        "objectClassName": "entity",
+        "handle": "472",
+        "entities": [
+          {
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  ""
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+1.6502620100"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@dynadot.com"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "objectClassName": "entity"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.identitydigital.services/rdap/entity/472",
+            "rel": "self",
+            "href": "https://rdap.identitydigital.services/rdap/entity/472",
+            "type": "application/rdap+json"
+          },
+          {
+            "value": "https://rdap.dynadot.com/",
+            "rel": "about",
+            "href": "https://rdap.dynadot.com/",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+        "rel": "related",
+        "href": "https://rdap.dynadot.com/domain/becons.ai",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+        "rel": "self",
+        "href": "https://rdap.identitydigital.services/rdap/domain/becons.ai",
+        "type": "application/rdap+json"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2023-03-14T21:41:38.000Z",
+    "updated": "2026-02-10T19:54:53.928Z",
+    "expiration": "2027-03-14T21:41:38.000Z",
+    "nameservers": [
+      "baiyun.ns.giantpanda.com",
+      "meilan.ns.giantpanda.com"
+    ],
+    "status": [
+      "clientTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Dynadot Inc",
+      "url": "https://rdap.identitydigital.services/rdap/entity/472",
+      "id": "472",
+      "email": "abuse@dynadot.com",
+      "phone": "+1.6502620100"
+    },
+    "handle": "d375545b70024ed78e6539dd8ca53bd8-DONUTS",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": null,
+    "registrant": {
+      "org": "Super Privacy Service LTD c/o Dynadot",
+      "country": "US",
+      "state": "California"
+    }
+  }
+}

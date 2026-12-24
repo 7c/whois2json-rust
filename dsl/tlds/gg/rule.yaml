@@ -1,0 +1,20 @@
+# .gg — Channel Islands WHOIS (whois.gg).
+tld: gg
+expectWhoisServer: whois.gg
+lineEndings: lf
+detect:
+  - when: { contains: "NOT FOUND" }
+    outcome: free
+  - when:
+      allOf:
+        - { contains: "Domain:" }
+        - { contains: "Domain Status:" }
+    outcome: registered
+  - default: throw
+extract:
+  nameservers:
+    section: { start: "Name servers:", end: "blank" }
+    transform: [firstToken, lower]
+  registrar:
+    section: { start: "Registrar:", end: "blank" }
+    firstLine: true

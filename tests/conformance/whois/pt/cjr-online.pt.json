@@ -1,0 +1,9 @@
+{
+  "domain": "cjr-online.pt",
+  "tld": "pt",
+  "whoisServer": "whois.dns.pt",
+  "raw": "cjr-online.pt - No Match\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

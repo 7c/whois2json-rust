@@ -1,0 +1,26 @@
+# .ee — Estonian Internet Foundation WHOIS (whois.tld.ee).
+tld: ee
+expectWhoisServer: whois.tld.ee
+lineEndings: lf
+detect:
+  - when: { contains: "Domain not found" }
+    outcome: free
+  - when: { contains: "Policy error:" }
+    outcome: invalid
+  - when:
+      allOf:
+        - { contains: "Domain:" }
+        - { keyExists: "name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { regex: "^registered:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  updated:     { regex: "^changed:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  expiration:  { regex: "^expire:\\s*(\\d{4}-\\d{2}-\\d{2})", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
+  status:      { kvMulti: "status", transform: [firstToken], map: epp }
+  registrar:
+    section: { start: "Registrar:", end: "blank" }
+    name:  { kv: "name" }
+    url:   { kv: "url" }
+    phone: { kv: "phone" }

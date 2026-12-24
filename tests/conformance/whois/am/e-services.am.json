@@ -1,0 +1,9 @@
+{
+  "domain": "e-services.am",
+  "tld": "am",
+  "whoisServer": "whois.amnic.net",
+  "raw": "%\n%AM TLD whois server #2\n% Please see 'whois -h whois.amnic.net help' for usage.\n%\n\nReserved name: Blocked governmental domain name\n\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

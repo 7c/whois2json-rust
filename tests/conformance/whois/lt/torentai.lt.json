@@ -1,0 +1,23 @@
+{
+  "domain": "torentai.lt",
+  "tld": "lt",
+  "whoisServer": "whois.domreg.lt",
+  "raw": "% Hello, this is the DOMREG whois service.\n%\n% By submitting a query you agree not to use the information made\n% available to:\n% - allow, enable or otherwise support the transmission of unsolicited,\n%   commercial advertising or other solicitations whether via email or\n%   otherwise;\n% - target advertising in any possible way;\n% - to cause nuisance in any possible way to the registrants by sending\n%   (whether by automated, electronic processes capable of enabling\n%   high volumes or other possible means) messages to them.\n%\n% Version 0.4\n%\n% For more information please visit https://whois.lt\n%\nDomain:\t\t\ttorentai.lt\nStatus:\t\t\tpendingDelete\nRegistered:\t\t2025-06-24\nExpires:\t\t2026-06-25\n%\nRegistrar:\t\tUAB Edata\nRegistrar website:\thttps://domains.edata.lt\nRegistrar email:\tdomains@edata.lt\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-06-24T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2026-06-25T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": {
+      "name": "UAB Edata",
+      "url": "https://domains.edata.lt",
+      "id": null,
+      "email": "domains@edata.lt",
+      "phone": null
+    }
+  }
+}

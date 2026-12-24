@@ -1,0 +1,24 @@
+# .ug — Registry.co.ug Uganda WHOIS (whois.co.ug).
+tld: ug
+expectWhoisServer: whois.co.ug
+lineEndings: lf
+detect:
+  - when: { contains: "Domain not Found" }
+    outcome: free
+  - when: { containsAny: ["violates registry policy", "special characters not allowed"] }
+    outcome: invalid
+  - when: { contains: "is reserved and cannot be registered" }
+    outcome: reserved
+  - when: { keyExists: "Domain name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Registered On", date: iso }
+  updated:     { kv: "Renewed On", date: iso }
+  expiration:  { kv: "Expires On", date: iso }
+  nameservers: { kvMulti: "Nameserver", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [firstToken, lower], map: epp }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

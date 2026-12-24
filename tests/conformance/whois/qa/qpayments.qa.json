@@ -1,0 +1,9 @@
+{
+  "domain": "qpayments.qa",
+  "tld": "qa",
+  "whoisServer": "whois.registry.qa",
+  "raw": "Reserving by QDR\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

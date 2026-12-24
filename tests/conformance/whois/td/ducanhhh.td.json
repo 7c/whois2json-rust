@@ -1,0 +1,9 @@
+{
+  "domain": "ducanhhh.td",
+  "tld": "td",
+  "whoisServer": "whois.nic.td",
+  "raw": "Domain Name: ducanhhh.td\r\nThe queried object does not exist: No Object Found\r\n>>> Last update of WHOIS database: 2026-06-27T01:45:20.024Z <<<\r\n\r\nTERMS OF USE: You are not authorized to access or query our WHOIS database through the use of electronic processes that are high-volume and automated.  This WHOIS database is provided by as a service to the internet community.\r\n\r\nThe data is for information purposes only. We do not guarantee its accuracy. By submitting a WHOIS query, you agree to abide by the following terms of use: You agree that you may use this Data only for lawful purposes and that under no circumstances will you use this Data to: (1) allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations via e-mail, telephone, or facsimile; or (2) enable high volume, automated, electronic processes.\r\n\r\nThe compilation, repackaging, dissemination or other use of this Data is expressly prohibited.\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

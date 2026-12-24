@@ -1,0 +1,9 @@
+{
+  "domain": "fungine.am",
+  "tld": "am",
+  "whoisServer": "whois.amnic.net",
+  "raw": "%\n%AM TLD whois server #1\n% Please see 'whois -h whois.amnic.net help' for usage.\n%\n\nNo match\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.dz",
+  "tld": "dz",
+  "whoisServer": "whois.nic.dz",
+  "raw": "% This is the WHOIS server for Example Registry.\r\n% Queries are subject to terms of use.\r\n%\r\n% No match for domain 'WHOIS2JSON-PROBE-FREE-ZZQX9.DZ'.\r\n\r\n% Query served at 2026-12-24T15:44:13.949526864+01:00\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

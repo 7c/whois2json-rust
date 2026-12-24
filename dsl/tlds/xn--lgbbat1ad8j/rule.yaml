@@ -1,0 +1,13 @@
+# .xn--lgbbat1ad8j — IDN twin of .dz (whois.nic.dz).
+tld: xn--lgbbat1ad8j
+expectWhoisServer: whois.nic.dz
+lineEndings: lf
+detect:
+  - when: { containsAny: ["No match for domain", "NO OBJECT FOUND"] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  registrar:
+    name: { kv: "Registrar" }

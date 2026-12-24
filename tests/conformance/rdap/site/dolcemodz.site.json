@@ -1,0 +1,321 @@
+{
+  "domain": "dolcemodz.site",
+  "tld": "site",
+  "rdapServer": "https://rdap.radix.host/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "redacted"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "The WHOIS information provided in this page has been redacted",
+          "in compliance with ICANN's Temporary Specification for gTLD",
+          "Registration Data.",
+          "",
+          "The data in this record is provided by Tucows Registry for informational",
+          "purposes only, and it does not guarantee its accuracy. Tucows Registry is",
+          "authoritative for whois information in top-level domains it operates",
+          "under contract with the Internet Corporation for Assigned Names and",
+          "Numbers. Whois information from other top-level domains is provided by",
+          "a third-party under license to Tucows Registry.",
+          "",
+          "This service is intended only for query-based access. By using this",
+          "service, you agree that you will use any data presented only for lawful",
+          "purposes and that, under no circumstances will you use (a) data",
+          "acquired for the purpose of allowing, enabling, or otherwise supporting",
+          "the transmission by e-mail, telephone, facsimile or other",
+          "communications mechanism of mass  unsolicited, commercial advertising",
+          "or solicitations to entities other than your existing  customers; or",
+          "(b) this service to enable high volume, automated, electronic processes",
+          "that send queries or data to the systems of any Registrar or any",
+          "Registry except as reasonably necessary to register domain names or",
+          "modify existing domain name registrations.",
+          "",
+          "Tucows Registry reserves the right to modify these terms at any time. By",
+          "submitting this query, you agree to abide by this policy. All rights",
+          "reserved."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+            "rel": "terms-of-service",
+            "href": "https://rdap.radix.host/",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "redacted": [
+      {
+        "name": {
+          "type": "Registrant Contact"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')]",
+        "pathLang": "jsonpath",
+        "method": "removal"
+      }
+    ],
+    "objectClassName": "domain",
+    "handle": "D495247002-CNIC",
+    "ldhName": "dolcemodz.site",
+    "unicodeName": "dolcemodz.site",
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "handle": "H37049874-CNIC",
+        "ldhName": "ns15.abovedomains.com",
+        "unicodeName": "ns15.abovedomains.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:43.545Z"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "H37049880-CNIC",
+        "ldhName": "ns16.abovedomains.com",
+        "unicodeName": "ns16.abovedomains.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:43.545Z"
+          }
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "418",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Communigal Communications Ltd"
+            ],
+            [
+              "adr",
+              {
+                "cc": "IL"
+              },
+              "text",
+              [
+                "",
+                "",
+                "POBox 1258",
+                "Even Yehuda",
+                "",
+                "40500",
+                ""
+              ]
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+972.98850558"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "uri",
+              "tel:+972.98850583"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "moshef@galcomm.com"
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "418"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  ""
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+972.98850558"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "moshef@galcomm.com"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "events": [
+              {
+                "eventAction": "last update of RDAP database",
+                "eventDate": "2026-06-25T13:14:43.545Z"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.communigal.net/rdap/",
+            "rel": "about",
+            "href": "https://rdap.radix.host/rdap/entity/418",
+            "type": "application/rdap+json"
+          }
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:43.545Z"
+          }
+        ]
+      }
+    ],
+    "status": [
+      "client transfer prohibited"
+    ],
+    "links": [
+      {
+        "value": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+        "rel": "related",
+        "href": "https://rdap.communigal.net/rdap/domain/dolcemodz.site",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+        "rel": "self",
+        "href": "https://rdap.radix.host/rdap/domain/dolcemodz.site",
+        "type": "application/rdap+json"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventActor": "communigal",
+        "eventDate": "2024-10-20T03:06:55.000Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2026-10-20T23:59:59.000Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2025-11-05T08:00:13.000Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:43.545Z"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2024-10-20T03:06:55.000Z",
+    "updated": "2025-11-05T08:00:13.000Z",
+    "expiration": "2026-10-20T23:59:59.000Z",
+    "nameservers": [
+      "ns15.abovedomains.com",
+      "ns16.abovedomains.com"
+    ],
+    "status": [
+      "clientTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Communigal Communications Ltd",
+      "url": "https://rdap.radix.host/rdap/entity/418",
+      "id": "418",
+      "email": "moshef@galcomm.com",
+      "phone": "+972.98850558"
+    },
+    "handle": "D495247002-CNIC",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": null
+  }
+}

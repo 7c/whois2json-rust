@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://whois2json/spec/whois-rule.schema.json",
+  "title": "WhoisRule",
+  "description": "Declarative per-TLD WHOIS rule (rules/whois/<tld>.yaml). Interpreted identically by src/engine/whoisEngine.ts and go/engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tld", "detect"],
+  "properties": {
+    "tld": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "expectWhoisServer": { "type": "string", "description": "Throw if the queried server differs." },
+    "requireContains": { "type": "array", "items": { "type": "string" }, "description": "Markers that must be present, else throw." },
+    "lineEndings": { "enum": ["lf", "crlf"] },
+    "detect": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/detectStep" }
+    },
+    "extract": { "$ref": "#/definitions/extract" }
+  },
+  "definitions": {
+    "outcome": { "enum": ["registered", "free", "reserved", "premium", "invalid", "error"] },
+    "dateFormat": { "enum": ["iso", "ymdhms", "ymd-compact", "ymd-dot", "ymd-mon", "ymdhms-tz", "dmy", "dmy-mon", "ymd-slash"] },
+    "transform": {
+      "type": "array",
+      "items": { "enum": ["trim", "lower", "upper", "firstToken", "stripTrailingDot", "stripTrailingComma"] }
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "contains": { "type": "string" },
+        "containsAny": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "matches": { "type": "string" },
+        "keyExists": { "type": "string" },
+        "keyEquals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "value"],
+          "properties": {
+            "key": { "type": "string" },
+            "value": { "type": "string" },
+            "ci": { "type": "boolean" }
+          }
+        },
+        "allOf": { "type": "array", "items": { "$ref": "#/definitions/predicate" }, "minItems": 1 },
+        "anyOf": { "type": "array", "items": { "$ref": "#/definitions/predicate" }, "minItems": 1 }
+      }
+    },
+    "detectStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["when", "outcome"],
+          "properties": {
+            "when": { "$ref": "#/definitions/predicate" },
+            "outcome": { "$ref": "#/definitions/outcome" },
+            "message": { "type": "string" },
+            "status": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default"],
+          "properties": {
+            "default": { "oneOf": [{ "const": "throw" }, { "$ref": "#/definitions/outcome" }] },
+            "message": { "type": "string" },
+            "status": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start"],
+      "properties": {
+        "start": { "type": "string", "description": "Header line: substring, or /regex/." },
+        "end": { "type": "string", "description": "'blank' | 'dedent' | a /regex/ tested per line." }
+      }
+    },
+    "dateSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kv": { "type": "string" },
+        "regex": { "type": "string", "description": "Capture group 1 holds the date." },
+        "date": { "$ref": "#/definitions/dateFormat" },
+        "strategy": { "type": "string" },
+        "field": { "type": "string", "description": "Named-strategy parameter (e.g. uk-dates field: registered|lastUpdated|expiry)." },
+        "required": { "type": "boolean" }
+      }
+    },
+    "nameserversSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kvMulti": { "type": "string" },
+        "section": { "$ref": "#/definitions/section" },
+        "transform": { "$ref": "#/definitions/transform" },
+        "strategy": { "type": "string" }
+      }
+    },
+    "statusSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kvMulti": { "type": "string" },
+        "split": { "type": "string", "description": "Split each value on this separator (CSV status)." },
+        "transform": { "$ref": "#/definitions/transform" },
+        "map": { "type": "string", "description": "Named status map (rules/status/*.yaml)." },
+        "strategy": { "type": "string" }
+      }
+    },
+    "kvField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kv"],
+      "properties": {
+        "kv": { "type": "string" },
+        "required": { "type": "boolean", "description": "Throw if absent (registrar.name only)." }
+      }
+    },
+    "registrarSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section": { "$ref": "#/definitions/section" },
+        "firstLine": { "type": "boolean", "description": "registrar.name = first content line of the section." },
+        "name": { "$ref": "#/definitions/kvField" },
+        "url": { "$ref": "#/definitions/kvField" },
+        "id": { "$ref": "#/definitions/kvField" },
+        "email": { "$ref": "#/definitions/kvField" },
+        "phone": { "$ref": "#/definitions/kvField" },
+        "whoisServer": { "$ref": "#/definitions/kvField" },
+        "strategy": { "type": "string" }
+      }
+    },
+    "registrantSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org": { "$ref": "#/definitions/kvField" },
+        "country": { "$ref": "#/definitions/kvField" },
+        "state": { "$ref": "#/definitions/kvField" }
+      }
+    },
+    "extract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created": { "$ref": "#/definitions/dateSpec" },
+        "updated": { "$ref": "#/definitions/dateSpec" },
+        "expiration": { "$ref": "#/definitions/dateSpec" },
+        "transferred": { "$ref": "#/definitions/dateSpec" },
+        "nameservers": { "$ref": "#/definitions/nameserversSpec" },
+        "status": { "$ref": "#/definitions/statusSpec" },
+        "registrar": { "$ref": "#/definitions/registrarSpec" },
+        "registrant": { "$ref": "#/definitions/registrantSpec" },
+        "handle": { "$ref": "#/definitions/kvField" },
+        "dnssec": { "$ref": "#/definitions/kvField" }
+      }
+    }
+  }
+}

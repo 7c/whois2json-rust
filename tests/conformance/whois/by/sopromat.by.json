@@ -1,0 +1,9 @@
+{
+  "domain": "sopromat.by",
+  "tld": "by",
+  "whoisServer": "whois.cctld.by",
+  "raw": "object pending auction\r\n",
+  "expected": {
+    "outcome": "premium"
+  }
+}

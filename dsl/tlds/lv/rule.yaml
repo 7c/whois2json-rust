@@ -1,0 +1,17 @@
+# .lv — NIC.LV WHOIS (whois.nic.lv).
+tld: lv
+expectWhoisServer: whois.nic.lv
+lineEndings: lf
+detect:
+  - when: { keyEquals: { key: "Status", value: "free", ci: true } }
+    outcome: free
+  - when: { keyEquals: { key: "Status", value: "unavailable", ci: true } }
+    outcome: invalid
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  status: { kvMulti: "Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    section: { start: "[Registrar]", end: "blank" }
+    name: { kv: "Name" }

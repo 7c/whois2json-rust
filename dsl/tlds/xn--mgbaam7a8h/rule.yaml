@@ -1,0 +1,21 @@
+# .xn--mgbaam7a8h — IDN twin of .ae (whois.aeda.net.ae).
+# Hand-tuned via learn-tld (2026-12-24): uses "Status:", "Registrar Name:",
+# "Registrar ID:" (not ICANN "Domain Status:" / "Registrar:"). No dates exposed.
+tld: xn--mgbaam7a8h
+expectWhoisServer: whois.aeda.net.ae
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'Access denied or query rate limit', 'WHOIS LIMIT EXCEEDED'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { containsAny: ['No Data Found', 'DOMAIN NOT FOUND', 'NOT FOUND'] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Registrar Name" }
+    id:   { kv: "Registrar ID" }

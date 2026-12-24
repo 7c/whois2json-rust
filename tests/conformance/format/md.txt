@@ -1,0 +1,40 @@
+## nic.shop
+
+| field | value |
+| --- | --- |
+| time | 2026-06-25T00:00:00.000Z |
+| tld | shop |
+| whoisServer | whois.nic.shop |
+| outcome | registered |
+| domain | nic.shop |
+| status | clientTransferProhibited, serverHold |
+| nameservers | a.ns.nic.shop, b.ns.nic.shop |
+| created | 2016-03-26T00:00:00.000Z |
+| updated | `null` |
+| expiration | 2027-03-26T00:00:00.000Z |
+| source | whois |
+
+### registrar
+
+| field | value |
+| --- | --- |
+| name | GMO, Inc. "Registry" |
+| url | https://nic.shop |
+| id | 800 |
+| email | `null` |
+| phone | +81.337709199 |
+
+---
+
+## AS15169
+
+| field | value |
+| --- | --- |
+| query | AS15169 |
+| outcome | registered |
+| objectType | asn |
+| handle | AS15169 |
+| name | GOOGLE |
+| status | active |
+| startAutnum | 15169 |
+| source | rdap |

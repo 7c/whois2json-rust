@@ -1,0 +1,20 @@
+# .xn--pgbs0dh — IDN twin of .tn (whois.ati.tn).
+tld: xn--pgbs0dh
+expectWhoisServer: whois.ati.tn
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Authentication failure", "Erreur"] }
+    outcome: error
+    message: "server error / authentication failure"
+  - when: { contains: "NO OBJECT FOUND!" }
+    outcome: free
+  - when: { keyExists: "Domain name........." }
+    outcome: registered
+  - when: { contains: "Tunisian Internet Agency" }
+    outcome: invalid
+  - default: throw
+extract:
+  created: { kv: "Creation date.......", date: dmy }
+  status:  { kvMulti: "Domain status.......", transform: [firstToken, lower], map: epp }
+  registrar:
+    name: { kv: "Registrar..........." }

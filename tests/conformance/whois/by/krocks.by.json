@@ -1,0 +1,9 @@
+{
+  "domain": "krocks.by",
+  "tld": "by",
+  "whoisServer": "whois.cctld.by",
+  "raw": "object does not exist\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

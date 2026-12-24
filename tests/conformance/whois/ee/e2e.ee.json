@@ -1,0 +1,15 @@
+{
+  "domain": "e2e.ee",
+  "tld": "ee",
+  "whoisServer": "whois.tld.ee",
+  "raw": "Search results may not be used for commercial, advertising, recompilation,\nrepackaging, redistribution, reuse, obscuring or other similar activities.\n\nEstonia .ee Top Level Domain WHOIS server\n\nDomain:\nname:                  e2e.ee\nstatus:                PendingRegistration\nregistration deadline: 2026-07-01T23:59:59+03:00\n\n\nEstonia .ee Top Level Domain WHOIS server\nMore information at http://internet.ee\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

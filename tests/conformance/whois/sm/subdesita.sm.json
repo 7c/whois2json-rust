@@ -1,0 +1,9 @@
+{
+  "domain": "subdesita.sm",
+  "tld": "sm",
+  "whoisServer": "whois.nic.sm",
+  "raw": "No entries found.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.bn",
+  "tld": "bn",
+  "whoisServer": "whois.bnnic.bn",
+  "raw": "Domain Not Found\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

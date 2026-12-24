@@ -1,0 +1,9 @@
+{
+  "domain": "glat.gl",
+  "tld": "gl",
+  "whoisServer": "whois.nic.gl",
+  "raw": "The queried object does not exist: DOMAIN NOT FOUND\r\n\r\n>>> Last update of WHOIS database: 2026-06-27T01:50:28.0Z <<<\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

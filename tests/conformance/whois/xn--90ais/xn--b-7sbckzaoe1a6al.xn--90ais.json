@@ -1,0 +1,9 @@
+{
+  "domain": "xn--b-7sbckzaoe1a6al.xn--90ais",
+  "tld": "xn--90ais",
+  "whoisServer": "whois.cctld.by",
+  "raw": "Parameter value \"баbлогистик.бел\" syntax error\r\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

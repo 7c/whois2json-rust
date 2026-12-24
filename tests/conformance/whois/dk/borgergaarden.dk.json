@@ -1,0 +1,9 @@
+{
+  "domain": "borgergaarden.dk",
+  "tld": "dk",
+  "whoisServer": "whois.punktum.dk",
+  "raw": "# Hello 2001:19f0:b400:2256:5400:05ff:fe86:4d2b. Your session has been logged.\n#\n# Copyright (c) 2002 - 2026 by Punktum dk A/S\n#\n# Version: 6.3.0\n#\n# The data in the DK Whois database is provided by Punktum dk A/S\n# for information purposes only, and to assist persons in obtaining\n# information about or related to a domain name registration record.\n# We do not guarantee its accuracy. We will reserve the right to remove\n# access for entities abusing the data, without notice.\n#\n# Any use of this material to target advertising or similar activities\n# are explicitly forbidden and will be prosecuted. Punktum dk A/S\n# requests to be notified of any such activities or suspicions thereof.\n\nNo entries found for the selected source.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

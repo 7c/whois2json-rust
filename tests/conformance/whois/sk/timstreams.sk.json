@@ -1,0 +1,9 @@
+{
+  "domain": "timstreams.sk",
+  "tld": "sk",
+  "whoisServer": "whois.sk-nic.sk",
+  "raw": "Domain not found.\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

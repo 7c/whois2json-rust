@@ -1,0 +1,9 @@
+{
+  "domain": "balatonfured.je",
+  "tld": "je",
+  "whoisServer": "whois.je",
+  "raw": "NOT FOUND\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

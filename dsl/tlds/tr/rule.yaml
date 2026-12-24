@@ -1,0 +1,28 @@
+# .tr — TRABIS (whois.trabis.gov.tr). "** Header:" sections (end at next ** line);
+# dotted-padded date keys ("Created on..........: 2023-Jan-20.") via regex + ymd-mon;
+# Domain Status Active→ok (tr map). Registrar Organization Name in the ** Registrar
+# section. Registered detected by the ** Domain Name marker.
+tld: tr
+expectWhoisServer: whois.trabis.gov.tr
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['Timeout'] }
+    outcome: error
+    message: "timeout"
+  - when: { containsAny: ['Invalid input', 'Invalid format'] }
+    outcome: invalid
+  - when: { containsAny: ['No match found', 'not found', 'available for registration'] }
+    outcome: free
+  - when: { contains: '** Domain Name:' }
+    outcome: registered
+  - default: free
+extract:
+  created:     { regex: 'Created on[.\s]*:\s*(.+)', date: ymd-mon }
+  expiration:  { regex: 'Expires on[.\s]*:\s*(.+)', date: ymd-mon }
+  nameservers:
+    section: { start: "** Domain Servers:", end: '^\*\* ' }
+    transform: [firstToken]
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: tr }
+  registrar:
+    section: { start: "** Registrar:", end: '^\*\* ' }
+    name: { kv: "Organization Name" }

@@ -1,0 +1,9 @@
+{
+  "domain": "mawajgroup.qa",
+  "tld": "qa",
+  "whoisServer": "whois.registry.qa",
+  "raw": "No Data Found\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "auto.mo",
+  "tld": "mo",
+  "whoisServer": "whois.monic.mo",
+  "raw": "% Domain Information over Whois protocol\n%\n% Monic Whois Server Version 1.0\n\nNo match for auto.mo\n\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

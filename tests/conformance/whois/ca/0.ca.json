@@ -1,0 +1,1 @@
+{"domain":"0.ca","whoisServer":"whois.cira.ca","raw":"Error code: 01042\r\nError message: Domain name is invalid.\r\n\r\n%\r\n% Use of CIRA's WHOIS service is governed by the Terms of Use in its Legal\r\n% Notice, available at http://www.cira.ca/legal-notice/?lang=en\r\n%\r\n% (c) 2025 Canadian Internet Registration Authority, (http://www.cira.ca/)\r\n","expected":{"threw":true}}

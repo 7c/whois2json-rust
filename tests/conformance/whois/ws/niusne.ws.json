@@ -1,0 +1,9 @@
+{
+  "domain": "niusne.ws",
+  "tld": "ws",
+  "whoisServer": "whois.website.ws",
+  "raw": "The queried object does not exist: niusne.ws.\nURL of the ICANN WHOIS Data Problem Reporting System: http://wdprs.internic.net/\n>>> Last update of WHOIS database: 2026-06-24T11:50:13Z <<<\n\nFor more information on Whois status codes, please visit https://icann.org/epp\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

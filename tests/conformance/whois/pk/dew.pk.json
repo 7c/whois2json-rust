@@ -1,0 +1,15 @@
+{
+  "domain": "dew.pk",
+  "tld": "pk",
+  "whoisServer": "whois.pknic.net.pk",
+  "raw": "# WHOIS .PK Domains (PKNIC)\n\n    Domain: dew.pk\n    Errors: Yes.\n\n    Issues: This domain cannot be registered because of the following domain naming rules issues\n    DomainErrors: \n      - Invalid Domain name [Three or less characters without suffix e.g. COM.PK]\n      * Domain Naming Information: https://pknic.net.pk/domain-structure.html\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

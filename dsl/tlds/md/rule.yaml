@@ -1,0 +1,16 @@
+# .md — NIC.MD WHOIS (whois.nic.md).
+tld: md
+expectWhoisServer: whois.nic.md
+lineEndings: lf
+detect:
+  - when: { containsAny: ["No entries found", "No match for"] }
+    outcome: free
+  - when: { keyExists: "Domain  name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Registered on", date: iso }
+  expiration:  { regex: "^Expir(?:es|ed) on:\\s*(\\d{4}-\\d{2}-\\d{2})", date: iso }
+  nameservers: { kvMulti: "NameServer", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain state", transform: [firstToken], map: md }

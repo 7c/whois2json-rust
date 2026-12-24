@@ -1,0 +1,9 @@
+{
+  "domain": "t-locker.com.im",
+  "tld": "im",
+  "whoisServer": "whois.nic.im",
+  "raw": "\r\nDomain Name:\tt-locker.com.im\r\nThe domain t-locker.com.im was not found.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

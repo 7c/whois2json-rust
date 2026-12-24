@@ -1,0 +1,15 @@
+{
+  "domain": "umdpaaa.mo",
+  "tld": "mo",
+  "whoisServer": "whois.monic.mo",
+  "raw": "% Domain Information over Whois protocol\n%\n% Monic Whois Server Version 1.0\n\nDomain Name: umdpaaa.mo\nRecord created on 2026-06-26 17:41:19.423399\nRecord expires on 2029-06-26\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-06-26T17:41:19.000Z",
+    "updated": null,
+    "expiration": "2029-06-26T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

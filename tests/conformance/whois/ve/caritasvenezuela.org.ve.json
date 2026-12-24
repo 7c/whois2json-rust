@@ -1,0 +1,9 @@
+{
+  "domain": "caritasvenezuela.org.ve",
+  "tld": "ve",
+  "whoisServer": "whois.nic.ve",
+  "raw": "%  Servidor whois del Centro de Información de Red de Venezuela (NIC.VE)\r\n%  Este servidor contiene información autoritativa exclusivamente de dominios .ve\r\n% \r\n% Whoisd Server Version: 3.12.1\r\n\r\n%ERROR:101: no entries found\r\n% \r\n% No entries found.\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

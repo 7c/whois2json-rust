@@ -1,0 +1,20 @@
+# .su — TCI (whois.tcinet.ru), WHOIS-only.
+# Identical format to .ru (whois.tcinet.ru).
+tld: su
+expectWhoisServer: whois.tcinet.ru
+detect:
+  - when: { contains: 'You have exceeded allowed connection rate' }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'No entries found' }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "created", date: iso }
+  expiration:  { kv: "paid-till", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, stripTrailingDot] }
+  status:      { kvMulti: "state", transform: [firstToken, stripTrailingComma], map: ru }
+  registrar:
+    name: { kv: "registrar" }

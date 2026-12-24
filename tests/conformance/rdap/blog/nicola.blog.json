@@ -1,0 +1,622 @@
+{
+  "domain": "nicola.blog",
+  "tld": "blog",
+  "rdapServer": "https://rdap.blog.fury.ca/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "rdap_level_0",
+      "redacted"
+    ],
+    "handle": "596400-BLOG",
+    "ldhName": "nicola.blog",
+    "unicodeName": "nicola.blog",
+    "status": [
+      "inactive"
+    ],
+    "port43": "whois.blog.fury.ca",
+    "links": [
+      {
+        "href": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+        "value": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+        "rel": "self",
+        "title": "Authoritative URL for this resource",
+        "type": "application/rdap+json"
+      }
+    ],
+    "notices": [
+      {
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "title": "Status Codes",
+        "links": [
+          {
+            "href": "https://icann.org/epp",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+            "rel": "glossary",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "Service subject to Terms of Use."
+        ],
+        "title": "Terms of Service",
+        "links": [
+          {
+            "href": "https://www.cira.ca/en/resources/documents/about/website-terms-use",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+            "rel": "terms-of-service",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "title": "RDDS Inaccuracy Complaint Form",
+        "links": [
+          {
+            "href": "https://icann.org/wicf",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+            "rel": "help",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "description": [
+          "\nUse of CIRA's WHOIS service is governed by the Terms of Use in its Legal\nNotice, available at https://www.cira.ca/en/resources/documents/about/website-terms-use\n\n(c) 2026 Canadian Internet Registration Authority, (http://www.cira.ca/)"
+        ],
+        "title": "Legal Notice",
+        "links": [
+          {
+            "href": "https://www.cira.ca/en/resources/documents/about/website-terms-use",
+            "value": "https://rdap.blog.fury.ca/rdap/domain/nicola.blog",
+            "rel": "help",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2016-08-22T10:28:22Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2026-08-22T23:59:59Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2025-10-07T00:03:16Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:16Z"
+      }
+    ],
+    "nameservers": [],
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "9999",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Knock Knock WHOIS There, LLC"
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "org"
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "registrar"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ],
+            [
+              "url",
+              {
+                "type": "home"
+              },
+              "uri",
+              "https://my.blog"
+            ]
+          ]
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "9999",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Abuse Contact"
+                ],
+                [
+                  "kind",
+                  {},
+                  "text",
+                  "individual"
+                ],
+                [
+                  "role",
+                  {},
+                  "text",
+                  "abuse"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                [
+                  "tel",
+                  {
+                    "type": [
+                      "voice"
+                    ]
+                  },
+                  "uri",
+                  "tel:+1.8772733049"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "admin@my.blog"
+                ],
+                [
+                  "url",
+                  {
+                    "type": "home"
+                  },
+                  "uri",
+                  "https://my.blog"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ]
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "9999"
+          }
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "individual"
+            ],
+            [
+              "org",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "registrant"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant"
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "kind",
+              {},
+              "text",
+              "individual"
+            ],
+            [
+              "role",
+              {},
+              "text",
+              "technical"
+            ],
+            [
+              "adr",
+              {},
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "technical"
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "redacted": [
+      {
+        "name": {
+          "description": "Administrative Contact"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Billing Contact"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registry Registrant ID"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Name"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='fn')][3]"
+      },
+      {
+        "name": {
+          "type": "Registrant Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "type": "Registrant City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "type": "Registrant Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "type": "Registrant Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registrant Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Registrant Url"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Registry Tech ID"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Name"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='fn')][3]"
+      },
+      {
+        "name": {
+          "description": "Tech Organization"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "description": "Tech City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "description": "Tech Region"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][4]"
+      },
+      {
+        "name": {
+          "description": "Tech Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "description": "Tech Country"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "type": "Tech Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Tech Url"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Street"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][2]"
+      },
+      {
+        "name": {
+          "description": "Reseller City"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][3]"
+      },
+      {
+        "name": {
+          "description": "Reseller Region"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][4]"
+      },
+      {
+        "name": {
+          "description": "Reseller Postal Code"
+        },
+        "method": "emptyValue",
+        "postPath": "$.entities[?(@.roles[0]=='reseller')].vcardArray[1][?(@[0]=='adr')][3][5]"
+      },
+      {
+        "name": {
+          "description": "Reseller Country"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Phone"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Phone Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Fax"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Fax Ext"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Email"
+        },
+        "method": "removal"
+      },
+      {
+        "name": {
+          "description": "Reseller Url"
+        },
+        "method": "removal"
+      }
+    ],
+    "objectClassName": "domain"
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2016-08-22T10:28:22.000Z",
+    "updated": "2025-10-07T00:03:16.000Z",
+    "expiration": "2026-08-22T23:59:59.000Z",
+    "nameservers": null,
+    "status": [
+      "inactive"
+    ],
+    "registrar": {
+      "name": "Knock Knock WHOIS There, LLC",
+      "url": "https://my.blog",
+      "id": "9999",
+      "email": "admin@my.blog",
+      "phone": "+1.8772733049",
+      "whoisServer": "whois.blog.fury.ca"
+    },
+    "handle": "596400-BLOG",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": null
+  }
+}

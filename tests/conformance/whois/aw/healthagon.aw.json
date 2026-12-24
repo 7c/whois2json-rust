@@ -1,0 +1,9 @@
+{
+  "domain": "healthagon.aw",
+  "tld": "aw",
+  "whoisServer": "whois.nic.aw",
+  "raw": "healthagon.aw is free\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

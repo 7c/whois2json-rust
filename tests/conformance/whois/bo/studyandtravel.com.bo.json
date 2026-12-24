@@ -1,0 +1,9 @@
+{
+  "domain": "studyandtravel.com.bo",
+  "tld": "bo",
+  "whoisServer": "whois.nic.bo",
+  "raw": "DOMINIO NO REGISTRADO\n\nwhois.nic.bo solo acepta consultas con dominios .bo",
+  "expected": {
+    "outcome": "free"
+  }
+}

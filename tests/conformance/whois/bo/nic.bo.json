@@ -1,0 +1,20 @@
+{
+  "domain": "nic.bo",
+  "tld": "bo",
+  "whoisServer": "whois.nic.bo",
+  "raw": "Dominio: nic.bo\r\n\r\nTITULAR:\r\nNombre: ADSIB\r\nEmail: mibanez en adsib.gob.bo\r\nPais: Bolivia\r\nCiudad: La Paz\r\nDireccion: Calle Ayacucho y Mercado No 308\r\nTelefono: 2200720\r\n\r\n\r\nCONTACTO ADMINISTRATIVO:\r\nNombre: ADSIB\r\nEmail: mibanez en adsib.gob.bo\r\nPais: Bolivia\r\nCiudad: LA PAZ\r\nDireccion: Calle Ayacucho y Mercado No 308\r\nTelefono: 2200720\r\n\r\n\r\nCONTACTO TECNICO:\r\nNombre: ADSIB\r\nEmail: jmachicado en adsib.gob.bo\r\nPais: Bolivia\r\nCiudad: LA PAZ\r\nDireccion: Calle Ayacucho y Mercado No 308\r\nTelefono: 2200720\r\n\r\n\r\nCONTACTO FINANCIERO:\r\nNombre: ADSIB\r\nEmail: aconde en adsib.gob.bo\r\nPais: Bolivia\r\nCiudad: La Paz\r\nDireccion: Calle Ayacucho y Mercado No 308\r\nTelefono: 2200720\r\n\r\n\r\nFecha de registro: 2004-11-19\r\nFecha de vencimiento: 2030-12-31\r\n\r\n\r\nwhois.nic.bo solo acepta consultas con dominios .bo",
+  "expected": {
+    "outcome": "registered",
+    "created": "2004-11-19T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2030-12-31T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": null,
+    "registrant": {
+      "org": null,
+      "country": "Bolivia",
+      "state": null
+    }
+  }
+}

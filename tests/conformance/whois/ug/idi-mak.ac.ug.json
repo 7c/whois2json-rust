@@ -1,0 +1,9 @@
+{
+  "domain": "idi-mak.ac.ug",
+  "tld": "ug",
+  "whoisServer": "whois.co.ug",
+  "raw": "\n                **********************************************************\n                *            The UG ccTLD Registry Database              *\n                **********************************************************\n\n                Domain Name: idi-mak.ac.ug\n                >>> The domain contains special characters not allowed.\n                >>> This domain violates registry policy.\n                >>> Last update of WHOIS database: 2026-06-27T04:25:17 <<<\n            ",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

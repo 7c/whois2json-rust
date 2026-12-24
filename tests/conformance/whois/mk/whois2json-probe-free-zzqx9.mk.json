@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.mk",
+  "tld": "mk",
+  "whoisServer": "whois.marnet.mk",
+  "raw": "% Domain Information over Whois protocol\n%\n% MARnet whois proxy server\n% Timestamp: Thu Dec 24 2026 15:44:26\n\n%ERROR:101: no entries found\n%\n% No entries found.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

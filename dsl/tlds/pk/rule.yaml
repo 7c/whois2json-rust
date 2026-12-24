@@ -1,0 +1,13 @@
+# .pk — PKNIC Pakistan WHOIS (whois.pknic.net.pk).
+tld: pk
+expectWhoisServer: whois.pknic.net.pk
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Status: Not Registered", "Available: Yes"] }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "Creation Date", date: iso }
+  expiration: { kv: "Expiry Date", date: iso }

@@ -1,0 +1,9 @@
+{
+  "domain": "av19t.gg",
+  "tld": "gg",
+  "whoisServer": "whois.gg",
+  "raw": "NOT FOUND\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

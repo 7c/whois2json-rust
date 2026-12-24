@@ -1,0 +1,21 @@
+# .mc — NIC Monaco WHOIS (whois.nic.mc).
+tld: mc
+expectWhoisServer: whois.nic.mc
+lineEndings: lf
+detect:
+  - when: { contains: "No data found for domain" }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Created", date: iso }
+  updated:     { kv: "Last update", date: iso }
+  expiration:  { kv: "Expires on", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    email: { kv: "Registrar email" }
+    phone: { kv: "Registrar Phone" }

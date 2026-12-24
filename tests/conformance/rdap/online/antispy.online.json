@@ -1,0 +1,352 @@
+{
+  "domain": "antispy.online",
+  "tld": "online",
+  "rdapServer": "https://rdap.radix.host/rdap/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "redacted"
+    ],
+    "notices": [
+      {
+        "title": "Terms of Service",
+        "description": [
+          "The WHOIS information provided in this page has been redacted",
+          "in compliance with ICANN's Temporary Specification for gTLD",
+          "Registration Data.",
+          "",
+          "The data in this record is provided by Tucows Registry for informational",
+          "purposes only, and it does not guarantee its accuracy. Tucows Registry is",
+          "authoritative for whois information in top-level domains it operates",
+          "under contract with the Internet Corporation for Assigned Names and",
+          "Numbers. Whois information from other top-level domains is provided by",
+          "a third-party under license to Tucows Registry.",
+          "",
+          "This service is intended only for query-based access. By using this",
+          "service, you agree that you will use any data presented only for lawful",
+          "purposes and that, under no circumstances will you use (a) data",
+          "acquired for the purpose of allowing, enabling, or otherwise supporting",
+          "the transmission by e-mail, telephone, facsimile or other",
+          "communications mechanism of mass  unsolicited, commercial advertising",
+          "or solicitations to entities other than your existing  customers; or",
+          "(b) this service to enable high volume, automated, electronic processes",
+          "that send queries or data to the systems of any Registrar or any",
+          "Registry except as reasonably necessary to register domain names or",
+          "modify existing domain name registrations.",
+          "",
+          "Tucows Registry reserves the right to modify these terms at any time. By",
+          "submitting this query, you agree to abide by this policy. All rights",
+          "reserved."
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/antispy.online",
+            "rel": "terms-of-service",
+            "href": "https://rdap.radix.host/",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/antispy.online",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.radix.host/rdap/domain/antispy.online",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "redacted": [
+      {
+        "name": {
+          "type": "Registrant Contact"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')]",
+        "pathLang": "jsonpath",
+        "method": "removal"
+      }
+    ],
+    "objectClassName": "domain",
+    "handle": "D544672584-CNIC",
+    "ldhName": "antispy.online",
+    "unicodeName": "antispy.online",
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "handle": "H36617-CNIC",
+        "ldhName": "ns1.parklogic.com",
+        "unicodeName": "ns1.parklogic.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:17.702Z"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "H36616-CNIC",
+        "ldhName": "ns2.parklogic.com",
+        "unicodeName": "ns2.parklogic.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:17.702Z"
+          }
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "472",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Dynadot Inc"
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                "205 East 3rd Avenue, Suite 314 San Mateo ",
+                "Oxnard",
+                "California",
+                "93036",
+                ""
+              ]
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+1.4158718213"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "uri",
+              "tel:+1.4158692893"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "registry@dynadot.com"
+            ]
+          ]
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "472"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "CO_2bc4900e170321ec36507a09acb1ef51-RADIX",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Alexia Whiting"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Dynadot Inc"
+                ],
+                [
+                  "adr",
+                  {
+                    "cc": "US"
+                  },
+                  "text",
+                  [
+                    "",
+                    "",
+                    [
+                      "205 East 3rd Avenue, Suite 314",
+                      "",
+                      ""
+                    ],
+                    "San Mateo",
+                    "California",
+                    "94401",
+                    ""
+                  ]
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+1.4158718213"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@dynadot.com"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ],
+            "events": [
+              {
+                "eventAction": "last update of RDAP database",
+                "eventDate": "2026-06-25T13:14:17.702Z"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.dynadot.com/",
+            "rel": "about",
+            "href": "https://rdap.radix.host/rdap/entity/472",
+            "type": "application/rdap+json"
+          }
+        ],
+        "events": [
+          {
+            "eventAction": "last update of RDAP database",
+            "eventDate": "2026-06-25T13:14:17.702Z"
+          }
+        ]
+      }
+    ],
+    "status": [
+      "client transfer prohibited"
+    ],
+    "links": [
+      {
+        "value": "https://rdap.radix.host/rdap/domain/antispy.online",
+        "rel": "related",
+        "href": "https://rdap.dynadot.com/domain/antispy.online",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.radix.host/rdap/domain/antispy.online",
+        "rel": "self",
+        "href": "https://rdap.radix.host/rdap/domain/antispy.online",
+        "type": "application/rdap+json"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventActor": "grepapps",
+        "eventDate": "2025-04-17T08:24:19.000Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-04-17T23:59:59.000Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-04-19T02:06:20.248Z"
+      },
+      {
+        "eventAction": "transfer",
+        "eventDate": "2026-04-14T02:05:13.604Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:17.702Z"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-04-17T08:24:19.000Z",
+    "updated": "2026-04-19T02:06:20.248Z",
+    "expiration": "2027-04-17T23:59:59.000Z",
+    "nameservers": [
+      "ns1.parklogic.com",
+      "ns2.parklogic.com"
+    ],
+    "status": [
+      "clientTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Dynadot Inc",
+      "url": "https://rdap.radix.host/rdap/entity/472",
+      "id": "472",
+      "email": "abuse@dynadot.com",
+      "phone": "+1.4158718213"
+    },
+    "handle": "D544672584-CNIC",
+    "dnssec": false,
+    "transferred": "2026-04-14T02:05:13.604Z",
+    "redacted": true,
+    "registrant": null
+  }
+}

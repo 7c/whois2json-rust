@@ -1,0 +1,9 @@
+{
+  "domain": "pinoy-replay.su",
+  "tld": "su",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\nNo entries found for the selected source(s).\n\nLast updated on 2026-06-27T05:18:01Z\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

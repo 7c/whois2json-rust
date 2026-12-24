@@ -1,0 +1,1 @@
+{"domain":"13ad.de","whoisServer":"whois.denic.de","raw":"Domain: 13ad.de\nStatus: redemptionPeriod\n","expected":{"outcome":"registered","created":null,"updated":null,"expiration":null,"nameservers":null,"status":["redemptionPeriod"],"registrar":null}}

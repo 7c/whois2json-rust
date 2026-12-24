@@ -1,0 +1,9 @@
+{
+  "domain": "ciga-nos.pt",
+  "tld": "pt",
+  "whoisServer": "whois.dns.pt",
+  "raw": "ciga-nos.pt - No Match\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

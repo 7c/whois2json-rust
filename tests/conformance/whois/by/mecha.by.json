@@ -1,0 +1,21 @@
+{
+  "domain": "mecha.by",
+  "tld": "by",
+  "whoisServer": "whois.cctld.by",
+  "raw": "Domain name: mecha.by\r\nRegistrar: Open Contact, Ltd\r\nPerson: HIDDEN!\r\nEmail: HIDDEN! Details are available at https://whois.cctld.by\r\nUpdate Date: 2025-11-16\r\nCreation Date: 2025-11-16\r\nExpiration Date: 2026-11-16\r\n\r\n-------------------------------------------\r\nService provided by Belarusian Cloud Technologies LLC\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-11-16T00:00:00.000Z",
+    "updated": "2025-11-16T00:00:00.000Z",
+    "expiration": "2026-11-16T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": {
+      "name": "Open Contact, Ltd",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

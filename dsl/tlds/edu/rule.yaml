@@ -1,0 +1,17 @@
+# .edu — EDUCAUSE WHOIS (whois.educause.edu).
+tld: edu
+expectWhoisServer: whois.educause.edu
+lineEndings: lf
+detect:
+  - when: { containsAny: ["NO MATCH:", "was not found in our database"] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "Domain record activated", date: dmy-mon }
+  updated:    { kv: "Domain record last updated", date: dmy-mon }
+  expiration: { kv: "Domain expires", date: dmy-mon }
+  nameservers:
+    section: { start: "Name Servers:", end: "blank" }
+    transform: [firstToken, lower]

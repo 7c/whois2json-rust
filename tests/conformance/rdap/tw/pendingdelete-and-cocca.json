@@ -1,0 +1,53 @@
+{
+  "domain": "example.tw",
+  "tld": "tw",
+  "rdapServer": "https://rdap.twnic.tw/rdap/",
+  "rdap": {
+    "objectClassName": "domain",
+    "handle": "TW-TEST-1",
+    "ldhName": "example.tw",
+    "status": [
+      "pendingdelete",
+      "DS automation disabled",
+      "NS automation disabled",
+      "client transfer prohibited"
+    ],
+    "nameservers": [
+      {
+        "ldhName": "ns1.example.tw"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2020-01-01T00:00:00Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-01-01T00:00:00Z"
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    }
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2020-01-01T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2027-01-01T00:00:00.000Z",
+    "nameservers": [
+      "ns1.example.tw"
+    ],
+    "status": [
+      "pendingDelete",
+      "clientTransferProhibited"
+    ],
+    "registrar": null,
+    "handle": "TW-TEST-1",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": null,
+    "registrant": null
+  }
+}

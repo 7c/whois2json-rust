@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results>
+  <result>
+    <time>2026-06-25T00:00:00.000Z</time>
+    <tld>shop</tld>
+    <whoisServer>whois.nic.shop</whoisServer>
+    <outcome>registered</outcome>
+    <domain>nic.shop</domain>
+    <status>clientTransferProhibited</status>
+    <status>serverHold</status>
+    <nameservers>a.ns.nic.shop</nameservers>
+    <nameservers>b.ns.nic.shop</nameservers>
+    <created>2016-03-26T00:00:00.000Z</created>
+    <updated/>
+    <expiration>2027-03-26T00:00:00.000Z</expiration>
+    <registrar>
+      <name>GMO, Inc. "Registry"</name>
+      <url>https://nic.shop</url>
+      <id>800</id>
+      <email/>
+      <phone>+81.337709199</phone>
+    </registrar>
+    <source>whois</source>
+  </result>
+  <result>
+    <query>AS15169</query>
+    <outcome>registered</outcome>
+    <objectType>asn</objectType>
+    <handle>AS15169</handle>
+    <name>GOOGLE</name>
+    <status>active</status>
+    <startAutnum>15169</startAutnum>
+    <source>rdap</source>
+  </result>
+</results>

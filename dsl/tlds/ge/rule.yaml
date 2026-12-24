@@ -1,0 +1,17 @@
+# .ge — NIC.GE Georgia WHOIS (whois.nic.ge).
+tld: ge
+expectWhoisServer: whois.nic.ge
+lineEndings: lf
+detect:
+  - when: { contains: "No match for" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Creation Date", date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: ge }
+  registrar:
+    name: { kv: "Registrar" }

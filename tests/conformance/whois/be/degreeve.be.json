@@ -1,0 +1,21 @@
+{
+  "domain": "degreeve.be",
+  "tld": "be",
+  "whoisServer": "whois.dns.be",
+  "raw": "% .be Whois Server 6.1\r\n%\r\n% The WHOIS service offered by DNS Belgium and the access to the records in the DNS Belgium\r\n% WHOIS database are provided for information purposes only. It allows\r\n% persons to check whether a specific domain name is still available or not\r\n% and to obtain information related to the registration records of\r\n% existing domain names.\r\n%\r\n% DNS Belgium cannot, under any circumstances, be held liable where the stored\r\n% information would prove to be incomplete or inaccurate in any sense.\r\n%\r\n% By submitting a query you agree not to use the information made available\r\n% to:\r\n%   - allow, enable or otherwise support the transmission of unsolicited,\r\n%     commercial advertising or other solicitations whether via email or otherwise;\r\n%   - target advertising in any possible way;\r\n%   - to cause nuisance in any possible way to the domain name holders by sending \r\n%     messages to them (whether by automated, electronic processes capable of\r\n%     enabling high volumes or other possible means).\r\n% \r\n% Without prejudice to the above, it is explicitly forbidden to extract, copy\r\n% and/or use or re-utilise in any form and by any means (electronically or\r\n% not) the whole or a quantitatively or qualitatively substantial part\r\n% of the contents of the WHOIS database without prior and explicit permission\r\n% by DNS Belgium, nor in any attempt thereof, to apply automated, electronic\r\n% processes to DNS Belgium (or its systems).\r\n%\r\n% You agree that any reproduction and/or transmission of data for commercial\r\n% purposes will always be considered as the extraction of a substantial\r\n% part of the content of the WHOIS database.\r\n%\r\n% By submitting the query you agree to abide by this policy and accept that\r\n% DNS Belgium can take measures to limit the use of its whois services in order to\r\n% protect the privacy of its registrants or the integrity of the database.\r\n%\r\n\r\nDomain:\tdegreeve.be\r\nStatus:\tNOT AVAILABLE\r\nRegistered:\tTue Jun 9 2026\r\n\r\nRegistrant:\r\n\tNot shown, please visit www.dnsbelgium.be for webbased whois.\r\n\r\nRegistrar Technical Contacts:\r\n\tOrganisation:\tDomainProfi GmbH\r\n\tLanguage:\ten\r\n\tPhone:\t+49.5414069300\r\n\r\n\r\nRegistrar:\r\n\tName:\tDropcatching UG (haftungsbeschränkt)\r\n\tWebsite:\thttps://domaindropcatching.de\r\n\r\nNameservers:\r\n\tWe only activate this domain name once the contact details of the domain name holder have been validated. For more information, contact verification@dnsbelgium.be.\r\n\r\nKeys:\r\n\r\nFlags:\r\n\r\nPlease visit www.dnsbelgium.be for more info.\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": {
+      "name": "Dropcatching UG (haftungsbeschränkt)",
+      "url": "https://domaindropcatching.de",
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

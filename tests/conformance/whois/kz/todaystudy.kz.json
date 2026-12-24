@@ -1,0 +1,9 @@
+{
+  "domain": "todaystudy.kz",
+  "tld": "kz",
+  "whoisServer": "whois.nic.kz",
+  "raw": "Whois Server for the KZ top level domain name.\nThis server is maintained by KazNIC Organization, a ccTLD manager for Kazakhstan Republic.\n\n*** Nothing found for this query.",
+  "expected": {
+    "outcome": "free"
+  }
+}

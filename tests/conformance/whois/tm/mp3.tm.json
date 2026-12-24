@@ -1,0 +1,17 @@
+{
+  "domain": "mp3.tm",
+  "tld": "tm",
+  "whoisServer": "whois.nic.tm",
+  "raw": "\nDomain : mp3.tm\nStatus : pendingDelete\nExpiry : 2025-04-21\nDelete : 2025-07-21 00:30\n\n\nDomain reserved\n\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": "2025-04-21T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": null
+  }
+}

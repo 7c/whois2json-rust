@@ -1,0 +1,9 @@
+{
+  "domain": "stashpatrick.lv",
+  "tld": "lv",
+  "whoisServer": "whois.nic.lv",
+  "raw": "[Domain]\nDomain: stashpatrick.lv\nStatus: free\n\n[Whois]\nUpdated: 2026-06-26T23:12:34.649032+00:00\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

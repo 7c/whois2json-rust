@@ -1,0 +1,9 @@
+{
+  "domain": "7mm.sx",
+  "tld": "sx",
+  "whoisServer": "whois.sx",
+  "raw": "Not found: 7mm.sx\r\n\r\n%\r\n% Use of CIRA's WHOIS service is governed by the Terms of Use in its Legal\r\n% Notice, available at https://www.cira.ca/en/resources/documents/about/website-terms-use\r\n%\r\n% (c) 2026 Canadian Internet Registration Authority, (http://www.cira.ca/)\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

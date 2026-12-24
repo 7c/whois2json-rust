@@ -1,0 +1,9 @@
+{
+  "domain": "nrtoll.st",
+  "tld": "st",
+  "whoisServer": "whois.nic.st",
+  "raw": "No entries found for domain nrtoll.st\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,1 @@
+{"domain":"1s.de","whoisServer":"whois.denic.de","raw":"Domain: 1s.de\nStatus: connect\n","expected":{"outcome":"registered","created":null,"updated":null,"expiration":null,"nameservers":null,"status":["ok"],"registrar":null}}

@@ -1,0 +1,9 @@
+{
+  "domain": "freeokk.mw",
+  "tld": "mw",
+  "whoisServer": "whois.nic.mw",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n\r\n%ERROR:101: no entries found\r\n% \r\n% No entries found.\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

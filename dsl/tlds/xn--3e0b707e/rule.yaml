@@ -1,0 +1,22 @@
+# .xn--3e0b707e — IDN twin of .kr (whois.kr).
+tld: xn--3e0b707e
+expectWhoisServer: whois.kr
+lineEndings: lf
+detect:
+  - when: { containsAny: ["%%error", "Idle Time Exceeded", "exceeded"] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: "was not found" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Registered Date", date: ymd-dot }
+  updated:     { kv: "Last Updated Date", date: ymd-dot }
+  expiration:  { kv: "Expiration Date", date: ymd-dot }
+  nameservers: { kvMulti: "Host Name", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Authorized Agency" }

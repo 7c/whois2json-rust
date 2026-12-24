@@ -1,0 +1,23 @@
+{
+  "domain": "bae.ax",
+  "tld": "ax",
+  "whoisServer": "whois.ax",
+  "raw": "\r\n\r\ndomain...............: bae.ax\r\nstatus...............: Registered\r\ncreated..............: 23.04.2026\r\nexpires..............: 23.04.2027\r\navailable............: 24.05.2027\r\nmodified.............: 25.06.2026\r\nRegistryLock.........: no\r\n\r\nNameservers\r\n\r\n\r\nRegistrar\r\n\r\nregistrar............: Stanco doo\r\nwww..................: https://www.istanco.net\r\n\r\nCopyright (c) Ålands Landskapsregering\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-04-23T00:00:00.000Z",
+    "updated": "2026-06-25T00:00:00.000Z",
+    "expiration": "2027-04-23T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "Stanco doo",
+      "url": "https://www.istanco.net",
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

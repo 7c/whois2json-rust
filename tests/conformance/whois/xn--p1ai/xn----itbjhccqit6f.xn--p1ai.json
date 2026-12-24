@@ -1,0 +1,23 @@
+{
+  "domain": "xn----itbjhccqit6f.xn--p1ai",
+  "tld": "xn--p1ai",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        XN----ITBJHCCQIT6F.XN--P1AI\nstate:         REGISTERED, NOT DELEGATED, VERIFIED\nperson:        Private Person\nregistrar:     DOMAINS-RF\nadmin-contact: http://domains.ru/whois\ncreated:       2023-01-10T14:14:54Z\npaid-till:     2027-01-10T14:14:54Z\nfree-date:     2027-02-10\nsource:        TCI\n\nLast updated on 2026-06-27T04:18:01Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2023-01-10T14:14:54.000Z",
+    "updated": null,
+    "expiration": "2027-01-10T14:14:54.000Z",
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "DOMAINS-RF",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "domain": "arev.ee",
+  "tld": "ee",
+  "whoisServer": "whois.tld.ee",
+  "raw": "Search results may not be used for commercial, advertising, recompilation,\nrepackaging, redistribution, reuse, obscuring or other similar activities.\n\nEstonia .ee Top Level Domain WHOIS server\n\nDomain:\nname:       arev.ee\nstatus:     expired\nstatus:     serverHold\nregistered: 2018-06-11 17:05:05 +03:00\nchanged:    2026-06-27 00:52:10 +03:00\nexpire:     2026-06-12\noutzone:    2026-06-27\ndelete:     2026-07-27\n\nRegistrant:\nname:       Private Person\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nphone:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    Not Disclosed\n\nAdministrative contact:\nname:       Not Disclosed\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    Not Disclosed\n\nTechnical contact:\nname:       Not Disclosed\nemail:      Not Disclosed - Visit www.internet.ee for webbased WHOIS\nchanged:    Not Disclosed\n\nRegistrar:\nname:       Zone Media OÜ\nurl:        http://www.zone.ee\nphone:      +372 6886886\nchanged:    2020-07-01 13:55:58 +03:00\n\nName servers:\nnserver:   igor.ns.cloudflare.com\nnserver:   leah.ns.cloudflare.com\nchanged:   2020-07-06 12:00:05 +03:00\n\n\nEstonia .ee Top Level Domain WHOIS server\nMore information at http://internet.ee\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2018-06-11T17:05:05.000Z",
+    "updated": "2026-06-27T00:52:10.000Z",
+    "expiration": "2026-06-12T00:00:00.000Z",
+    "nameservers": [
+      "igor.ns.cloudflare.com",
+      "leah.ns.cloudflare.com"
+    ],
+    "status": [
+      "serverHold"
+    ],
+    "registrar": {
+      "name": "Zone Media OÜ",
+      "url": "http://www.zone.ee",
+      "id": null,
+      "email": null,
+      "phone": "+372 6886886"
+    }
+  }
+}

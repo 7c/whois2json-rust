@@ -1,0 +1,9 @@
+{
+  "domain": "www.aw",
+  "tld": "aw",
+  "whoisServer": "whois.nic.aw",
+  "raw": "Domain name: www.aw\r\nStatus:      excluded\r\n\r\nRecord maintained by: AW Domain Registry\r\n\r\nCopyright notice: No part of this publication may be reproduced,\npublished, stored in a retrieval system, or transmitted, in any form\nor by any means, electronic, mechanical, recording, or otherwise,\nwithout prior permission of Setar. These restrictions apply equally to\nregistrars, except in that reproductions and publications are\npermitted insofar as they are reasonable, necessary and solely in the\ncontext of the registration activities referred to in the General\nTerms and Conditions for Registrars. Any use of this material for\nadvertising, targeting commercial offers or similar activities is\nexplicitly forbidden and liable to result in legal action. Anyone who\nis aware or suspects that such activities are taking place is asked to\ninform Setar. (c) Setar Copyright Act, protection of authors' rights\n(Section 10, subsection 1, clause 1).\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

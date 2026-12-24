@@ -1,0 +1,9 @@
+{
+  "domain": "lmkkkkkkkkkkkkkkkkkkkkkkkkkkl.mk",
+  "tld": "mk",
+  "whoisServer": "whois.marnet.mk",
+  "raw": "% Domain Information over Whois protocol\n%\n% MARnet whois proxy server\n% Timestamp: Sat Jun 27 2026 03:50:20\n\n%ERROR:101: no entries found\n%\n% No entries found.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

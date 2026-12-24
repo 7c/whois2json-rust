@@ -1,0 +1,15 @@
+# .pe — NIC.PE WHOIS (kero.yachay.pe).
+tld: pe
+expectWhoisServer: kero.yachay.pe
+lineEndings: lf
+detect:
+  - when: { contains: "No Object Found" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Sponsoring Registrar" }

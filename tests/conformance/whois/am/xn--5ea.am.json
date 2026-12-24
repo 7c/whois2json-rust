@@ -1,0 +1,9 @@
+{
+  "domain": "xn--5ea.am",
+  "tld": "am",
+  "whoisServer": "whois.amnic.net",
+  "raw": "\nSyntax error or wrong char(s) in query\n\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

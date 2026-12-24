@@ -1,0 +1,9 @@
+{
+  "domain": "zhnurseries.com.sa",
+  "tld": "sa",
+  "whoisServer": "whois.nic.net.sa",
+  "raw": "No Match for domain: zhnurseries.com.sa",
+  "expected": {
+    "outcome": "free"
+  }
+}

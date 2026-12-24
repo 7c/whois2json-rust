@@ -1,0 +1,15 @@
+# .tm — NIC.TM Turkmenistan WHOIS (whois.nic.tm).
+tld: tm
+expectWhoisServer: whois.nic.tm
+lineEndings: lf
+detect:
+  - when: { contains: "is available for purchase" }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - when: { contains: "Domain reserved" }
+    outcome: reserved
+  - default: throw
+extract:
+  expiration: { kv: "Expiry", date: iso }
+  status:     { kvMulti: "Status", transform: [firstToken], map: epp }

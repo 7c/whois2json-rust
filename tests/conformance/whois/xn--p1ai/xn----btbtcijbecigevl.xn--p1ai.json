@@ -1,0 +1,26 @@
+{
+  "domain": "xn----btbtcijbecigevl.xn--p1ai",
+  "tld": "xn--p1ai",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        XN----BTBTCIJBECIGEVL.XN--P1AI\nnserver:       giancarlo.ns.cloudflare.com.\nnserver:       khloe.ns.cloudflare.com.\nstate:         REGISTERED, NOT DELEGATED, VERIFIED\nperson:        Private Person\nregistrar:     DOMAINSHOP-RF\nadmin-contact: https://whois.domainshop.ru/?c=xn----btbtcijbecigevl.xn--p1ai\ncreated:       2025-12-23T14:02:03Z\npaid-till:     2026-12-23T14:02:03Z\nfree-date:     2027-01-23\nsource:        TCI\n\nLast updated on 2026-06-27T04:18:01Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-12-23T14:02:03.000Z",
+    "updated": null,
+    "expiration": "2026-12-23T14:02:03.000Z",
+    "nameservers": [
+      "giancarlo.ns.cloudflare.com",
+      "khloe.ns.cloudflare.com"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "DOMAINSHOP-RF",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

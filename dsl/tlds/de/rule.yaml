@@ -1,0 +1,20 @@
+# .de — DENIC (whois.denic.de), no RDAP. Irregular: outcome is driven by the
+# single "Status:" field; registered results carry a FIXED status, no extraction.
+# Ported from src/parsers/de/claude.ts.
+tld: de
+detect:
+  - when: { keyEquals: { key: "Status", value: "free", ci: true } }
+    outcome: free
+  - when: { keyEquals: { key: "Status", value: "invalid", ci: true } }
+    outcome: invalid
+  - when: { keyEquals: { key: "Status", value: "redemptionPeriod", ci: true } }
+    outcome: registered
+    status: [redemptionPeriod]
+  - when: { keyEquals: { key: "Status", value: "connect", ci: true } }
+    outcome: registered
+    status: [ok]
+  - when: { keyEquals: { key: "Status", value: "failed", ci: true } }
+    outcome: error
+    message: "Query failed"
+  - default: throw
+# no extract: DENIC's compact format exposes no dates/nameservers/registrar here

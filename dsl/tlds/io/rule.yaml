@@ -1,0 +1,38 @@
+# .io — Identity Digital (whois.nic.io), no RDAP → WHOIS only. Ported from src/parsers/io/gemini.ts.
+tld: io
+expectWhoisServer: whois.nic.io
+lineEndings: crlf
+detect:
+  - when: { contains: 'Malformed request.' }
+    outcome: invalid
+  - when: { contains: 'protected by the Identity Digital Domain Homograph Protection policy' }
+    outcome: invalid
+  - when: { contains: 'This name is reserved by the Registry.' }
+    outcome: reserved
+  - when: { contains: 'available for application via the Identity Digital Dropzone service' }
+    outcome: premium
+  - when: { contains: 'Domain not found.' }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: error
+    message: "Unrecognized whois response format"
+extract:
+  handle:      { kv: "Registry Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Creation Date",        date: iso }
+  updated:     { kv: "Updated Date",         date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [trim] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar IANA ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }
+    whoisServer: { kv: "Registrar WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

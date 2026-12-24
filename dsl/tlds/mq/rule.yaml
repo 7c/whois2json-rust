@@ -1,0 +1,17 @@
+# .mq — Mediaserv JWhoisServer WHOIS (whois.mediaserv.net), twin of .gf.
+tld: mq
+expectWhoisServer: whois.mediaserv.net
+lineEndings: lf
+detect:
+  - when: { contains: "syntax error" }
+    outcome: invalid
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - when: { contains: "NO OBJECT FOUND!" }
+    outcome: free
+  - default: throw
+extract:
+  updated:     { kv: "changed", date: ymdhms }
+  nameservers: { kvMulti: "nameserver", transform: [firstToken, lower] }
+  registrant:
+    country: { kv: "country" }

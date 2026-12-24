@@ -1,0 +1,1 @@
+{"domain":"invalid.xxx","whoisServer":"whois.denic.de","raw":"Domain: invalid.xxx\nStatus: invalid\n","expected":{"outcome":"invalid"}}

@@ -1,0 +1,20 @@
+{
+  "domain": "sirket.im",
+  "tld": "im",
+  "whoisServer": "whois.nic.im",
+  "raw": "\r\n                This information has been redacted to comply with European Union General Data Protection Regulations (GDPR). Please contact us at info@nic.im if you have any further queries.\r\n              \r\nDomain Name:\tsirket.im\r\nDomain Managers\r\nName: Redacted\r\nAddress\r\nRedacted\r\nDomain Owners / Registrant\r\nName: Redacted\r\nAddress\r\nRedacted\r\nAdministrative Contact\r\nName: Redacted\r\nAddress\r\nRedacted\r\nBilling Contact\r\nName: Redacted\r\nAddress\r\nRedacted\r\nTechnical Contact\r\nName: Redacted\r\nAddress\r\nRedacted\r\nDomain Details\r\nExpiry Date: 24/06/2026 00:59:53\r\nName Server:ns1.name.com.\r\nName Server:ns2.name.com.\r\nName Server:ns3.name.com.\r\nName Server:ns4.name.com.\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": "2026-06-24T00:59:53.000Z",
+    "nameservers": [
+      "ns1.name.com",
+      "ns2.name.com",
+      "ns3.name.com",
+      "ns4.name.com"
+    ],
+    "status": null,
+    "registrar": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "03.qa",
+  "tld": "qa",
+  "whoisServer": "whois.registry.qa",
+  "raw": "Reserved by QDR\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

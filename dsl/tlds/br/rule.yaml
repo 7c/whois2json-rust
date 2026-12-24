@@ -1,0 +1,19 @@
+# .br — Registro.br (whois.registro.br). RIPE-style lowercase `key:  value` block,
+# compact YYYYMMDD dates (created may carry a trailing "#id" token), no registrar
+# (sole registry). Free responses are a bare copyright header with no `domain:`.
+# Status values (published/on-hold/…) are non-canonical → skipped (lenient).
+tld: br
+expectWhoisServer: whois.registro.br
+lineEndings: lf
+detect:
+  - when: { contains: 'not registered' }   # "status: not registered" → available
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: free                            # bare copyright header = available
+extract:
+  created:     { kv: "created", date: ymd-compact }
+  updated:     { kv: "changed", date: ymd-compact }
+  expiration:  { kv: "expires", date: ymd-compact }
+  nameservers: { kvMulti: "nserver", transform: [firstToken] }
+  status:      { kvMulti: "status", map: epp }

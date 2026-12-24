@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.st",
+  "tld": "st",
+  "whoisServer": "whois.nic.st",
+  "raw": "No entries found for domain whois2json-probe-free-zzqx9.st\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

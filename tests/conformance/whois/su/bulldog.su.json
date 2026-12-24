@@ -1,0 +1,26 @@
+{
+  "domain": "bulldog.su",
+  "tld": "su",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        BULLDOG.SU\nnserver:       ns1.controlweb1.ru.\nnserver:       ns2.controlweb1.ru.\nstate:         REGISTERED, DELEGATED\nperson:        Private Person\ne-mail:        kissed@yandex.ru\nregistrar:     R01-SU\ncreated:       2020-06-16T10:50:19Z\npaid-till:     2027-06-16T10:50:19Z\nfree-date:     2027-07-19\nsource:        TCI\n\nLast updated on 2026-06-25T20:08:01Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2020-06-16T10:50:19.000Z",
+    "updated": null,
+    "expiration": "2027-06-16T10:50:19.000Z",
+    "nameservers": [
+      "ns1.controlweb1.ru",
+      "ns2.controlweb1.ru"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "R01-SU",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

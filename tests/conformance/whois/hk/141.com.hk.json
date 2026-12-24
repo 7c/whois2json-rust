@@ -1,0 +1,9 @@
+{
+  "domain": "141.com.hk",
+  "tld": "hk",
+  "whoisServer": "whois.hkirc.hk",
+  "raw": "The domain has not been registered.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

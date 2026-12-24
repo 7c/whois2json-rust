@@ -1,0 +1,9 @@
+{
+  "domain": "lusti-apartman.hu",
+  "tld": "hu",
+  "whoisServer": "whois.nic.hu",
+  "raw": "% Whois server 4.0 serving the hu ccTLD\n\n\r\nNincs talalat / No match\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

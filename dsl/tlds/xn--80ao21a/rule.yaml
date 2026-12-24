@@ -1,0 +1,16 @@
+# .xn--80ao21a — IDN twin of .kz (whois.nic.kz).
+tld: xn--80ao21a
+expectWhoisServer: whois.nic.kz
+lineEndings: lf
+detect:
+  - when: { contains: "Nothing found for this query." }
+    outcome: free
+  - when: { keyExists: "Domain Name............" }
+    outcome: registered
+  - default: throw
+extract:
+  created: { regex: "^Domain created:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  updated: { regex: "^Last modified\\s*:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  status:  { kvMulti: "Domain status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Current Registar" }

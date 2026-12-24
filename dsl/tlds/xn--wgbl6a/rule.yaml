@@ -1,0 +1,19 @@
+# .xn--wgbl6a — IDN twin of .qa (whois.registry.qa).
+tld: xn--wgbl6a
+expectWhoisServer: whois.registry.qa
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Reserved by QDR", "Reserving by QDR", "reserved for QDR", "Domain Name is not Available"] }
+    outcome: reserved
+  - when: { contains: "No Data Found" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  updated:     { kv: "Last Modified", date: dmy-mon }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Registrar Name" }
+    id:   { kv: "Registrar ID" }

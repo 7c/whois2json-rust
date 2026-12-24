@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.xn--90ae",
+  "tld": "xn--90ae",
+  "whoisServer": "whois.imena.bg",
+  "raw": "DOMAIN NAME: whois2json-probe-free-zzqx9.бг (whois2json-probe-free-zzqx9.xn--90ae)\nregistration status: invalid\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

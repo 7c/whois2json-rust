@@ -1,0 +1,24 @@
+{
+  "domain": "tiwuzeni.mw",
+  "tld": "mw",
+  "whoisServer": "whois.nic.mw",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n% Timestamp: Sat Jun 20 14:15:23 2026\r\n\r\ndomain:       tiwuzeni.mw\r\nregistrant:   TIWUZENI-MW-REG\r\nadmin-c:      TIWUZENI-MW-ADMIN\r\nadmin-c:      TIWUZENI-MW-BILLING\r\nnsset:        TIWUZENI-MW-NS\r\nregistrar:    mw_system_reg\r\nregistered:   27.03.2026 18:58:16\r\nexpire:       27.03.2031\r\n\r\ncontact:      TIWUZENI-MW-REG\r\norg:          Softek\r\nname:         Alick Sambo\r\naddress:      P.O. Box 41\r\naddress:      Chileka\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.995568477\r\nfax-no:       +265.995568477\r\ne-mail:       alicksambo@gmail.com\r\nregistrar:    mw_system_reg\r\ncreated:      27.03.2026 18:57:50\r\n\r\ncontact:      TIWUZENI-MW-ADMIN\r\norg:          Softek\r\nname:         Alick Sambo\r\naddress:      P.O. Box 41\r\naddress:      Chileka\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.995568477\r\nfax-no:       +265.995568477\r\ne-mail:       alicksambo@gmail.com\r\nregistrar:    mw_system_reg\r\ncreated:      27.03.2026 18:57:56\r\n\r\ncontact:      TIWUZENI-MW-BILLING\r\norg:          Jeff Kaira\r\nname:         Jeff Kaira\r\naddress:      PO Box E268 Post Dot Net\r\naddress:      Blantyre\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.991438438\r\nfax-no:       +265.991438438\r\ne-mail:       jeffkaira@gmail.com\r\nregistrar:    mw_system_reg\r\ncreated:      27.03.2026 18:58:04\r\n\r\nnsset:        TIWUZENI-MW-NS\r\nnserver:      karl.ns.cloudflare.com \r\nnserver:      lady.ns.cloudflare.com \r\ntech-c:       TIWUZENI-MW-TECH\r\nregistrar:    mw_system_reg\r\ncreated:      27.03.2026 18:58:11\r\n\r\ncontact:      TIWUZENI-MW-TECH\r\norg:          Softek\r\nname:         Alick Sambo\r\naddress:      P.O. Box 41\r\naddress:      Chileka\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.995568477\r\nfax-no:       +265.995568477\r\ne-mail:       alicksambo@gmail.com\r\nregistrar:    mw_system_reg\r\ncreated:      27.03.2026 18:58:00\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-03-27T18:58:16.000Z",
+    "updated": null,
+    "expiration": "2031-03-27T00:00:00.000Z",
+    "nameservers": [
+      "karl.ns.cloudflare.com",
+      "lady.ns.cloudflare.com"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "mw_system_reg",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

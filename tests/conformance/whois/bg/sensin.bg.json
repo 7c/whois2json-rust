@@ -1,0 +1,9 @@
+{
+  "domain": "sensin.bg",
+  "tld": "bg",
+  "whoisServer": "whois.register.bg",
+  "raw": "DOMAIN NAME: sensin.bg (sensin.bg)\nregistration status: available\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "yamazen-k.co.jp",
+  "tld": "jp",
+  "whoisServer": "whois.jprs.jp",
+  "raw": "[ JPRS database provides information on network administration. Its use is    ]\r\n[ restricted to network administration purposes. For further information,     ]\r\n[ use 'whois -h whois.jprs.jp help'. To suppress Japanese output, add'/e'     ]\r\n[ at the end of command, e.g. 'whois -h whois.jprs.jp xxx/e'.                 ]\r\nDomain Information: [ドメイン情報]\r\na. [ドメイン名]                 YAMAZEN-K.CO.JP\r\ne. [そしきめい]                  \r\nf. [組織名]                     一時凍結ドメイン名\r\ng. [Organization]               Suspended Domain Name\r\nk. [組織種別]                   一時凍結ドメイン名\r\nl. [Organization Type]          Suspended Domain Name\r\nm. [登録担当者]                  \r\nn. [技術連絡担当者]             \r\np. [ネームサーバ]               \r\ns. [署名鍵]                     \r\n[状態]                          Deleted (2026/08/31)\r\n[登録年月日]                     \r\n[接続年月日]                     \r\n[最終更新]                      2026/03/01 02:18:46 (JST)\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": "2026-03-01T02:18:46.000Z",
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

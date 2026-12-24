@@ -1,0 +1,22 @@
+# .ro — RoTLD (whois.rotld.ro), WHOIS-only.
+# Indented KV format; YYYY-MM-DD dates; `% No entries found` for free domains.
+tld: ro
+expectWhoisServer: whois.rotld.ro
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'Too many queries', 'limit exceeded'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'No entries found' }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Registered On", date: iso }
+  expiration:  { kv: "Expires On", date: iso }
+  nameservers: { kvMulti: "Nameserver" }
+  status:      { kvMulti: "Domain Status", transform: [lower], map: epp }
+  registrar:
+    name: { kv: "Registrar" }
+    url:  { kv: "Referral URL" }

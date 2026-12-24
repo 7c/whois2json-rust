@@ -1,0 +1,9 @@
+{
+  "domain": "galantea.by",
+  "tld": "by",
+  "whoisServer": "whois.cctld.by",
+  "raw": "object is blocked\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

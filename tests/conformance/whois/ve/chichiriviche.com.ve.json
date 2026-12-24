@@ -1,0 +1,21 @@
+{
+  "domain": "chichiriviche.com.ve",
+  "tld": "ve",
+  "whoisServer": "whois.nic.ve",
+  "raw": "%  Servidor whois del Centro de Información de Red de Venezuela (NIC.VE)\r\n%  Este servidor contiene información autoritativa exclusivamente de dominios .ve\r\n% \r\n% Whoisd Server Version: 3.12.1\r\n% Timestamp: Fri Jun 26 21:50:41 2026\r\n\r\ndomain:       chichiriviche.com.ve\r\nregistrant:   CON000053783\r\nadmin-c:      CON000053783\r\nregistrar:    NIC-VE\r\nstatus:       The domain isn't generated in the zone\r\nregistered:   20.11.2025 09:04:38\r\nexpire:       20.11.2026\r\n\r\ncontact:      CON000053783\r\norg:          Induva\r\naddress:      Bienvenido Garcia\r\naddress:      Santo Domingo\r\naddress:      10514\r\naddress:      Distrito Nacional\r\naddress:      DO\r\nregistrar:    NIC-VE\r\ncreated:      07.04.2021 20:18:40\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-11-20T09:04:38.000Z",
+    "updated": null,
+    "expiration": "2026-11-20T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": {
+      "name": "NIC-VE",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

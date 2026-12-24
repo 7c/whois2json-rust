@@ -1,0 +1,10 @@
+{
+  "domain": "mgppt.kr",
+  "tld": "kr",
+  "whoisServer": "whois.kr",
+  "raw": "%%error 503 Idle Time Exceeded\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server error / rate limited"
+  }
+}

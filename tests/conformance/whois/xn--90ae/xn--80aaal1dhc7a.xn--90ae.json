@@ -1,0 +1,9 @@
+{
+  "domain": "xn--80aaal1dhc7a.xn--90ae",
+  "tld": "xn--90ae",
+  "whoisServer": "whois.imena.bg",
+  "raw": "DOMAIN NAME: параграф.бг (xn--80aaal1dhc7a.xn--90ae)\nregistration status: available\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

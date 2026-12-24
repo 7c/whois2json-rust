@@ -1,0 +1,15 @@
+{
+  "domain": "bankofchina.com.mo",
+  "tld": "mo",
+  "whoisServer": "whois.monic.mo",
+  "raw": "% Domain Information over Whois protocol\n%\n% Monic Whois Server Version 1.0\n\nDomain Name: bankofchina.com.mo\nRecord created on 2022-02-15 12:51:48.557784\nRecord expires on 2028-02-15\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2022-02-15T12:51:48.000Z",
+    "updated": null,
+    "expiration": "2028-02-15T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

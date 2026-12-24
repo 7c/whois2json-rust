@@ -1,0 +1,15 @@
+{
+  "domain": "imagenesxxx.com.ve",
+  "tld": "ve",
+  "whoisServer": "whois.nic.ve",
+  "raw": "%  Servidor whois del Centro de Información de Red de Venezuela (NIC.VE)\r\n%  Este servidor contiene información autoritativa exclusivamente de dominios .ve\r\n% \r\n% Whoisd Server Version: 3.12.1\r\n% Timestamp: Tue Jun 23 17:05:25 2026\r\n\r\ndomain:       imagenesxxx.com.ve\r\nstatus:       To be deleted\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

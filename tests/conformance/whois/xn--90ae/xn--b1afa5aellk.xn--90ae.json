@@ -1,0 +1,9 @@
+{
+  "domain": "xn--b1afa5aellk.xn--90ae",
+  "tld": "xn--90ae",
+  "whoisServer": "whois.imena.bg",
+  "raw": "DOMAIN NAME: еуроневс.бг (xn--b1afa5aellk.xn--90ae)\nregistration status: available\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

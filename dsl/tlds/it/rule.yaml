@@ -1,0 +1,29 @@
+# .it — IIT-CNR (whois.nic.it). Section blocks; status is "x / y" (firstToken);
+# space datetime (ymdhms) for Created/Last Update, date-only Expire Date (iso).
+# Registrar Organization/Web live in the indented "Registrar" section. Free is
+# signalled by Status: AVAILABLE.
+tld: it
+expectWhoisServer: whois.nic.it
+lineEndings: lf
+detect:
+  - when: { containsAny: ['Service temporarily unavailable'] }
+    outcome: error
+    message: "service temporarily unavailable"
+  - when: { keyEquals: { key: "Status", value: "AVAILABLE" } }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: free
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Created", date: ymdhms }
+  updated:     { kv: "Last Update", date: ymdhms }
+  expiration:  { kv: "Expire Date", date: iso }
+  nameservers:
+    section: { start: "Nameservers", end: dedent }
+    transform: [firstToken]
+  status:      { kvMulti: "Status", transform: [firstToken], map: epp }
+  registrar:
+    section: { start: "Registrar", end: dedent }
+    name: { kv: "Organization" }
+    url:  { kv: "Web" }

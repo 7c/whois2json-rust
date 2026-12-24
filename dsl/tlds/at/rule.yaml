@@ -1,0 +1,14 @@
+# .at — nic.at (whois.nic.at). RIPE-style flat block; no created/expiry/status in
+# WHOIS, only `changed` (YYYYMMDD HH:MM:SS → ymd-compact prefix). Free = no domain.
+tld: at
+expectWhoisServer: whois.nic.at
+lineEndings: lf
+detect:
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: free
+extract:
+  updated:     { kv: "changed", date: ymd-compact }
+  nameservers: { kvMulti: "nserver" }
+  registrar:
+    name: { kv: "registrar" }

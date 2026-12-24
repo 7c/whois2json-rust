@@ -1,0 +1,17 @@
+{
+  "domain": "piji.lv",
+  "tld": "lv",
+  "whoisServer": "whois.nic.lv",
+  "raw": "[Domain]\nDomain: piji.lv\nStatus: active\n\n[Holder]\nType: Natural person\nCountry: LV\nVisit: https://www.nic.lv/whois/contact/piji.lv to contact.\n\n[Tech]\nType: Natural person\nVisit: https://www.nic.lv/whois/contact/piji.lv to contact.\n\n[Nservers]\nNserver: -\n\n[Whois]\nUpdated: 2026-06-27T11:12:35.752680+00:00\n\n[Disclaimer]\n% The WHOIS service is provided solely for informational purposes.\n%\n% It is permitted to use the WHOIS service only for technical or administrative\n% needs associated with the operation of the Internet or in order to contact\n% the domain name holder over legal problems.\n%\n% Requestor will not use information obtained using WHOIS:\n% * To allow, enable or in any other way to support sending of unsolicited mails (spam)\n% * for any kind of advertising\n% * to disrupt Internet stability and security\n%\n% It is not permitted to obtain (including copying) or re-use in any form or\n% by any means all or quantitatively or qualitatively significant part\n% of the WHOIS without NIC's express permission.\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": null
+  }
+}

@@ -1,0 +1,27 @@
+# .cl — NIC Chile WHOIS (whois.nic.cl).
+tld: cl
+expectWhoisServer: whois.nic.cl
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Access blocked.", "temporarily blocked"] }
+    outcome: error
+    message: "rate limited"
+  - when: { contains: ": no entries found." }
+    outcome: free
+  - when:
+      anyOf:
+        - { keyExists: "Registrant name" }
+        - { keyExists: "Domain name" }
+        - { keyExists: "Registrar name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { regex: "^Creation date:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  expiration:  { regex: "^Expiration date:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  nameservers: { kvMulti: "Name server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [trim], map: cl }
+  registrar:
+    name: { kv: "Registrar name" }
+    url:  { kv: "Registrar URL" }
+  registrant:
+    org: { kv: "Registrant organisation" }

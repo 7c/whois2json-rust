@@ -1,0 +1,23 @@
+# .uk — Nominet (whois.nic.uk), no RDAP. The extreme irregular case: section
+# blocks, semantic status text, DD-Mon-YYYY dates, [Tag=ID] registrar. Detection
+# is declarative; extraction uses named strategies (the controlled escape hatch).
+# Ported from src/parsers/uk/gemini.ts.
+tld: uk
+detect:
+  - when:
+      allOf:
+        - { contains: 'No match for "{domain}".' }
+        - { contains: 'This domain name has not been registered.' }
+    outcome: free
+  - when: { matches: '^\s*Error for ' }
+    outcome: invalid
+  - when: { keyEquals: { key: "Domain name", value: "{domain}", ci: true } }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { strategy: uk-dates, field: registered }
+  updated:     { strategy: uk-dates, field: lastUpdated }
+  expiration:  { strategy: uk-dates, field: expiry }
+  status:      { strategy: uk-status }
+  nameservers: { strategy: uk-nameservers }
+  registrar:   { strategy: uk-registrar }

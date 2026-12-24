@@ -1,0 +1,19 @@
+# .dk — Punktum dk (whois.punktum.dk), WHOIS-only.
+# Clean KV format; YYYY-MM-DD Registered/Expires; Hostname: for nameservers.
+tld: dk
+expectWhoisServer: whois.punktum.dk
+detect:
+  - when: { containsAny: ['Too many queries', 'rate limit'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'No entries found for the selected source' }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Registered", date: iso }
+  expiration:  { kv: "Expires", date: iso }
+  nameservers: { kvMulti: "Hostname" }
+  status:      { kvMulti: "Status", transform: [lower], map: epp }

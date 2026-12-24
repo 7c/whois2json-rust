@@ -1,0 +1,20 @@
+# .lu — RESTENA DNS-LU WHOIS (whois.dns.lu).
+tld: lu
+expectWhoisServer: whois.dns.lu
+lineEndings: lf
+detect:
+  - when: { contains: "Maximum query rate reached" }
+    outcome: error
+    message: "rate limited"
+  - when: { contains: "No such domain" }
+    outcome: free
+  - when: { keyExists: "domainname" }
+    outcome: registered
+  - default: throw
+extract:
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
+  status:      { kvMulti: "domaintype", transform: [firstToken, lower], map: epp }
+  registrar:
+    name:  { kv: "registrar-name" }
+    url:   { kv: "registrar-url" }
+    email: { kv: "registrar-email" }

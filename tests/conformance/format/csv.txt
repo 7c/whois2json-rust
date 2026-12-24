@@ -1,0 +1,3 @@
+time,tld,whoisServer,outcome,domain,status,nameservers,created,updated,expiration,registrar.name,registrar.url,registrar.id,registrar.email,registrar.phone,source,query,objectType,handle,name,startAutnum
+2026-06-25T00:00:00.000Z,shop,whois.nic.shop,registered,nic.shop,clientTransferProhibited; serverHold,a.ns.nic.shop; b.ns.nic.shop,2016-03-26T00:00:00.000Z,,2027-03-26T00:00:00.000Z,"GMO, Inc. ""Registry""",https://nic.shop,800,,+81.337709199,whois,,,,,
+,,,registered,,active,,,,,,,,,,rdap,AS15169,asn,AS15169,GOOGLE,15169

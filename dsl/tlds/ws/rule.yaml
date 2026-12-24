@@ -1,0 +1,32 @@
+# .ws — Website.ws / GDI (whois.website.ws), WHOIS-only.
+# ICANN-style labels with "Registrar Registration Expiration Date".
+tld: ws
+expectWhoisServer: whois.website.ws
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'Query limit exceeded', 'WHOIS LIMIT EXCEEDED'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { containsAny: ['The queried object does not exist', 'No match for', 'DOMAIN NOT FOUND'] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Domain ID" }
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Updated Date", date: iso }
+  expiration:  { kv: "Registrar Registration Expiration Date", date: iso }
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar IANA ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }
+    whoisServer: { kv: "Registrar WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

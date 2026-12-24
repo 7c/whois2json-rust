@@ -1,0 +1,9 @@
+{
+  "domain": "twi.dm",
+  "tld": "dm",
+  "whoisServer": "whois.dmdomains.dm",
+  "raw": "Domain Name: twi.dm\r\n\r\n>>> Premium Domain Name - Please contact Registry for further details at:\r\nservice@dotdm.dm.\r\n\r\n>>> Last update of WHOIS database: 2026-06-27T02:05:15.533Z <<<\r\n\r\nFor more information on domain status codes, please visit https://icann.org/epp\r\n\r\nThe WHOIS information provided in this page has been redacted in\r\ncompliance with ICANN's Temporary Specification for gTLD Registration\r\nData.\r\n\r\nThe data in this record is provided by Uniregistry for informational\r\npurposes only, and it does not guarantee its accuracy. Uniregistry is\r\nauthoritative for whois information in top-level domains it operates\r\nunder contract with the Internet Corporation for Assigned Names and\r\nNumbers. Whois information from other top-level domains is provided by\r\na third-party under license to Uniregistry.\r\n\r\nThis service is intended only for query-based access. By using this\r\nservice, you agree that you will use any data presented only for lawful\r\npurposes and that, under no circumstances will you use (a) data\r\nacquired for the purpose of allowing, enabling, or otherwise supporting\r\nthe transmission by e-mail, telephone, facsimile or other\r\ncommunications mechanism of mass  unsolicited, commercial advertising\r\nor solicitations to entities other than your existing  customers; or\r\n(b) this service to enable high volume, automated, electronic processes\r\nthat send queries or data to the systems of any Registrar or any\r\nRegistry except as reasonably necessary to register domain names or\r\nmodify existing domain name registrations.\r\n\r\nUniregistry reserves the right to modify these terms at any time. By\r\nsubmitting this query, you agree to abide by this policy. All rights\r\nreserved.\r\n\r\n",
+  "expected": {
+    "outcome": "premium"
+  }
+}

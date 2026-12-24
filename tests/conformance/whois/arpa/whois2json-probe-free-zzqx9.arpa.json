@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.arpa",
+  "tld": "arpa",
+  "whoisServer": "whois.iana.org",
+  "raw": "% IANA WHOIS server\n% for more information on IANA, visit http://www.iana.org\n% This query returned 0 objects.\n%\n% You queried for whois2json-probe-free-zzqx9.arpa but this server does not have\n% any data for whois2json-probe-free-zzqx9.arpa.\n%\n% If you need further information please check the web site\n% or use -h for help\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

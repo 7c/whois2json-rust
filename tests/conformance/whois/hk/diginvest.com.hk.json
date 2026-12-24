@@ -1,0 +1,10 @@
+{
+  "domain": "diginvest.com.hk",
+  "tld": "hk",
+  "whoisServer": "whois.hkirc.hk",
+  "raw": "CMM174\n",
+  "expected": {
+    "outcome": "error",
+    "error": "registry error / rate limited"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "nic.ax",
+  "tld": "ax",
+  "whoisServer": "whois.ax",
+  "raw": "\r\n\r\ndomain...............: nic.ax\r\nstatus...............: Registered\r\ncreated..............: 05.09.2016\r\nexpires..............: 05.09.2027\r\navailable............: 06.10.2027\r\nmodified.............: 29.08.2026\r\nRegistryLock.........: no\r\n\r\nNameservers\r\n\r\n\r\nHolder\r\n\r\nname.................: NETIM\r\nregister number......: 451394720\r\naddress..............: 165 avenue de bretagne\r\naddress..............: 59000\r\naddress..............: LILLE\r\ncountry..............: FR\r\nphone................: +33 972307470\r\nholder email.........: tld@netim.com\r\n\r\nRegistrar\r\n\r\nregistrar............: NETIM\r\nwww..................: https://www.netim.com/en/domain-name/ax-domain\r\n\r\nCopyright (c) Ålands Landskapsregering\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2016-09-05T00:00:00.000Z",
+    "updated": "2026-08-29T00:00:00.000Z",
+    "expiration": "2027-09-05T00:00:00.000Z",
+    "nameservers": null,
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "NETIM",
+      "url": "https://www.netim.com/en/domain-name/ax-domain",
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

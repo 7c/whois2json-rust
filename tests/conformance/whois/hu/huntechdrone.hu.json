@@ -1,0 +1,15 @@
+{
+  "domain": "huntechdrone.hu",
+  "tld": "hu",
+  "whoisServer": "whois.nic.hu",
+  "raw": "% Whois server 4.0 serving the hu ccTLD\n\n\r\ndomain:         huntechdrone.hu\r\nrecord created: 2026-06-26\r\nTovabbi adatokert ld.:\r\nhttps://www.domain.hu/domain-kereses/\r\nFor further data see:\r\nhttps://www.domain.hu/domain-search/\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-06-26T00:00:00.000Z",
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

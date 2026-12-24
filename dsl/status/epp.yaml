@@ -1,0 +1,82 @@
+# Canonical domain-status codes (the ONLY values allowed in output status[]).
+# Mirrors DomainStatusItem in the TS model (src/parsers/root.ts) — the shared
+# vocabulary both engines emit. Per-TLD status maps translate registry-specific
+# strings into these codes.
+codes:
+  - ok
+  - inactive
+  - hiddenInWhois
+  - redemptionPeriod
+  - pendingCreate
+  - autoRenewPeriod
+  - pendingDelete
+  - pendingRenew
+  - pendingRestore
+  - pendingTransfer
+  - pendingUpdate
+  - renewPeriod
+  - addPeriod
+  - transferPeriod
+  - serverHold
+  - serverRecoverProhibited
+  - serverDeleteProhibited
+  - serverTransferProhibited
+  - serverUpdateProhibited
+  - serverReleaseProhibited
+  - serverRenewProhibited
+  - serverLock
+  - serverRegistrantChangeProhibited
+  - serverPendingDelete
+  - serverPendingTransfer
+  - serverPendingUpdate
+  - clientDeleteProhibited
+  - clientTransferProhibited
+  - clientUpdateProhibited
+  - clientHold
+  - clientRenewProhibited
+  - unknown
+
+# Named status maps: raw token -> canonical code. A non-empty map is applied as
+# an override (unmapped tokens pass through and are validated). `epp` is
+# effectively identity plus the common WHOIS synonym active -> ok. Tokens that
+# are still not canonical are SKIPPED by the engine (not fatal).
+maps:
+  epp:
+    active: ok
+  # .ru/.su (whois.tcinet.ru) `state:` field — first token only (REGISTERED, …).
+  ru:
+    REGISTERED: ok
+  # .tr (whois.trabis.gov.tr) `Domain Status:` — Active→ok (Suspended/… skipped).
+  tr:
+    Active: ok
+  # .lt (whois.domreg.lt) `Status:` — registered→ok.
+  lt:
+    registered: ok
+  # .md (whois.nic.md) `Domain state:` — PascalCase/UPPER variants.
+  md:
+    OK: ok
+    Active: ok
+    Inactive: inactive
+    RedemptionPeriod: redemptionPeriod
+    PendingDelete: pendingDelete
+  # .cl (whois.nic.cl) `Status:` — human-readable phrases.
+  cl:
+    Active: ok
+    Redemption period: redemptionPeriod
+    Pending delete: pendingDelete
+  # .pt (whois.dns.pt) `Domain Status:` — human-readable phrases.
+  pt:
+    Registered: ok
+    Active: ok
+    Pending Delete: pendingDelete
+    Tech Pro: inactive
+  # .rs / .xn--90a3ac (whois.rnids.rs) `Domain status:` — capitalized EPP tokens.
+  rs:
+    Active: ok
+    Inactive: inactive
+    Locked: clientTransferProhibited
+  # .ge (whois.nic.ge) `Domain Status:` — PascalCase variants.
+  ge:
+    Active: ok
+    Inactive: inactive
+    HiddenInWhois: hiddenInWhois

@@ -1,0 +1,27 @@
+# .xn--kprw13d — IDN twin of .tw (whois.twnic.net.tw).
+# regex + tz-aware date; inline CSV Domain Status (split on comma). Free = No Found.
+tld: xn--kprw13d
+expectWhoisServer: whois.twnic.net.tw
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['Timeout', 'Quota exceeded', 'Service busy'] }
+    outcome: error
+    message: "server busy / timeout"
+  - when: { containsAny: ['不合規定', 'Invalid'] }
+    outcome: invalid
+  - when: { containsAny: ['No Found', 'not found'] }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: free
+extract:
+  created:     { regex: 'Record created on (.+)', date: ymdhms-tz }
+  expiration:  { regex: 'Record expires on (.+)', date: ymdhms-tz }
+  nameservers:
+    section: { start: "Domain servers in listed order", end: blank }
+    transform: [firstToken]
+  status:      { kvMulti: "Domain Status", split: ',', transform: [trim], map: epp }
+  registrar:
+    name:  { kv: "Registration Service Provider" }
+    url:   { kv: "Registration Service URL" }
+    email: { kv: "Registrar Abuse Contact Email" }

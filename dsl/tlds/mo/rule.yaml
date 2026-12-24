@@ -1,0 +1,13 @@
+# .mo — MONIC Macau WHOIS (whois.monic.mo).
+tld: mo
+expectWhoisServer: whois.monic.mo
+lineEndings: lf
+detect:
+  - when: { contains: "No match for" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { regex: "^Record created on\\s+(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})", date: ymdhms }
+  expiration: { regex: "^Record expires on\\s+(\\d{4}-\\d{2}-\\d{2})", date: iso }

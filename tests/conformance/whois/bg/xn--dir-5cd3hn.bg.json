@@ -1,0 +1,9 @@
+{
+  "domain": "xn--dir-5cd3hn.bg",
+  "tld": "bg",
+  "whoisServer": "whois.register.bg",
+  "raw": "DOMAIN NAME: фацdir.bg (xn--dir-5cd3hn.bg)\nregistration status: invalid\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

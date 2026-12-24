@@ -1,0 +1,24 @@
+# .xn--j6w193g — IDN twin of .hk (whois.hkirc.hk).
+tld: xn--j6w193g
+expectWhoisServer: whois.hkirc.hk
+lineEndings: lf
+detect:
+  - when: { matches: "^CMM\\d+" }
+    outcome: error
+    message: "registry error / rate limited"
+  - when: { contains: "currently not available for registration" }
+    outcome: reserved
+  - when: { contains: "The domain has not been registered." }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "Domain Name Commencement Date", date: dmy }
+  expiration: { kv: "Expiry Date", date: dmy }
+  nameservers:
+    section: { start: "Name Servers Information:", end: "blank" }
+    transform: [firstToken, lower]
+  status: { kvMulti: "Domain Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    name: { kv: "Registrar Name" }

@@ -1,0 +1,270 @@
+{
+  "domain": "544151.xyz",
+  "tld": "xyz",
+  "rdapServer": "https://rdap.centralnic.com/xyz/",
+  "rdap": {
+    "rdapConformance": [
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "rdap_level_0"
+    ],
+    "lang": "en",
+    "objectClassName": "domain",
+    "handle": "D529885962-CNIC",
+    "ldhName": "544151.xyz",
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "ldhName": "dns17.hichina.com",
+        "handle": "H331855-CNIC",
+        "links": [
+          {
+            "title": "Authoritative URL for this resource",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://rdap.centralnic.com/xyz/nameserver/dns17.hichina.com"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "ldhName": "dns18.hichina.com",
+        "handle": "H331856-CNIC",
+        "links": [
+          {
+            "title": "Authoritative URL for this resource",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://rdap.centralnic.com/xyz/nameserver/dns18.hichina.com"
+          }
+        ]
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "1599",
+        "roles": [
+          "registrar"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)"
+            ]
+          ]
+        ],
+        "links": [
+          {
+            "title": "Authoritative URL for this resource",
+            "rel": "self",
+            "type": "application/rdap+json",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://rdap.centralnic.com/xyz/entity/1599"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "not applicable",
+            "roles": [
+              "abuse"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Abuse Contact"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "domainabuse@service.aliyun.com"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+86.95187"
+                ]
+              ]
+            ]
+          }
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "1599"
+          }
+        ]
+      }
+    ],
+    "status": [
+      "active"
+    ],
+    "port43": "whois.nic.xyz",
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2025-02-25T06:10:10.0Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2035-02-25T23:59:59.0Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:24.0Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2025-04-14T12:02:45.0Z"
+      }
+    ],
+    "notices": [
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "title": "More information on domain status codes",
+            "rel": "glossary",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://icann.org/epp"
+          }
+        ]
+      },
+      {
+        "title": "Terms of Use",
+        "description": [
+          "For more information on Whois status codes, please visit https://icann.org/epp",
+          "",
+          ">>> IMPORTANT INFORMATION ABOUT THE DEPLOYMENT OF RDAP: please visit",
+          "https://www.centralnicregistry.com/support/information/rdap <<<",
+          "",
+          "The registration data available in this service is limited. Additional",
+          "data may be available at https://lookup.icann.org",
+          "",
+          "The Whois and RDAP services are provided by CentralNic, and contain",
+          "information pertaining to Internet domain names registered by our",
+          "our customers. By using this service you are agreeing (1) not to use any",
+          "information presented here for any purpose other than determining",
+          "ownership of domain names, (2) not to store or reproduce this data in",
+          "any way, (3) not to use any high-volume, automated, electronic processes",
+          "to obtain data from this service. Abuse of this service is monitored and",
+          "actions in contravention of these terms will result in being permanently",
+          "blacklisted. All data is (c) CentralNic Ltd (https://www.centralnicregistry.com)",
+          "",
+          "Access to the Whois and RDAP services is rate limited. For more",
+          "information, visit https://centralnicregistry.com/policies/whois-guidance."
+        ],
+        "links": [
+          {
+            "title": "Terms of Use",
+            "rel": "terms-of-service",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://www.centralnicregistry.com/"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "title": "ICANN RDDS Inaccuracy Complaint Form",
+            "rel": "help",
+            "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+            "href": "https://icann.org/wicf"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Authoritative URL for this resource",
+        "rel": "self",
+        "type": "application/rdap+json",
+        "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+        "href": "https://rdap.centralnic.com/xyz/domain/544151.xyz"
+      },
+      {
+        "title": "RDAP Service Help",
+        "rel": "help",
+        "type": "text/html",
+        "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+        "href": "https://whois.nic.xyz/rdap"
+      },
+      {
+        "title": "URL of Sponsoring Registrar's RDAP Record",
+        "rel": "related",
+        "type": "application/rdap+json",
+        "value": "https://rdap.centralnic.com/xyz/domain/544151.xyz",
+        "href": "https://whois.aliyun.com/rdap/domain/544151.xyz"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-02-25T06:10:10.000Z",
+    "updated": "2025-04-14T12:02:45.000Z",
+    "expiration": "2035-02-25T23:59:59.000Z",
+    "nameservers": [
+      "dns17.hichina.com",
+      "dns18.hichina.com"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+      "url": "https://rdap.centralnic.com/xyz/entity/1599",
+      "id": "1599",
+      "email": "domainabuse@service.aliyun.com",
+      "phone": "+86.95187",
+      "whoisServer": "whois.nic.xyz"
+    },
+    "handle": "D529885962-CNIC",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": null,
+    "registrant": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "domain": "mit.edu",
+  "tld": "edu",
+  "whoisServer": "whois.educause.edu",
+  "raw": "This Registry database contains ONLY .EDU domains.\nThe data in the EDUCAUSE Whois database is provided\nby EDUCAUSE for information purposes in order to\nassist in the process of obtaining information about\nor related to .edu domain registration records.\n\nThe EDUCAUSE Whois database is authoritative for the\n.EDU domain.\n\nA Web interface for the .EDU EDUCAUSE Whois Server is\navailable at: http://whois.educause.edu\n\nBy submitting a Whois query, you agree that this information\nwill not be used to allow, enable, or otherwise support\nthe transmission of unsolicited commercial advertising or\nsolicitations via e-mail.  The use of electronic processes to\nharvest information from this server is generally prohibited\nexcept as reasonably necessary to register or modify .edu\ndomain names.\n\n-------------------------------------------------------------\n\nDomain Name: MIT.EDU\n\nRegistrant:\n\tMassachusetts Institute of Technology\n\t77 Massachusetts Ave\n\tCambridge, MA 02139\n\tUSA\n\nAdministrative Contact:\n\tOlu Brown\n\tMassachusetts Institute of Technology\n\tMIT Room W92-159, 77 Massachusetts Avenue\n\tCambridge, MA 02139-4307\n\tUSA\n\t+1.6172587870\n\tobrown@mit.edu\n\nTechnical Contact:\n\tMIT Network Operations\n\tMassachusetts Institute of Technology\n\tMIT Room W92-167, 77 Massachusetts Avenue\n\tCambridge, MA 02139-4307\n\tUSA\n\t+1.6172538400\n\tnoc@mit.edu\n\nName Servers:\n\tASIA2.AKAM.NET\n\tNS1-37.AKAM.NET\n\tNS1-173.AKAM.NET\n\tEUR5.AKAM.NET\n\tUSW2.AKAM.NET\n\tASIA1.AKAM.NET\n\tUSE5.AKAM.NET\n\tUSE2.AKAM.NET\n\nDomain record activated:    23-May-1985\nDomain record last updated: 25-Jun-2026\nDomain expires:             31-Jul-2027\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "1985-05-23T00:00:00.000Z",
+    "updated": "2026-06-25T00:00:00.000Z",
+    "expiration": "2027-07-31T00:00:00.000Z",
+    "nameservers": [
+      "asia2.akam.net",
+      "ns1-37.akam.net",
+      "ns1-173.akam.net",
+      "eur5.akam.net",
+      "usw2.akam.net",
+      "asia1.akam.net",
+      "use5.akam.net",
+      "use2.akam.net"
+    ],
+    "status": null,
+    "registrar": null
+  }
+}

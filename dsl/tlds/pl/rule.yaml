@@ -1,0 +1,26 @@
+# .pl — NASK (whois.dns.pl). Flat dotted dates (YYYY.MM.DD HH:MM:SS) + a flush-left
+# REGISTRAR block whose first line is the registrar name. Free = "No information
+# available". DOMAIN NAME may carry a " - is undergoing proceeding" suffix.
+tld: pl
+expectWhoisServer: whois.dns.pl
+lineEndings: crlf
+detect:
+  - when: { containsAny: ['request limit exceeded', 'looping detected'] }
+    outcome: error
+    message: "rate limited"
+  - when: { containsAny: ['No information available', 'Wrong format', 'Invalid format'] }
+    outcome: free
+  - when: { keyExists: "DOMAIN NAME" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "created", date: ymd-dot }
+  updated:     { kv: "last modified", date: ymd-dot }
+  expiration:  { kv: "renewal date", date: ymd-dot }
+  nameservers:
+    section: { start: "nameservers:", end: dedent }
+    transform: [firstToken, stripTrailingDot]
+  registrar:
+    section: { start: "REGISTRAR:", end: blank }
+    firstLine: true

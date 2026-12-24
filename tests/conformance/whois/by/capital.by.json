@@ -1,0 +1,21 @@
+{
+  "domain": "capital.by",
+  "tld": "by",
+  "whoisServer": "whois.cctld.by",
+  "raw": "Domain name: capital.by\r\nRegistrar: Open Contact, Ltd\r\nPerson: HIDDEN!\r\nEmail: HIDDEN! Details are available at https://whois.cctld.by\r\nUpdate Date: 2025-07-29\r\nCreation Date: 2003-08-28\r\nExpiration Date: 2027-09-26\r\n\r\n-------------------------------------------\r\nService provided by Belarusian Cloud Technologies LLC\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2003-08-28T00:00:00.000Z",
+    "updated": "2025-07-29T00:00:00.000Z",
+    "expiration": "2027-09-26T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": {
+      "name": "Open Contact, Ltd",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

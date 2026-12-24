@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.mq",
+  "tld": "mq",
+  "whoisServer": "whois.mediaserv.net",
+  "raw": "This is JWhoisServer serving ccTLD tld;mq;gf;gp\r\nJava Whois Server 0.4.1.3    (c) 2006 - 2015 Klaus Zerwes zero-sys.net\r\n#########################################################################\r\n# All data copyright of the organization unit running this server!\r\n# By querying this server, you agree that you :\r\n#\t-may use this data only for lawful purposes;\r\n#\t-will not re-use data for any kind of support\r\n#\t  for the transmission of unsolicited advertising\r\n#\t  via e-mail, telephone, or facsimile;\r\n#\t-will not reproduce and/or store any part of the data\r\n#\t  without prior permission of the copyright holders;\r\n#\t-are aware of and agree to the fact that all access to the\r\n#\t  server is under constant monitoring and will be logged\r\n#\t  for the purpose of prosecution in case of missuse!\r\n#########################################################################\r\n\r\nNO OBJECT FOUND!\r\nobject:     whois2json-probe-free-zzqx9.mq\r\ntype:       domain\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

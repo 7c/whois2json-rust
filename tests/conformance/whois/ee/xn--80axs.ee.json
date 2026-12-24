@@ -1,0 +1,9 @@
+{
+  "domain": "xn--80axs.ee",
+  "tld": "ee",
+  "whoisServer": "whois.tld.ee",
+  "raw": "\nPolicy error: please study \"Requirements for the registration of a Domain Name\" of .ee domain regulations. https://www.internet.ee/domains/ee-domain-regulation#registration-of-domain-names\n\nEstonia .ee Top Level Domain WHOIS server\nMore information at http://internet.ee\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

@@ -1,0 +1,23 @@
+# .by — Belarusian Cloud Technologies WHOIS (whois.cctld.by).
+tld: xn--90ais
+expectWhoisServer: whois.cctld.by
+lineEndings: lf
+detect:
+  - when: { contains: "syntax error" }
+    outcome: invalid
+  - when: { contains: "object does not exist" }
+    outcome: free
+  - when: { contains: "object is blocked" }
+    outcome: reserved
+  - when: { contains: "object pending auction" }
+    outcome: premium
+  - when: { keyExists: "Domain name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Update Date", date: iso }
+  expiration:  { kv: "Expiration Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  registrar:
+    name: { kv: "Registrar" }

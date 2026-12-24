@@ -1,0 +1,1 @@
+{"domain":"0.it","whoisServer":"whois.nic.it","raw":"Domain:             0.it\nStatus:             UNASSIGNABLE\n","expected":{"outcome":"registered","created":null,"updated":null,"expiration":null,"nameservers":null,"status":null,"registrar":null,"dnssec":null}}

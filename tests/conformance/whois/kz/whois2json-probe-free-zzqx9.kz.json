@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.kz",
+  "tld": "kz",
+  "whoisServer": "whois.nic.kz",
+  "raw": "Whois Server for the .kz and .xn--80ao21a top level domains.\nThis server is maintained by the KazNIC, the ccTLD manager for the Republic of Kazakhstan.\n\n*** Nothing found for this query.",
+  "expected": {
+    "outcome": "free"
+  }
+}

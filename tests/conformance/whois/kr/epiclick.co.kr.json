@@ -1,0 +1,9 @@
+{
+  "domain": "epiclick.co.kr",
+  "tld": "kr",
+  "whoisServer": "whois.kr",
+  "raw": "query : epiclick.co.kr\n\n\n# KOREAN(UTF8)\n\n상기 도메인이름은 등록되어 있지 않습니다.\n상기 도메인이름의 사용을 원하실 경우 도메인이름 등록대행자를 통해 \n등록 신청하시기 바랍니다.\n\n\n\n# ENGLISH\n\nThe requested domain was not found in the Registry or Registrar’s WHOIS Server.\n\n\n\n- KISA/KRNIC WHOIS Service -\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

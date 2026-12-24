@@ -1,0 +1,12 @@
+# .hu — Council of Hungarian Internet Providers WHOIS (whois.nic.hu).
+tld: hu
+expectWhoisServer: whois.nic.hu
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Nincs talalat", "No match"] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created: { kv: "record created", date: iso }

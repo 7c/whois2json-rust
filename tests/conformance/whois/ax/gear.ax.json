@@ -1,0 +1,9 @@
+{
+  "domain": "gear.ax",
+  "tld": "ax",
+  "whoisServer": "whois.ax",
+  "raw": "\r\n\r\nDomain not found\r\n\r\n\r\nCopyright (c) Ålands Landskapsregering\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

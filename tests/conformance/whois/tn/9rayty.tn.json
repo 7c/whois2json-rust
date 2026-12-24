@@ -1,0 +1,9 @@
+{
+  "domain": "9rayty.tn",
+  "tld": "tn",
+  "whoisServer": "whois.ati.tn",
+  "raw": "NIC Whois server for cTLDs : .tn , .تونس\nAll rights reserved\nCopyright \"Tunisian Internet Agency - https://whois.ati.tn\nSupported ccTLDs : .tn , .تونس\nSectorial domains : .com.tn,.ens.tn,.fin.tn,.gov.tn,.ind.tn,.intl.tn,.nat.tn,.net.tn,.org.tn,.info.tn,.perso.tn,.tourism.tn,.mincom.tn\n\nNO OBJECT FOUND!\nobject:.............9rayty.tn\ntype:...............domain\n\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

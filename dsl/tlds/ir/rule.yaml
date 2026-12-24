@@ -1,0 +1,13 @@
+# .ir — IRNIC Iran WHOIS (whois.nic.ir).
+tld: ir
+expectWhoisServer: whois.nic.ir
+lineEndings: lf
+detect:
+  - when: { containsAny: ["ERROR:101", "no entries found"] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  expiration:  { kv: "expire-date", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }

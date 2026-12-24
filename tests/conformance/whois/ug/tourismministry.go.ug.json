@@ -1,0 +1,9 @@
+{
+  "domain": "tourismministry.go.ug",
+  "tld": "ug",
+  "whoisServer": "whois.co.ug",
+  "raw": "\n                **********************************************************\n                *            The UG ccTLD Registry Database              *\n                **********************************************************\n\n                Domain Name: tourismministry.go.ug\n                >>> Domain not Found\n                >>> Last update of WHOIS database: 2026-06-27T01:51:15 <<<\n        ",
+  "expected": {
+    "outcome": "free"
+  }
+}

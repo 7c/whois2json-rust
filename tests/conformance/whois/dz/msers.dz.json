@@ -1,0 +1,9 @@
+{
+  "domain": "msers.dz",
+  "tld": "dz",
+  "whoisServer": "whois.nic.dz",
+  "raw": "% This is the WHOIS server for Example Registry.\r\n% Queries are subject to terms of use.\r\n%\r\n% No match for domain 'MSERS.DZ'.\r\n\r\n% Query served at 2026-06-27T03:00:15.966519709+01:00\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

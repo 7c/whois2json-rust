@@ -1,0 +1,23 @@
+# .xn--j1amh (.укр) — DotUkr WHOIS (whois.dotukr.com).
+tld: xn--j1amh
+expectWhoisServer: whois.dotukr.com
+lineEndings: lf
+detect:
+  - when: { contains: "No match for domain" }
+    outcome: free
+  - when: { keyExists: "Domain Name (PUNYCODE)" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Registry Domain ID" }
+  created:     { kv: "Creation Date", date: dmy-mon }
+  updated:     { kv: "Updated Date", date: dmy-mon }
+  expiration:  { kv: "Expiration Date", date: dmy-mon }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Registry Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }

@@ -1,0 +1,19 @@
+# .lt — DOMREG.LT WHOIS (whois.domreg.lt).
+tld: lt
+expectWhoisServer: whois.domreg.lt
+lineEndings: lf
+detect:
+  - when: { keyEquals: { key: "Status", value: "available", ci: true } }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Registered", date: iso }
+  expiration:  { kv: "Expires", date: iso }
+  nameservers: { kvMulti: "Nameserver", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", transform: [firstToken], map: lt }
+  registrar:
+    name:  { kv: "Registrar" }
+    url:   { kv: "Registrar website" }
+    email: { kv: "Registrar email" }

@@ -1,0 +1,19 @@
+{
+  "domain": "nic.ir",
+  "tld": "ir",
+  "whoisServer": "whois.nic.ir",
+  "raw": "% This is the IRNIC Whois server v2.0.0.\r\n% Available on web at http://whois.nic.ir/\r\n% Find the terms and conditions of use on http://www.nic.ir/\r\n% \r\n% This server uses UTF-8 as the encoding for requests and responses.\r\n\r\n% NOTE: This output has been filtered.\r\n\r\n% Information related to 'nic.ir'\r\n\r\ndomain:\t\tnic.ir\r\nascii:\t\tnic.ir\r\nremarks:\t(Domain Holder) Dot-IR (.ir) ccTLD Registry, Institute for Studies in Theoretical Physics and Mathematics (IPM)\r\nholder-c:\tir00-irnic\r\nadmin-c:\tas4867-irnic\r\ntech-c:\t\tbe130-irnic\r\nbill-c:\t\tbe130-irnic\r\nnserver:\tns1.nic.ir\r\nnserver:\tns2.nic.ir\r\nnserver:\tns3.nic.ir\r\nsource:\t\tIRNIC\r\n\r\nnic-hdl:\tir00-irnic\r\norg:\t\tDot-IR (.ir) ccTLD Registry, Institute for Studies in Theoretical Physics and Mathematics (IPM)\r\ne-mail:\t\tinfo@nic.ir\r\nsource:\t\tIRNIC\r\n\r\nnic-hdl:\tas4867-irnic\r\nperson:\t\tAmin Sadeghi Sefiddashti\r\ne-mail:\t\tSadeghi.amin@gmail.com\r\nsource:\t\tIRNIC\r\n\r\nnic-hdl:\tbe130-irnic\r\nperson:\t\tBaharak Esfahbod\r\ne-mail:\t\tbhk_esfahbod@yahoo.com\r\nsource:\t\tIRNIC\r\n\r\ndomain:\t\tnic.ir\r\nascii:\t\tnic.ir\r\nremarks:\tThis domain is only available for registration under certain conditions\r\nsource:\t\tIRNIC\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": [
+      "ns1.nic.ir",
+      "ns2.nic.ir",
+      "ns3.nic.ir"
+    ],
+    "status": null,
+    "registrar": null
+  }
+}

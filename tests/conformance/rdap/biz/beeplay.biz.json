@@ -1,0 +1,583 @@
+{
+  "domain": "beeplay.biz",
+  "tld": "biz",
+  "rdapServer": "https://rdap.nic.biz/",
+  "rdap": {
+    "rdapConformance": [
+      "rdap_level_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "redacted"
+    ],
+    "objectClassName": "domain",
+    "ldhName": "beeplay.biz",
+    "unicodeName": "beeplay.biz",
+    "status": [
+      "active"
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2025-10-08T11:29:04Z",
+        "eventActor": "GMO Internet, Inc. d/b/a Onamae.com"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2026-10-08T11:29:04Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2025-12-09T10:27:12Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:14:15Z"
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "adr",
+              {
+                "cc": "JP"
+              },
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "Tokyo",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "roles": [
+          "registrant"
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ]
+          ]
+        ],
+        "roles": [
+          "technical"
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "handle": "49",
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "GMO Internet, Inc. d/b/a Onamae.com"
+            ],
+            [
+              "adr",
+              {
+                "cc": "JP"
+              },
+              "text",
+              [
+                "",
+                "",
+                [
+                  "26-1 Cerulean Tower",
+                  "11F",
+                  "26-1 Cerulean Tower"
+                ],
+                "Shibuya-ku",
+                "Tokyo",
+                "150-8512",
+                ""
+              ]
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "uri",
+              "tel:+81.354562555"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "uri",
+              "tel:+81.354562556"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "onamae@internet.gmo"
+            ]
+          ]
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "GMO Internet, Inc. d/b/a Onamae.com"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "uri",
+                  "tel:+81.337709199"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@internet.gmo"
+                ]
+              ]
+            ],
+            "roles": [
+              "abuse"
+            ]
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "identifier": "49",
+            "type": "IANA Registrar ID"
+          }
+        ],
+        "events": [
+          {
+            "eventAction": "registration",
+            "eventDate": "2001-09-30T16:26:03Z",
+            "eventActor": "REGISTRY"
+          },
+          {
+            "eventAction": "last changed",
+            "eventDate": "2025-10-23T02:09:50Z",
+            "eventActor": "REGISTRY"
+          }
+        ],
+        "links": [
+          {
+            "title": "Authoritative Registry object record",
+            "rel": "self",
+            "value": "https://rdap.nic.biz/entity/49",
+            "href": "https://rdap.nic.biz/entity/49",
+            "type": "application/rdap+json"
+          },
+          {
+            "title": "Registrar Details object record",
+            "rel": "about",
+            "value": "https://rdap.gmo-onamae.com/rdap/v1/",
+            "href": "whois.discount-domain.com",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "handle": "H3917404F4A5246418397413C6662FAB6-GDREG",
+        "ldhName": "hehua.ns.giantpanda.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "registration",
+            "eventDate": "2025-01-16T11:26:35Z",
+            "eventActor": "Chengdu West Dimension Digital Technology Co., Ltd."
+          }
+        ],
+        "links": [
+          {
+            "title": "Authoritative Registry object record",
+            "rel": "self",
+            "value": "https://rdap.nic.biz/nameserver/hehua.ns.giantpanda.com",
+            "href": "https://rdap.nic.biz/nameserver/hehua.ns.giantpanda.com",
+            "type": "application/rdap+json"
+          }
+        ]
+      },
+      {
+        "objectClassName": "nameserver",
+        "handle": "H50B9DCA580B849BEBFE07B3C6220E1C1-GDREG",
+        "ldhName": "qizai.ns.giantpanda.com",
+        "status": [
+          "associated"
+        ],
+        "events": [
+          {
+            "eventAction": "registration",
+            "eventDate": "2024-12-06T18:16:02Z",
+            "eventActor": "Dynadot Inc"
+          }
+        ],
+        "links": [
+          {
+            "title": "Authoritative Registry object record",
+            "rel": "self",
+            "value": "https://rdap.nic.biz/nameserver/qizai.ns.giantpanda.com",
+            "href": "https://rdap.nic.biz/nameserver/qizai.ns.giantpanda.com",
+            "type": "application/rdap+json"
+          }
+        ]
+      }
+    ],
+    "notices": [
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "rel": "glossary",
+            "value": "https://rdap.nic.biz/domain/beeplay.biz",
+            "href": "https://icann.org/epp",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "rel": "help",
+            "value": "https://rdap.nic.biz/domain/beeplay.biz",
+            "href": "https://icann.org/wicf",
+            "type": "text/html"
+          }
+        ]
+      },
+      {
+        "title": "RDAP Terms of Service",
+        "description": [
+          "The RDAP service (the Service) offered by Registry Services LLC, or our designated representatives (GoDaddy Registry), is provided for informational purposes only and is designed to assist a user (you) to look up certain information related to the registration records of existing domain names.",
+          "The information provided by the Service is ‘as is’ and we make no guarantee of its accuracy. Registry Services LLC cannot, under any circumstances, be held liable in such instances where the stored information would prove to be wrong, incomplete, or not accurate in any sense.",
+          "By submitting a query, you agree that you will not use this data",
+          "(i)            to allow, enable or otherwise support in any way the transmission of unsolicited, commercial advertising or other solicitations whether via direct mail, email, telephone or otherwise;",
+          "(ii)           to enable high volume, automated, electronic processes that apply to the Service or associated systems;",
+          "(iii)          for targeted advertising in any possible way;",
+          "(iv)         to cause nuisance in any possible way to individuals by sending (whether by automated, electronic processes capable of enabling high volumes or other possible means) messages to them;",
+          "(v)          in a way that is inconsistent with any applicable laws rule, regulation or statute or any policy issued by Registry Services LLC; and/or",
+          "(vi)         in contravention of any applicable data and privacy protection acts.",
+          "Without prejudice to the above, the copying, compilation, repackaging, dissemination or other use of the information provided by the Service is explicitly forbidden without prior and explicit permission by Registry Services LLC.",
+          "By your use of the Service you agree to abide by these Terms of Service and accept that Registry Services LLC can take measures to limit the use of the Service in order to protect the privacy of registrants or the integrity of the Service. Registry Services LLC may restrict, suspend or terminate your access to the Service at any time. Registry Services LLC reserve the right to make changes to the Service and these Terms of Service at any time without prior notice to you. It is your responsibility to review these Terms of Service each time you access or use the Service to keep apprised of any changes. If you do not agree to the changes implemented by Registry Services LLC, your sole and exclusive remedy is to terminate your use of the Service.",
+          "By executing a query, in any manner whatsoever, you agree to abide by these Terms of Service."
+        ],
+        "links": [
+          {
+            "rel": "terms-of-service",
+            "value": "https://rdap.nic.biz/domain/beeplay.biz",
+            "href": "https://www.registry.godaddy/rdap",
+            "type": "text/html"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Registrar RDAP server object record",
+        "rel": "related",
+        "value": "https://rdap.nic.biz/domain/beeplay.biz",
+        "href": "https://rdap.gmo-onamae.com/rdap/v1/domain/beeplay.biz",
+        "type": "application/rdap+json"
+      },
+      {
+        "title": "Authoritative Registry object record",
+        "rel": "self",
+        "value": "https://rdap.nic.biz/domain/beeplay.biz",
+        "href": "https://rdap.nic.biz/domain/beeplay.biz",
+        "type": "application/rdap+json"
+      }
+    ],
+    "redacted": [
+      {
+        "name": {
+          "type": "Registry Domain ID"
+        },
+        "prePath": "$.handle",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registry Registrant ID"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].handle",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Name"
+        },
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='fn')][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Organization"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='org')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Street"
+        },
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][2]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant City"
+        },
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Postal Code"
+        },
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][5]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Email"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='email')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Phone"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Phone Ext"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Fax"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registrant Fax Ext"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Registry Tech ID"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='technical')].handle",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Tech Name"
+        },
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='fn')][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Tech Email"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='email')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Tech Phone"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      },
+      {
+        "name": {
+          "type": "Tech Phone Ext"
+        },
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "reason": {
+          "description": "Server policy"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-10-08T11:29:04.000Z",
+    "updated": "2025-12-09T10:27:12.000Z",
+    "expiration": "2026-10-08T11:29:04.000Z",
+    "nameservers": [
+      "hehua.ns.giantpanda.com",
+      "qizai.ns.giantpanda.com"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "GMO Internet, Inc. d/b/a Onamae.com",
+      "url": "https://rdap.nic.biz/entity/49",
+      "id": "49",
+      "email": "abuse@internet.gmo",
+      "phone": "+81.337709199"
+    },
+    "handle": null,
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": {
+      "org": null,
+      "country": "JP",
+      "state": "Tokyo"
+    }
+  }
+}

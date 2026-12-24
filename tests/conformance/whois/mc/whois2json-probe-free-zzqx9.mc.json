@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.mc",
+  "tld": "mc",
+  "whoisServer": "whois.nic.mc",
+  "raw": ">>\n>> Welcome to the NIC Monaco Whois server.\n>>\n>> Complete date format : YYYY-MM-DDThh:mm:ssZ\n>>\n>> You are not allowed to duplicate these information without\n>> authorization of NIC Monaco.\n>> See https://www.nic.mc for informations about .mc domains.\n>> Please contact nic@gouv.mc for any question.\n>>\n>>\n\n>> No data found for domain : whois2json-probe-free-zzqx9.mc\n\n>>>> Last update of WHOIS Database : 2026-12-24T10:27:40Z <<<<\n\n>> The information contained in the WHOIS database is provided\n>> as is. The NIC Monaco cannot be held responsible for any\n>> errors. For more information about a domain, please contact\n>> the responsible registrar.\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

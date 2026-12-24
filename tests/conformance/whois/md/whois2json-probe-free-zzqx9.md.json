@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.md",
+  "tld": "md",
+  "whoisServer": "whois.nic.md",
+  "raw": "% © NIC.MD\n% Whois Server  v3.0.1\n% Website       https://nic.md/en/whois/\n% Terms of use  https://nic.md/img/legal/Rules_registration_subdomain_md.pdf\n% Last  update  2026-12-24T16:20:18+02:00\n\nNo entries found [ No match for ]\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

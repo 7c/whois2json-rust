@@ -1,0 +1,9 @@
+{
+  "domain": "xn----7sbaabafe4c9ase1k2c.xn--j1amh",
+  "tld": "xn--j1amh",
+  "whoisServer": "whois.dotukr.com",
+  "raw": "Whois Server Version 1.0\nNo match for domain навчальна-база.укр.\nNo match for domain xn----7sbaabafe4c9ase1k2c.xn--j1amh.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

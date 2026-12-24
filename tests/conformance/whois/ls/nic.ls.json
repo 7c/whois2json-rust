@@ -1,0 +1,24 @@
+{
+  "domain": "nic.ls",
+  "tld": "ls",
+  "whoisServer": "whois.nic.ls",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.10.2\r\n% Timestamp: Thu Dec 24 16:42:39 2026\r\n\r\ndomain:       nic.ls\r\nregistrant:   ADMIN-LSNIC\r\nadmin-c:      ADMIN-LSNIC\r\nnsset:        NIC-NSSET\r\nregistrar:    REG-LS\r\nregistered:   24.04.2017 19:08:24\r\nexpire:       24.04.2029\r\n\r\ncontact:      ADMIN-LSNIC\r\naddress:      30 princess Margaret rd\r\naddress:      Maseru\r\naddress:      15896\r\naddress:      LS\r\nregistrar:    REG-LS\r\ncreated:      24.03.2017 12:11:38\r\nchanged:      20.09.2019 16:14:52\r\n\r\nnsset:        NIC-NSSET\r\nnserver:      ns1.nic.ls (196.43.249.1)\r\nnserver:      ns2.nic.ls (196.11.175.1)\r\ntech-c:       TECH-LSNIC\r\nregistrar:    REG-LS\r\ncreated:      24.04.2017 19:03:42\r\nchanged:      05.11.2025 11:55:02\r\n\r\ncontact:      TECH-LSNIC\r\naddress:      30 princess Margaret rd\r\naddress:      Maseru\r\naddress:      15896\r\naddress:      LS\r\nregistrar:    REG-LS\r\ncreated:      24.03.2017 12:12:27\r\nchanged:      20.09.2019 16:16:12\r\n\r\n\r\n>>> Terms: Data provided for information purposes only.\n>>> Rate limited; bulk access prohibited.\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2017-04-24T19:08:24.000Z",
+    "updated": "2019-09-20T16:14:52.000Z",
+    "expiration": "2029-04-24T00:00:00.000Z",
+    "nameservers": [
+      "ns1.nic.ls",
+      "ns2.nic.ls"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "REG-LS",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

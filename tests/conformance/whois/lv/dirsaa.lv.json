@@ -1,0 +1,9 @@
+{
+  "domain": "dirsaa.lv",
+  "tld": "lv",
+  "whoisServer": "whois.nic.lv",
+  "raw": "[Domain]\nDomain: dirsaa.lv\nStatus: unavailable\n\n[Whois]\nUpdated: 2026-06-26T23:12:34.649032+00:00\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

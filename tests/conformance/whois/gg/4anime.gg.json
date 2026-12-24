@@ -1,0 +1,24 @@
+{
+  "domain": "4anime.gg",
+  "tld": "gg",
+  "whoisServer": "whois.gg",
+  "raw": "Domain:\n     4anime.gg\n\nDomain Status:\n     Active\r\n     Locked by Registrar\n\nRegistrant:\n     1337 Services LLC\n\nRegistrar:\n     NETIM (http://www.netim.com)\n\nRelevant dates:\n     Registered on 24th June 2021 at 02:23:03.587\n     Registry fee due on 24th June each year\n\nRegistration status:\n     Registered until cancelled\n\nName servers:\n     alexis.ns.cloudflare.com\r\n     haley.ns.cloudflare.com\r\n     \n\nWHOIS lookup made on Sat, 27 Jun 2026 at 5:20:24 BST\n\nThis WHOIS information is provided for free by CIDR, operator of\nthe backend registry for domain names ending in GG and JE.\n\nCopyright (c) and database right Island Networks 1996 - 2026.\n\nYou may not access this WHOIS server or use any data from it except\nas permitted by our Terms and Conditions which are published\nat http://www.channelisles.net/legal/whoisterms\n\nThey include restrictions and prohibitions on\n\n- using or re-using the data for advertising;\n- using or re-using the service for commercial purposes without a licence;\n- repackaging, recompilation, redistribution or reuse;\n- obscuring, removing or hiding any or all of this notice;\n- exceeding query rate or volume limits.\n\nThe data is provided on an 'as-is' basis and may lag behind the\nregister. Access may be withdrawn or restricted at any time. \n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": [
+      "alexis.ns.cloudflare.com",
+      "haley.ns.cloudflare.com"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "NETIM (http://www.netim.com)",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

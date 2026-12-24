@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.jp",
+  "tld": "jp",
+  "whoisServer": "whois.jprs.jp",
+  "raw": "[ JPRS database provides information on network administration. Its use is    ]\r\n[ restricted to network administration purposes. For further information,     ]\r\n[ use 'whois -h whois.jprs.jp help'. To suppress Japanese output, add'/e'     ]\r\n[ at the end of command, e.g. 'whois -h whois.jprs.jp xxx/e'.                 ]\r\nNo match!!\r\n\r\nJPRS WHOISは、JPRSが管理している以下のドメイン名に関する情報を確認でき\r\nるサービスです。\r\n    ・登録されているJPドメイン名\r\n    ・JPRSを管理レジストラとするgTLD等ドメイン名\r\n詳しくは https://jprs.jp/about/dom-search/jprs-whois/ を参照してください。\r\n\r\n参考: IPアドレスのWHOISサーバ\r\n   ・JPNIC WHOIS(whois.nic.ad.jp)\r\n   ・APNIC WHOIS(whois.apnic.net)\r\n   ・ARIN WHOIS(whois.arin.net)\r\n   ・RIPE WHOIS(whois.ripe.net)\r\n   ・LACNIC WHOIS(whois.lacnic.net)\r\n   ・AfriNIC WHOIS(whois.afrinic.net)\r\n\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

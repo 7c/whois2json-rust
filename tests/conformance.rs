@@ -1,0 +1,191 @@
+//! Cross-language conformance test suite for Rust — replays ALL shared static
+//! fixtures (`tests/conformance/{whois,rdap,ip,asn,format}`) and asserts
+//! byte-identical canonical JSON / formatted output vs TypeScript and Go.
+
+use std::fs;
+use std::path::Path;
+
+use serde_json::{Map, Value};
+use whois2json::engine::RuleEngine;
+use whois2json::format;
+use whois2json::rdap;
+
+/// Canonical compact JSON with sorted object keys for deep equality comparison.
+fn canon_json(v: &Value) -> String {
+    match v {
+        Value::Object(m) => {
+            let mut ks: Vec<&String> = m.keys().collect();
+            ks.sort();
+            let parts: Vec<String> = ks
+                .into_iter()
+                .map(|k| format!("{}:{}", serde_json::to_string(k).unwrap(), canon_json(&m[k])))
+                .collect();
+            format!("{{{}}}", parts.join(","))
+        }
+        Value::Array(a) => {
+            let parts: Vec<String> = a.iter().map(canon_json).collect();
+            format!("[{}]", parts.join(","))
+        }
+        _ => serde_json::to_string(v).unwrap(),
+    }
+}
+
+#[test]
+fn test_whois_conformance() {
+    let eng = RuleEngine::from_file("data/rules.generated.json").expect("load rules");
+    let base = Path::new("tests/conformance/whois");
+    let mut tld_dirs: Vec<_> = fs::read_dir(base)
+        .expect("read conformance/whois")
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false))
+        .collect();
+    tld_dirs.sort_by_key(|e| e.file_name());
+
+    let mut grand_total = 0usize;
+    let mut failures = Vec::new();
+
+    for td in tld_dirs {
+        let tld = td.file_name().to_string_lossy().to_string();
+        let files: Vec<_> = fs::read_dir(td.path())
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .collect();
+        for f in files {
+            let Ok(text) = fs::read_to_string(f.path()) else {
+                continue;
+            };
+            let Ok(fix) = serde_json::from_str::<Value>(&text) else {
+                continue;
+            };
+            let domain = fix["domain"].as_str().unwrap_or("");
+            let server = fix["whoisServer"].as_str().unwrap_or("");
+            let raw = fix["raw"].as_str().unwrap_or("");
+            let expected = &fix["expected"];
+            grand_total += 1;
+
+            let actual = match eng.run(domain, &tld, server, raw) {
+                Ok(m) => Value::Object(m),
+                Err(_) => {
+                    let mut m = Map::new();
+                    m.insert("threw".into(), Value::Bool(true));
+                    Value::Object(m)
+                }
+            };
+
+            if canon_json(expected) != canon_json(&actual) {
+                if failures.len() < 15 {
+                    failures.push(format!(
+                        ".{tld} {domain}\n  expected: {}\n  got:      {}",
+                        canon_json(expected),
+                        canon_json(&actual)
+                    ));
+                }
+            }
+        }
+    }
+
+    assert!(grand_total > 0, "no WHOIS fixtures found");
+    assert!(
+        failures.is_empty(),
+        "WHOIS conformance mismatches (checked {grand_total} fixtures):\n{}",
+        failures.join("\n")
+    );
+    eprintln!("WHOIS conformance: {grand_total} fixtures passed");
+}
+
+#[test]
+fn test_rdap_conformance() {
+    let eng = RuleEngine::from_file("data/rules.generated.json").expect("load rules");
+    let base = Path::new("tests/conformance/rdap");
+    let mut total = 0usize;
+    let mut failures = Vec::new();
+
+    for td in fs::read_dir(base).expect("read conformance/rdap").flatten() {
+        if !td.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+            continue;
+        }
+        for f in fs::read_dir(td.path()).unwrap().flatten() {
+            let Ok(text) = fs::read_to_string(f.path()) else {
+                continue;
+            };
+            let Ok(fix) = serde_json::from_str::<Value>(&text) else {
+                continue;
+            };
+            let domain = fix["domain"].as_str().unwrap_or("");
+            let tld = fix["tld"].as_str().unwrap_or("");
+            let server = fix["rdapServer"].as_str().unwrap_or("");
+            let Some(rdap_obj) = fix["rdap"].as_object() else {
+                continue;
+            };
+            let expected = &fix["expected"];
+            total += 1;
+
+            let actual = Value::Object(rdap::map_domain(
+                domain,
+                tld,
+                server,
+                rdap_obj,
+                &eng.status_codes,
+            ));
+            if canon_json(expected) != canon_json(&actual) {
+                failures.push(format!(
+                    ".{tld} {domain}\n  expected: {}\n  got:      {}",
+                    canon_json(expected),
+                    canon_json(&actual)
+                ));
+            }
+        }
+    }
+    assert!(total > 0, "no RDAP fixtures found");
+    assert!(
+        failures.is_empty(),
+        "RDAP conformance mismatches:\n{}",
+        failures.join("\n")
+    );
+    eprintln!("RDAP conformance: {total} fixtures passed");
+}
+
+#[test]
+fn test_ip_asn_conformance() {
+    for kind in ["ip", "asn"] {
+        let dir = Path::new("tests/conformance").join(kind);
+        let mut total = 0usize;
+        for f in fs::read_dir(&dir).expect("read ip/asn dir").flatten() {
+            let Ok(text) = fs::read_to_string(f.path()) else {
+                continue;
+            };
+            let Ok(fix) = serde_json::from_str::<Value>(&text) else {
+                continue;
+            };
+            let query = fix["query"].as_str().unwrap_or("");
+            let Some(raw) = fix["raw"].as_object() else {
+                continue;
+            };
+            let expected = &fix["expected"];
+            total += 1;
+            let actual = if kind == "ip" {
+                Value::Object(rdap::map_ip(query, raw))
+            } else {
+                Value::Object(rdap::map_asn(query, raw))
+            };
+            assert_eq!(
+                canon_json(expected),
+                canon_json(&actual),
+                "{kind} mismatch for {query}"
+            );
+        }
+        assert!(total > 0, "no {kind} fixtures found");
+    }
+}
+
+#[test]
+fn test_format_conformance() {
+    let dir = Path::new("tests/conformance/format");
+    let raw = fs::read_to_string(dir.join("input.json")).expect("read format input.json");
+    let rows: Vec<Value> = serde_json::from_str(&raw).expect("parse format input.json");
+    for fmt in ["json", "yaml", "xml", "md", "text", "ndjson", "compact", "csv"] {
+        let want = fs::read_to_string(dir.join(format!("{fmt}.txt"))).expect("read fmt fixture");
+        let got = format::format_output(&rows, fmt, false);
+        assert_eq!(got, want, "format {fmt} mismatch");
+    }
+}

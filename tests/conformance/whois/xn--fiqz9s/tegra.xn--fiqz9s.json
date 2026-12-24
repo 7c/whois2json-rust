@@ -1,0 +1,9 @@
+{
+  "domain": "tegra.xn--fiqz9s",
+  "tld": "xn--fiqz9s",
+  "whoisServer": "whois.cnnic.cn",
+  "raw": "No matching record.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

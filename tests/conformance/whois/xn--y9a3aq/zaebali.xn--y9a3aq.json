@@ -1,0 +1,9 @@
+{
+  "domain": "zaebali.xn--y9a3aq",
+  "tld": "xn--y9a3aq",
+  "whoisServer": "whois.amnic.net",
+  "raw": "\nWrong top level domain name in query\n\n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

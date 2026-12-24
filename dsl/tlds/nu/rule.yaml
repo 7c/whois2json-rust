@@ -1,0 +1,22 @@
+# .nu — Internetstiftelsen (whois.iis.nu), WHOIS-only.
+# Identical format to .se (whois.iis.se).
+tld: nu
+expectWhoisServer: whois.iis.nu
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'rate limit'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'not found.' }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "created", date: iso }
+  updated:     { kv: "modified", date: iso }
+  expiration:  { kv: "expires", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken] }
+  status:      { kvMulti: "status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "registrar" }

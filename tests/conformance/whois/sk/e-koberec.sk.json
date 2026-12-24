@@ -1,0 +1,10 @@
+{
+  "domain": "e-koberec.sk",
+  "tld": "sk",
+  "whoisServer": "whois.sk-nic.sk",
+  "raw": "Query rate exceeded, please try again later.\r\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server error / rate limited"
+  }
+}

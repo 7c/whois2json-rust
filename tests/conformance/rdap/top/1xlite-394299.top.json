@@ -1,0 +1,473 @@
+{
+  "domain": "1xlite-394299.top",
+  "tld": "top",
+  "rdapServer": "https://rdap.zdnsgtld.com/top/",
+  "rdap": {
+    "rdapConformance": [
+      "icann_rdap_response_profile_0",
+      "icann_rdap_technical_implementation_guide_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "rdap_level_0",
+      "redacted"
+    ],
+    "notices": [
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "title": "More information on domain status codes"
+          }
+        ]
+      },
+      {
+        "title": "Terms of Use",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp",
+          "",
+          "NOTICE: The expiration date displayed in this record is the date the",
+          "registrar's sponsorship of the domain name registration in the registry is",
+          "currently set to expire. This date does not necessarily reflect the expiration",
+          "date of the domain name registrant's agreement with the sponsoring",
+          "registrar.  Users may consult the sponsoring registrar's Whois database to",
+          "view the registrar's reported date of expiration for this registration.",
+          "",
+          "TERMS OF USE: The information in the Whois database is collected through ICANN-accredited registrars. Jiangsu bangning science & technology Co., Ltd(“BANGNING”) make this information available to you and do not guarantee its accuracy or completeness. By submitting a whois query, you agree to abide by the following terms of use: you agree that you may use this data only for lawful purposes and that under no circumstances will you use this data to:  (1) to allow， enable， or otherwise support the transmission of mass unsolicited， commercial advertising or solicitations via direct mail， electronic mail， or by telephone; (2) in contravention of any applicable data and privacy protection acts; or (3) to enable high volume， automated， electronic processes that apply to BANGNING (or its computer systems). Compilation， repackaging， dissemination， or other use of the WHOIS database in its entirety， or of a substantial portion thereof， is not allowed without BANGNING prior written permission. You agree not to use electronic processes that are automated and high-volume to access or query the whois database except as reasonably necessary to register domain names or modify existing registrations. BANGNING reserves the right to restrict your access to the whois database in its sole discretion to ensure operational stability.  BANGNING may restrict or terminate your access to the whois database for failure to abide by these terms of use. BANGNING reserves the right to modify these terms at any time without prior or subsequent notification of any kind. "
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top",
+            "rel": "terms-of-service",
+            "href": "http://www.nic.top",
+            "title": "Terms of Use"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "title": "ICANN RDDS Inaccuracy Complaint Form"
+          }
+        ]
+      },
+      {
+        "title": "Data Policy",
+        "description": [
+          "The object does not contain all data due to lack of authorization."
+        ],
+        "type": "object truncated due to authorization"
+      }
+    ],
+    "objectClassName": "domain",
+    "handle": "D20260529G10001G_76699748-top",
+    "links": [
+      {
+        "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top.",
+        "rel": "self",
+        "href": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top.",
+        "title": "Authoritative URL for this resource",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-394299.top",
+        "rel": "related",
+        "href": "https://rdap.gname.com/domain/1xlite-394299.top",
+        "title": "URL of Sponsoring Registrar's RDAP Record",
+        "type": "application/rdap+json"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2026-05-28T22:10:06.0Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-05-28T22:10:06.0Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-06-03T17:33:03.0Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:12:19.0Z"
+      }
+    ],
+    "status": [
+      "client transfer prohibited"
+    ],
+    "port43": "whois.nic.top",
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "C20260210C_04291223-top",
+        "remarks": [
+          {
+            "title": "REDACTED FOR PRIVACY",
+            "description": [
+              "Some of the data in this object has been removed."
+            ],
+            "type": "object redacted due to authorization"
+          },
+          {
+            "title": "EMAIL REDACTED FOR PRIVACY",
+            "description": [
+              "Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant of the queried domain name."
+            ],
+            "type": "object redacted due to authorization"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/C20260210C_04291223-top",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/C20260210C_04291223-top",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "roles": [
+          "registrant"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "adr",
+              {
+                "cc": "US"
+              },
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "California",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "handle": "1923",
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/1923",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/1923",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          },
+          {
+            "value": "https://rdap.gname.com/",
+            "rel": "about",
+            "href": "http://www.gname.com",
+            "title": "Registrar's Website"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "not applicable",
+            "roles": [
+              "abuse"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Malidy"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Gname.com Pte. Ltd."
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "complaint@gname.com"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "text",
+                  "tel:6531989391"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "fax"
+                  },
+                  "text",
+                  "6531989391"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "",
+                    "Bianco",
+                    "N/A",
+                    "999002",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "1923"
+          }
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Gname.com Pte. Ltd."
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "icann@gname.com"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "text",
+              "tel:6531989391"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "text",
+              "6531989391"
+            ],
+            [
+              "adr",
+              {
+                "cc": "SG"
+              },
+              "text",
+              [
+                "",
+                "",
+                "",
+                "Bianco",
+                "N/A",
+                "999002",
+                ""
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "lang": "en",
+    "ldhName": "1xlite-394299.top",
+    "unicodeName": "1xlite-394299.top",
+    "nameservers": [
+      {
+        "objectClassName": "nameserver",
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/nameserver/austin.ns.cloudflare.com",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/nameserver/austin.ns.cloudflare.com",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "ldhName": "austin.ns.cloudflare.com.",
+        "unicodeName": "austin.ns.cloudflare.com."
+      },
+      {
+        "objectClassName": "nameserver",
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/nameserver/brenda.ns.cloudflare.com",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/nameserver/brenda.ns.cloudflare.com",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "ldhName": "brenda.ns.cloudflare.com.",
+        "unicodeName": "brenda.ns.cloudflare.com."
+      }
+    ],
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "redacted": [
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][:3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Street"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Phone"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Fax Ext"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Fax"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Phone Ext"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][5]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Postal Code"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='email')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Email"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='fn')][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Name"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant City"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-05-28T22:10:06.000Z",
+    "updated": "2026-06-03T17:33:03.000Z",
+    "expiration": "2027-05-28T22:10:06.000Z",
+    "nameservers": [
+      "austin.ns.cloudflare.com.",
+      "brenda.ns.cloudflare.com."
+    ],
+    "status": [
+      "clientTransferProhibited"
+    ],
+    "registrar": {
+      "name": "Gname.com Pte. Ltd.",
+      "url": "https://rdap.zdnsgtld.com/top/entity/1923",
+      "id": "1923",
+      "email": "complaint@gname.com",
+      "phone": "6531989391",
+      "whoisServer": "whois.nic.top"
+    },
+    "handle": "D20260529G10001G_76699748-top",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": {
+      "org": null,
+      "country": "US",
+      "state": "California"
+    }
+  }
+}

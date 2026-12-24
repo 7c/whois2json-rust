@@ -1,0 +1,25 @@
+# .aw — SETAR Aruba WHOIS (whois.nic.aw).
+tld: aw
+expectWhoisServer: whois.nic.aw
+lineEndings: lf
+detect:
+  - when: { contains: "ratelimit exceeded" }
+    outcome: error
+    message: "rate limited"
+  - when: { contains: " is free" }
+    outcome: free
+  - when: { keyEquals: { key: "Status", value: "excluded", ci: true } }
+    outcome: reserved
+  - when: { keyExists: "Domain name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created: { kv: "Creation Date", date: iso }
+  nameservers:
+    section: { start: "Domain nameservers:", end: "dedent" }
+    transform: [firstToken, lower]
+  status: { kvMulti: "Status", transform: [firstToken, lower], map: epp }
+  registrar:
+    section: { start: "Registrar:", end: "dedent" }
+    firstLine: true

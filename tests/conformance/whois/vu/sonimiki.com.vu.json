@@ -1,0 +1,9 @@
+{
+  "domain": "sonimiki.com.vu",
+  "tld": "vu",
+  "whoisServer": "whois.dnrs.vu",
+  "raw": "#\n# -- /usr/local/bin/mywhois --\n#\nThe domain sonimiki.com.vu\r\n is not valid! \n",
+  "expected": {
+    "outcome": "invalid"
+  }
+}

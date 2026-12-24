@@ -1,0 +1,21 @@
+# .ax — Åland Islands WHOIS (whois.ax).
+tld: ax
+expectWhoisServer: whois.ax
+lineEndings: lf
+detect:
+  - when: { contains: "An error occurred" }
+    outcome: error
+    message: "server error"
+  - when: { contains: "Domain not found" }
+    outcome: free
+  - when: { keyExists: "domain..............." }
+    outcome: registered
+  - default: throw
+extract:
+  created:    { kv: "created..............", date: dmy }
+  updated:    { kv: "modified.............", date: dmy }
+  expiration: { kv: "expires..............", date: dmy }
+  status:     { kvMulti: "status...............", transform: [firstToken, lower], map: lt }
+  registrar:
+    name: { kv: "registrar............" }
+    url:  { kv: "www.................." }

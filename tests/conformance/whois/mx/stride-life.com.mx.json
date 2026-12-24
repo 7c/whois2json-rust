@@ -1,0 +1,9 @@
+{
+  "domain": "stride-life.com.mx",
+  "tld": "mx",
+  "whoisServer": "whois.mx",
+  "raw": "\r\nNo_Se_Encontro_El_Objeto/Object_Not_Found\r\n\r\n&PARAMETROS VALIDOS:\r\n\r\n &NombreObjeto    Busca en la base de datos de NIC Mexico el objeto solicitado.\r\n &=NombreDominio  Verifica la disponibilidad de un nombre de dominio.\r\n &?               Muestra este mensaje.\r\n\r\n&NOTA:\r\n &Si se busca informacion sobre un dominio este debe pertenecer al ccTLD .mx",
+  "expected": {
+    "outcome": "free"
+  }
+}

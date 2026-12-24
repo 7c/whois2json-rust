@@ -1,0 +1,27 @@
+{
+  "domain": "whatsapps.st",
+  "tld": "st",
+  "whoisServer": "whois.nic.st",
+  "raw": "Whois Server Version 3.3.2\n\nDomain Name: whatsapps.st\nRegistrar: Gname\nName Server: a.share-dns.com\nName Server: b.share-dns.net\nStatus: pendingDelete, serverHold\nUpdated Date: 2026-05-27\nCreation Date: 2025-04-16\nExpiration Date: 2026-04-16\n\n>>> Last update of whois database: 2026-06-27T02:01:56Z <<<\n\nThe data in the WHOIS database is protected by copyright.\n\nBy submitting a WHOIS query, you agree that you will use this data only for lawful purposes according with the terms and policy that is publicly available on https://www.nic.st/terms-of-service and that, under no circumstances will you use this data to allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations via direct mail, electronic mail, or by telephone; in contravention of any applicable data and privacy protection laws; or to enable high volume, automated, electronic processes that apply to the registry (or its systems).\nCompilation, repackaging, dissemination, or other use of the WHOIS database in its entirety, or of a substantial portion thereof, is not allowed without ST Registry prior written permission.\nBy executing this query, in any manner whatsoever, you agree to abide by these terms. In some limited cases, domains that might appear as available in whois might not actually be available as they could be already registered and the whois not yet updated and/or they could be part of the Restricted list. In this cases, performing a check through your Registrar's (EPP check) will give you the actual status of the domain.\n\nST Registry reserves the right to modify or change these conditions at any time without prior or subsequent notification of any kind.\n\nDOMAIN: whatsapps.st\n\nREGISTRATION-SERVICE-PROVIDER: Gname\nURL: www.gname.com \n\ncreated-date:    2025-04-16 07:19:32\nupdated-date:    2026-05-27 00:52:02\nexpiration-date: 2026-04-16 07:19:32\n\nregistrant-organization: \nregistrant-name:         lida zui (d8ab2f51a09a8a2f)\nregistrant-street:       zhong xin xiao qu 115 hao\nregistrant-city:         zhong xi qu\nregistrant-state:        Hong Kong\nregistrant-zip:          999077\nregistrant-country:      HK\nregistrant-phone:        +852.95052280\nregistrant-fax:          \nregistrant-email:        2746960452@qq.com\n\nadmin-organization: \nadmin-name:         lida zui (d8ab2f51a09a8a2f)\nadmin-street:       zhong xin xiao qu 115 hao\nadmin-city:         zhong xi qu\nadmin-state:        Hong Kong\nadmin-zip:          999077\nadmin-country:      HK\nadmin-phone:        +852.95052280\nadmin-fax:          \nadmin-email:        2746960452@qq.com\n\ntech-organization: \ntech-name:         lida zui (d8ab2f51a09a8a2f)\ntech-street:       zhong xin xiao qu 115 hao\ntech-city:         zhong xi qu\ntech-state:        Hong Kong\ntech-zip:          999077\ntech-country:      HK\ntech-phone:        +852.95052280\ntech-fax:          \ntech-email:        2746960452@qq.com\n\nbilling-organization: \nbilling-name:         lida zui (d8ab2f51a09a8a2f)\nbilling-street:       zhong xin xiao qu 115 hao\nbilling-city:         zhong xi qu\nbilling-state:        Hong Kong\nbilling-zip:          999077\nbilling-country:      HK\nbilling-phone:        +852.95052280\nbilling-fax:          \nbilling-email:        2746960452@qq.com\n\nnameserver: a.share-dns.com\nnameserver: b.share-dns.net\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-04-16T00:00:00.000Z",
+    "updated": "2026-05-27T00:00:00.000Z",
+    "expiration": "2026-04-16T00:00:00.000Z",
+    "nameservers": [
+      "a.share-dns.com",
+      "b.share-dns.net"
+    ],
+    "status": [
+      "pendingDelete",
+      "serverHold"
+    ],
+    "registrar": {
+      "name": "Gname",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

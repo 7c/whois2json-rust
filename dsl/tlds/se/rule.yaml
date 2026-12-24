@@ -1,0 +1,22 @@
+# .se — Internetstiftelsen (whois.iis.se), WHOIS-only.
+# Clean colon-KV format; YYYY-MM-DD dates; `not found.` for free domains.
+tld: se
+expectWhoisServer: whois.iis.se
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'rate limit'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'not found.' }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "created", date: iso }
+  updated:     { kv: "modified", date: iso }
+  expiration:  { kv: "expires", date: iso }
+  nameservers: { kvMulti: "nserver", transform: [firstToken] }
+  status:      { kvMulti: "status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "registrar" }

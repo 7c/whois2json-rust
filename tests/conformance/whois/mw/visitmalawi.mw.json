@@ -1,0 +1,24 @@
+{
+  "domain": "visitmalawi.mw",
+  "tld": "mw",
+  "whoisServer": "whois.nic.mw",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.9.0\r\n% Timestamp: Thu Jun 25 06:50:16 2026\r\n\r\ndomain:       visitmalawi.mw\r\nregistrant:   VISITMALAWI-MW-REG\r\nadmin-c:      VISITMALAWI-MW-ADMIN\r\nadmin-c:      VISITMALAWI-MW-BILLING\r\nadmin-c:      VISITMALAWI-MW-ADMIN2\r\nadmin-c:      VISITMALAWI-MW-ADMIN3\r\nnsset:        VISITMALAWI-MW-NS\r\nregistrar:    mw_system_reg\r\nregistered:   19.06.2018 16:28:05\r\nchanged:      03.10.2024 19:11:47\r\nexpire:       19.08.2026\r\n\r\ncontact:      VISITMALAWI-MW-REG\r\norg:          Private Bag 326 Lilongwe 3.\r\nname:         Department of Tourism\r\naddress:      --\r\naddress:      -\r\naddress:      -\r\naddress:      MW\r\ne-mail:       info@visitmalawi.mw\r\nregistrar:    mw_system_reg\r\ncreated:      10.12.2014 12:23:23\r\n\r\ncontact:      VISITMALAWI-MW-ADMIN\r\norg:          Department of Tourism\r\nname:         Sostein Lingwalanya\r\naddress:      -\r\naddress:      Private Bag 326 Lilongwe 3\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.26501775499\r\nfax-no:       +265.26501770650\r\ne-mail:       sostein.lingwalanya@tourism.mw\r\nregistrar:    mw_system_reg\r\ncreated:      29.12.2014 21:19:23\r\n\r\ncontact:      VISITMALAWI-MW-BILLING\r\norg:          Department of Tourism\r\nname:         Sostein Lingwalanyma\r\naddress:      Private Bag 326 Lilongwe 3\r\naddress:      Lilongwe\r\naddress:      -\r\naddress:      MW\r\nphone:        +265.26501775499\r\nfax-no:       +265.26501770650\r\ne-mail:       soostein.lingwalanya@tourism.gov.mw\r\nregistrar:    mw_system_reg\r\ncreated:      30.12.2014 12:24:34\r\nchanged:      24.08.2016 18:59:08\r\n\r\ncontact:      VISITMALAWI-MW-ADMIN2\r\norg:          Department of Tourism\r\nname:         Bywell Mtegha\r\naddress:      Private Bag 326 Lilongwe 3\r\naddress:      Lilongwe\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.1775499\r\nfax-no:       +265.1770650\r\ne-mail:       bywell.mtegha@visitmalawi.mw\r\nregistrar:    mw_system_reg\r\ncreated:      03.10.2024 19:10:49\r\n\r\ncontact:      VISITMALAWI-MW-ADMIN3\r\norg:          Department of Tourism\r\nname:         Lottie Banda\r\naddress:      Private Bag 326 Lilongwe 3\r\naddress:      Lilongwe\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.1775499\r\nfax-no:       +265.1770650\r\ne-mail:       lottie.banda@visitmalawi.mw\r\nregistrar:    mw_system_reg\r\ncreated:      03.10.2024 19:11:15\r\n\r\nnsset:        VISITMALAWI-MW-NS\r\nnserver:      vda3700a.trouble-free.net \r\nnserver:      vda3700b.trouble-free.net \r\ntech-c:       VISITMALAWI-MW-TECH\r\nregistrar:    mw_system_reg\r\ncreated:      03.10.2024 19:05:52\r\nchanged:      03.10.2024 19:08:15\r\n\r\ncontact:      VISITMALAWI-MW-TECH\r\norg:          Department of Tourism\r\nname:         Fariness Chitsime\r\naddress:      Private Bag 326 Lilongwe 3\r\naddress:      Lilongwe\r\naddress:      --\r\naddress:      MW\r\nphone:        +265.1775499\r\nfax-no:       +265.1770650\r\ne-mail:       chitsimefari@gmail.com\r\nregistrar:    mw_system_reg\r\ncreated:      03.10.2024 19:07:41\r\n\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2018-06-19T16:28:05.000Z",
+    "updated": "2024-10-03T19:11:47.000Z",
+    "expiration": "2026-08-19T00:00:00.000Z",
+    "nameservers": [
+      "vda3700a.trouble-free.net",
+      "vda3700b.trouble-free.net"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "mw_system_reg",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

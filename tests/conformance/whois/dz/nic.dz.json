@@ -1,0 +1,21 @@
+{
+  "domain": "nic.dz",
+  "tld": "dz",
+  "whoisServer": "whois.nic.dz",
+  "raw": "% This is the WHOIS server for Example Registry.\r\n% Queries are subject to terms of use.\r\n%\r\nDomain Name:    NIC.DZ\r\nRegistrar:      wissal\r\nRegistrant:     Net work Internet Center\r\nAdmin Name:    administrateur\r\nAdmin Email:      dznic@nic.dz\r\nTech Name:   administrateur\r\nTech Email:     dznic@nic.dz\r\nCreation Date:  N/A\r\nExpiry Date:    N/A\r\n\r\n% Query served at 2026-12-24T15:44:13.073631089+01:00\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": null,
+    "status": null,
+    "registrar": {
+      "name": "wissal",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

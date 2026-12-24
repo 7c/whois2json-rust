@@ -1,0 +1,9 @@
+{
+  "domain": "wms.org.ls",
+  "tld": "ls",
+  "whoisServer": "whois.nic.ls",
+  "raw": "No record found for 'wms.org.ls'.\n>>> Terms: Data provided for information purposes only.\n>>> Rate limited; bulk access prohibited.\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

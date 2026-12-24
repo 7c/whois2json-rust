@@ -1,0 +1,9 @@
+{
+  "domain": "smotrim.lv",
+  "tld": "lv",
+  "whoisServer": "whois.nic.lv",
+  "raw": "[Domain]\nDomain: smotrim.lv\nStatus: free\n\n[Whois]\nUpdated: 2026-06-27T17:12:34.573622+00:00\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

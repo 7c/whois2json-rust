@@ -1,0 +1,9 @@
+{
+  "domain": "whois2json-probe-free-zzqx9.ir",
+  "tld": "ir",
+  "whoisServer": "whois.nic.ir",
+  "raw": "% This is the IRNIC Whois server v2.0.0.\r\n% Available on web at http://whois.nic.ir/\r\n% Find the terms and conditions of use on http://www.nic.ir/\r\n% \r\n% This server uses UTF-8 as the encoding for requests and responses.\r\n\r\n% NOTE: This output has been filtered.\r\n\r\n% Information related to 'whois2json-probe-free-zzqx9.ir'\r\n\r\n%ERROR:101: no entries found\r\n% \r\n% No entries found in the selected source(s).\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

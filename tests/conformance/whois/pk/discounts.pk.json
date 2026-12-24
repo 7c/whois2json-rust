@@ -1,0 +1,15 @@
+{
+  "domain": "discounts.pk",
+  "tld": "pk",
+  "whoisServer": "whois.pknic.net.pk",
+  "raw": "# WHOIS .PK Domains (PKNIC)\n\n    Domain: discounts.pk\n    Status: Domain is Registered\n    \n\n    Creation Date: 2026-02-20\n    Expiry Date: 2028-02-20\n    Name Server: \n    Name Server: \n    Name Server: \n    Name Server: \n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-02-20T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2028-02-20T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

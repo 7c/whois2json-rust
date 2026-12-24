@@ -1,0 +1,20 @@
+# .ve — FRED/Whoisd WHOIS (whois.nic.ve).
+tld: ve
+expectWhoisServer: whois.nic.ve
+lineEndings: lf
+detect:
+  - when: { containsAny: ["ERROR:501", "internal server error", "Error fetching WHOIS"] }
+    outcome: error
+    message: "server error"
+  - when: { containsAny: ["ERROR:101", "no entries found", "No record found"] }
+    outcome: free
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "registered", date: dmy }
+  updated:     { kv: "changed", date: dmy }
+  expiration:  { kv: "expire", date: dmy }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
+  registrar:
+    name: { kv: "registrar" }

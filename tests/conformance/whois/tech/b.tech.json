@@ -1,0 +1,1 @@
+{"domain":"b.tech","whoisServer":"whois.nic.tech","raw":"Query rate exceeded, please try again later.\r\n","expected":{"outcome":"error","error":"server error / rate limited"}}

@@ -1,0 +1,15 @@
+{
+  "domain": "hshome.pk",
+  "tld": "pk",
+  "whoisServer": "whois.pknic.net.pk",
+  "raw": "# WHOIS .PK Domains (PKNIC)\n\n    Domain: hshome.pk\n    Status: Domain is Registered\n    \n\n    Creation Date: 2024-05-27\n    Expiry Date: 2028-05-27\n    DNS A-Record: 23.227.38.65\n    DNS CNAME: www.hshome.pk -->  shops.myshopify.com\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2024-05-27T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2028-05-27T00:00:00.000Z",
+    "nameservers": null,
+    "status": null,
+    "registrar": null
+  }
+}

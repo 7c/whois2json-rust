@@ -1,0 +1,19 @@
+# .gf — Mediaserv JWhoisServer WHOIS (whois.mediaserv.net).
+# Note: check keyExists("domain") BEFORE "NO OBJECT FOUND!" because redacted
+# contact blocks ([holder]/[admin_c]) can emit "NO OBJECT FOUND!" on registered domains.
+tld: gf
+expectWhoisServer: whois.mediaserv.net
+lineEndings: lf
+detect:
+  - when: { contains: "syntax error" }
+    outcome: invalid
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - when: { contains: "NO OBJECT FOUND!" }
+    outcome: free
+  - default: throw
+extract:
+  updated:     { kv: "changed", date: ymdhms }
+  nameservers: { kvMulti: "nameserver", transform: [firstToken, lower] }
+  registrant:
+    country: { kv: "country" }

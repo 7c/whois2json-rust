@@ -1,0 +1,9 @@
+{
+  "domain": "umeedehasnain.pk",
+  "tld": "pk",
+  "whoisServer": "whois.pknic.net.pk",
+  "raw": "# WHOIS .PK Domains (PKNIC)\n\n    Domain: umeedehasnain.pk\n    Status: Not Registered, and may be available if valid\n    Available: Yes.\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

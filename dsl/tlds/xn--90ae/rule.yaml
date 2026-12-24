@@ -1,0 +1,25 @@
+# .bg — Register.BG WHOIS (whois.register.bg).
+tld: xn--90ae
+expectWhoisServer: whois.imena.bg
+lineEndings: lf
+detect:
+  - when: { containsAny: ["Nice talking to you", "I have other work to do"] }
+    outcome: error
+    message: "rate limited"
+  - when: { contains: "registration status: available" }
+    outcome: free
+  - when: { contains: "registration status: invalid" }
+    outcome: invalid
+  - when: { keyExists: "DOMAIN NAME" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  nameservers:
+    section: { start: "NAME SERVER INFORMATION:", end: "blank" }
+    transform: [firstToken, lower]
+  status:
+    kvMulti: "registration status"
+    split: ","
+    transform: [trim, lower]
+    map: epp

@@ -1,0 +1,18 @@
+# .st — NIC.ST WHOIS (whois.nic.st).
+tld: st
+expectWhoisServer: whois.nic.st
+lineEndings: lf
+detect:
+  - when: { contains: "No entries found for domain" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Updated Date", date: iso }
+  expiration:  { kv: "Expiration Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Status", split: ",", transform: [trim], map: epp }
+  registrar:
+    name: { kv: "Registrar" }

@@ -1,0 +1,9 @@
+{
+  "domain": "techlab.tm",
+  "tld": "tm",
+  "whoisServer": "whois.nic.tm",
+  "raw": "\nDomain techlab.tm is available for purchase\nPlease visit http://www.nic.tm/ for more information\n\n\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

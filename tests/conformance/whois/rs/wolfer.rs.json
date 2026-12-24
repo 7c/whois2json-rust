@@ -1,0 +1,9 @@
+{
+  "domain": "wolfer.rs",
+  "tld": "rs",
+  "whoisServer": "whois.rnids.rs",
+  "raw": "%ERROR:103: Domain is not registered",
+  "expected": {
+    "outcome": "free"
+  }
+}

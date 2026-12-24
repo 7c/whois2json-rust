@@ -1,0 +1,24 @@
+{
+  "domain": "puertodemanzanillo.com.mx",
+  "tld": "mx",
+  "whoisServer": "whois.mx",
+  "raw": "\r\nDomain Name:       puertodemanzanillo.com.mx\r\n\r\nCreated On:        2025-06-13\r\nExpiration Date:   2026-06-13\r\nLast Updated On:   2026-06-26\r\nRegistrar:         Hosting-Mexico\r\nURL:               http://www.hosting-mexico.net\r\n\r\nRegistrant:\r\n   Name:           JORGE ROMERO\r\n   City:           manzanillo\r\n   State:          Colima\r\n   Country:        Mexico\r\n\r\nAdministrative Contact:\r\n   Name:           JORGE ROMERO\r\n   City:           manzanillo\r\n   State:          Colima\r\n   Country:        Mexico\r\n\r\nTechnical Contact:\r\n   Name:           JORGE ROMERO\r\n   City:           manzanillo\r\n   State:          Colima\r\n   Country:        Mexico\r\n\r\nBilling Contact:\r\n   Name:           JORGE ROMERO\r\n   City:           manzanillo\r\n   State:          Colima\r\n   Country:        Mexico\r\n\r\nName Servers:\r\n   DNS:            ns1-agni.hosting-mexico.net       \r\n   DNS:            ns2-agni.hosting-mexico.net       \r\n\r\nDNSSEC DS Records:\r\n\r\n\r\n% NOTICE: The expiration date displayed in this record is the date the\r\n% registrar's sponsorship of the domain name registration in the registry is\r\n% currently set to expire. This date does not necessarily reflect the\r\n% expiration date of the domain name registrant's agreement with the sponsoring\r\n% registrar. Users may consult the sponsoring registrar's Whois database to\r\n% view the registrar's reported date of expiration for this registration.\r\n\r\n% The requested information (\"Information\") is provided only for the delegation\r\n% of domain names and the operation of the DNS administered by NIC Mexico.\r\n\r\n% It is absolutely prohibited to use the Information for other purposes, \r\n% including sending not requested emails for advertising or promoting products\r\n% and services purposes (SPAM) without the authorization of the owners of the\r\n% Information and NIC Mexico.\r\n\r\n% The database generated from the delegation system is protected by the\r\n% intellectual property laws and all international treaties on the matter.\r\n\r\n% If you need more information on the records displayed here, please contact us\r\n% by email at ayuda@nic.mx .\r\n\r\n% If you want notify the receipt of SPAM or unauthorized access, please send a\r\n% email to abuse@nic.mx .\r\n\r\n% NOTA: La fecha de expiracion mostrada en esta consulta es la fecha que el\r\n% registrar tiene contratada para el nombre de dominio en el registry. Esta\r\n% fecha no necesariamente refleja la fecha de expiracion del nombre de dominio\r\n% que el registrante tiene contratada con el registrar. Puede consultar la base\r\n% de datos de Whois del registrar para ver la fecha de expiracion reportada por\r\n% el registrar para este nombre de dominio.\r\n\r\n% La informacion que ha solicitado se provee exclusivamente para fines\r\n% relacionados con la delegacion de nombres de dominio y la operacion del DNS\r\n% administrado por NIC Mexico.\r\n\r\n% Queda absolutamente prohibido su uso para otros propositos, incluyendo el\r\n% envio de Correos Electronicos no solicitados con fines publicitarios o de\r\n% promocion de productos y servicios (SPAM) sin mediar la autorizacion de los\r\n% afectados y de NIC Mexico.\r\n\r\n% La base de datos generada a partir del sistema de delegacion, esta protegida\r\n% por las leyes de Propiedad Intelectual y todos los tratados internacionales\r\n% sobre la materia.\r\n\r\n% Si necesita mayor informacion sobre los registros aqui mostrados, favor de\r\n% comunicarse a ayuda@nic.mx.\r\n\r\n% Si desea notificar sobre correo no solicitado o accesos no autorizados, favor\r\n% de enviar su mensaje a abuse@nic.mx.\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-06-13T00:00:00.000Z",
+    "updated": "2026-06-26T00:00:00.000Z",
+    "expiration": "2026-06-13T00:00:00.000Z",
+    "nameservers": [
+      "ns1-agni.hosting-mexico.net",
+      "ns2-agni.hosting-mexico.net"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "Hosting-Mexico",
+      "url": "http://www.hosting-mexico.net",
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

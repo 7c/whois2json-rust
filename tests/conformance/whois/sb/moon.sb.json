@@ -1,0 +1,10 @@
+{
+  "domain": "moon.sb",
+  "tld": "sb",
+  "whoisServer": "whois.nic.net.sb",
+  "raw": "Server can't process your request at the moment.\r\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server error / rate limited"
+  }
+}

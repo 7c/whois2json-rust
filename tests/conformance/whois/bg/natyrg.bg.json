@@ -1,0 +1,10 @@
+{
+  "domain": "natyrg.bg",
+  "tld": "bg",
+  "whoisServer": "whois.register.bg",
+  "raw": "Nice talking to you, I have other work to do, bye!\n",
+  "expected": {
+    "outcome": "error",
+    "error": "rate limited"
+  }
+}

@@ -1,0 +1,18 @@
+# .hr — CARNET (whois.dns.hr). ICANN-style labels but expiry is "Registrar
+# Registration Expiration Date". Free = no Domain Name.
+tld: hr
+expectWhoisServer: whois.dns.hr
+lineEndings: crlf
+detect:
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: free
+extract:
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Updated Date", date: iso }
+  expiration:  { kv: "Registrar Registration Expiration Date", date: iso }
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name: { kv: "Registrar" }
+    url:  { kv: "Registrar URL" }

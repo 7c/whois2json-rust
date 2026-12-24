@@ -1,0 +1,24 @@
+{
+  "domain": "monuments.am",
+  "tld": "am",
+  "whoisServer": "whois.amnic.net",
+  "raw": "%\n%AM TLD whois server #1\n% Please see 'whois -h whois.amnic.net help' for usage.\n%\n\n   Domain name: monuments.am\n   Registrar:   name (NAME LLC)\n   Status:      on hold\n\n   Registrant:\n      Domain Privacy\n      NAME.AM\n      domain registration, domain marketplace, backorder, hosting etc.,  -\n      AM\n\n   Private contact:\n      PRIVATE REGISTRATION\n      ---------------------\n      NAME.AM\n      domain registration, domain marketplace, backorder, hosting etc., -\n      AM\n      private@name.am\n      +37460660099\n\n   DNS servers:\n      ns271.name.am\n      ns272.name.am\n\n   Registered:    2019-06-27\n   Last modified: 2026-06-27\n   Expires:       2026-06-27\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2019-06-27T00:00:00.000Z",
+    "updated": "2026-06-27T00:00:00.000Z",
+    "expiration": "2026-06-27T00:00:00.000Z",
+    "nameservers": [
+      "ns271.name.am",
+      "ns272.name.am"
+    ],
+    "status": null,
+    "registrar": {
+      "name": "name (NAME LLC)",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

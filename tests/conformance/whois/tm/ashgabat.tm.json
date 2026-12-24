@@ -1,0 +1,9 @@
+{
+  "domain": "ashgabat.tm",
+  "tld": "tm",
+  "whoisServer": "whois.nic.tm",
+  "raw": "\nDomain reserved\n\n\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

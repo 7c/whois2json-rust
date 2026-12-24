@@ -1,0 +1,26 @@
+{
+  "domain": "campings.lt",
+  "tld": "lt",
+  "whoisServer": "whois.domreg.lt",
+  "raw": "% Hello, this is the DOMREG whois service.\n%\n% By submitting a query you agree not to use the information made\n% available to:\n% - allow, enable or otherwise support the transmission of unsolicited,\n%   commercial advertising or other solicitations whether via email or\n%   otherwise;\n% - target advertising in any possible way;\n% - to cause nuisance in any possible way to the registrants by sending\n%   (whether by automated, electronic processes capable of enabling\n%   high volumes or other possible means) messages to them.\n%\n% Version 0.4\n%\n% For more information please visit https://whois.lt\n%\nDomain:\t\t\tcampings.lt\nStatus:\t\t\tregistered\nRegistered:\t\t2026-06-24\nExpires:\t\t2027-06-25\n%\nRegistrar:\t\tOVH\nRegistrar website:\thttps://www.ovhcloud.com/en-ie/\nRegistrar email:\tabuse@ovh.net\n%\nNameserver:\t\tns1.sedoparking.com\t\nNameserver:\t\tns2.sedoparking.com\t\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2026-06-24T00:00:00.000Z",
+    "updated": null,
+    "expiration": "2027-06-25T00:00:00.000Z",
+    "nameservers": [
+      "ns1.sedoparking.com",
+      "ns2.sedoparking.com"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "OVH",
+      "url": "https://www.ovhcloud.com/en-ie/",
+      "id": null,
+      "email": "abuse@ovh.net",
+      "phone": null
+    }
+  }
+}

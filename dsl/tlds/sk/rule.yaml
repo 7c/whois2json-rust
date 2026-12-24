@@ -1,0 +1,22 @@
+# .sk — SK-NIC (whois.sk-nic.sk), WHOIS-only.
+# Clean KV format; YYYY-MM-DD dates; comma-separated Domain Status.
+tld: sk
+expectWhoisServer: whois.sk-nic.sk
+detect:
+  - when: { containsAny: ['Query rate exceeded', 'rate limit'] }
+    outcome: error
+    message: "server error / rate limited"
+  - when: { contains: 'Domain not found.' }
+    outcome: free
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Created", date: iso }
+  updated:     { kv: "Updated", date: iso }
+  expiration:  { kv: "Valid Until", date: iso }
+  nameservers: { kvMulti: "Nameserver" }
+  status:      { kvMulti: "Domain Status", split: ",", transform: [trim], map: epp }
+  registrar:
+    name: { kv: "Registrar" }

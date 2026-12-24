@@ -1,0 +1,26 @@
+{
+  "domain": "xn--80aaexclboigdbt9c2a2j7a.xn--p1ai",
+  "tld": "xn--p1ai",
+  "whoisServer": "whois.tcinet.ru",
+  "raw": "% TCI Whois Service. Terms of use:\n% https://tcinet.ru/documents/whois_ru_rf.pdf (in Russian)\n% https://tcinet.ru/documents/whois_su.pdf (in Russian)\n\ndomain:        XN--80AAEXCLBOIGDBT9C2A2J7A.XN--P1AI\nnserver:       ns1.reg.ru.\nnserver:       ns2.reg.ru.\nstate:         REGISTERED, NOT DELEGATED, VERIFIED\norg:           Internet Media Holding, LLC\ntaxpayer-id:   7703725797\nregistrar:     REGRU-RF\nadmin-contact: http://www.reg.ru/whois/admin_contact\ncreated:       2017-04-28T12:17:39Z\npaid-till:     2027-04-28T12:17:39Z\nfree-date:     2027-05-29\nsource:        TCI\n\nLast updated on 2026-06-25T13:38:02Z\n\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2017-04-28T12:17:39.000Z",
+    "updated": null,
+    "expiration": "2027-04-28T12:17:39.000Z",
+    "nameservers": [
+      "ns1.reg.ru",
+      "ns2.reg.ru"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "REGRU-RF",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

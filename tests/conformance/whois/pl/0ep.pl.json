@@ -1,0 +1,1 @@
+{"domain":"0ep.pl","whoisServer":"whois.dns.pl","raw":"request limit exceeded\r\n","expected":{"outcome":"error","error":"rate limited"}}

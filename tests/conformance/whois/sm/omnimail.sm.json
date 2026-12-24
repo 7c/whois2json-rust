@@ -1,0 +1,20 @@
+{
+  "domain": "omnimail.sm",
+  "tld": "sm",
+  "whoisServer": "whois.nic.sm",
+  "raw": "Domain Name: omnimail.sm\nRegistration date: 11/04/2001\nStatus: Active\n\nOwner:\nTelecom Italia San Marino S.p.A.\nVia 28 Luglio, 212\n47893 Borgo Maggiore\nSM\nPhone: +378 0549 886111\nFax: +378 0549 908654\nEmail: hostmaster@telecomitalia.sm\n\nTechnical Contact:\nTIM San Marino Hostmaster\nTIM San Marino S.p.A.\nVia 28 Luglio, 212\n47893 Borgo Maggiore\nSM\nPhone: +378 0549 886111\nFax: +378 0549 908654\nEmail: hostmaster@telecomitalia.sm\n\nDNS Servers:\ndns.omniway.sm\ndns.intelcom.sm\n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2001-04-11T00:00:00.000Z",
+    "updated": null,
+    "expiration": null,
+    "nameservers": [
+      "dns.omniway.sm",
+      "dns.intelcom.sm"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": null
+  }
+}

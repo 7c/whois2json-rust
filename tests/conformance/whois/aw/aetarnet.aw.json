@@ -1,0 +1,10 @@
+{
+  "domain": "aetarnet.aw",
+  "tld": "aw",
+  "whoisServer": "whois.nic.aw",
+  "raw": "Error: ratelimit exceeded\r\n",
+  "expected": {
+    "outcome": "error",
+    "error": "rate limited"
+  }
+}

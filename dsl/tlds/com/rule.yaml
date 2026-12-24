@@ -1,0 +1,35 @@
+# .com — Verisign (whois.verisign-grs.com). Regular gTLD: markers + key/value.
+# Ported from src/parsers/com/gemini.ts.
+tld: com
+expectWhoisServer: whois.verisign-grs.com
+lineEndings: crlf
+# Footer guard the registry always emits — present on both free and registered.
+requireContains:
+  - "The Registry database contains ONLY .COM, .NET, .EDU domains"
+
+detect:                                  # ordered; first match wins
+  - when: { contains: 'No match for' }
+    outcome: free
+  - when: { keyEquals: { key: "Domain Name", value: "{domain}", ci: true } }
+    outcome: registered
+  - default: throw
+
+extract:                                 # for registered
+  handle:      { kv: "Registry Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Creation Date",        date: iso, required: true }
+  updated:     { kv: "Updated Date",         date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso, required: true }
+  nameservers: { kvMulti: "Name Server" }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:  { kv: "Registrar", required: true }
+    url:   { kv: "Registrar URL" }
+    id:    { kv: "Registrar IANA ID" }
+    email: { kv: "Registrar Abuse Contact Email" }
+    phone: { kv: "Registrar Abuse Contact Phone" }
+    whoisServer: { kv: "Registrar WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

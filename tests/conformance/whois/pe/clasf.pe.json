@@ -1,0 +1,28 @@
+{
+  "domain": "clasf.pe",
+  "tld": "pe",
+  "whoisServer": "kero.yachay.pe",
+  "raw": "Domain Name: clasf.pe\nSponsoring Registrar: EURODNS S.A.\nDomain Status: serverHold\nRegistrant Name: Barranco Florencio\nAdmin Name: Barranco Florencio\nAdmin Email: florencio.barranco@mon-digital.es\nName Server: ns1.eurodns.com\nName Server: ns2.eurodns.com\nName Server: ns3.eurodns.com\nName Server: ns4.eurodns.com\n>>> Last update of WHOIS database: 2026-06-27T01:49:18.25Z <<<\n\nLa informacion de esta pagina se provee exclusivamente para fines relacionados con la delegacion de nombres de dominios, su publicidad y la operacion del DNS administrado por el NIC .Pe.\r\n\r\nQueda absolutamente prohibido el uso de los datos proporcionados para cualquier otra finalidad distinta a la indicada, incluyendo el envio de correo electronico comercial no solicitado, de acuerdo a lo dispuesto en la Ley N 28493 - Ley Peruana Antispam.\r\n\r\nLa base de datos generada a partir del sistema de delegacion de nombres de dominio peruanos esta protegida por las leyes nacionales de Propiedad Intelectual y los tratados internacionales que sobre la materia ha suscrito el Peru. En ese sentido, su autorizacion es exclusivamente para visualizar y conocer el contenido de la misma, por lo que queda expresamente prohibida su reproduccion, comunicacion, distribucion, transformacion y cualquier otro uso distinto al autorizado.\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": [
+      "ns1.eurodns.com",
+      "ns2.eurodns.com",
+      "ns3.eurodns.com",
+      "ns4.eurodns.com"
+    ],
+    "status": [
+      "serverHold"
+    ],
+    "registrar": {
+      "name": "EURODNS S.A.",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

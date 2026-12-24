@@ -1,0 +1,12 @@
+# .sa — SaudiNIC WHOIS (whois.nic.net.sa).
+tld: sa
+expectWhoisServer: whois.nic.net.sa
+lineEndings: lf
+detect:
+  - when: { contains: "No Match for domain" }
+    outcome: free
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  dnssec:      { kv: "DNSSEC" }

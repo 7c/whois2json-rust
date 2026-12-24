@@ -1,0 +1,566 @@
+{
+  "domain": "1xlite-257053.top",
+  "tld": "top",
+  "rdapServer": "https://rdap.zdnsgtld.com/top/",
+  "rdap": {
+    "rdapConformance": [
+      "icann_rdap_response_profile_0",
+      "icann_rdap_technical_implementation_guide_0",
+      "icann_rdap_response_profile_1",
+      "icann_rdap_technical_implementation_guide_1",
+      "rdap_level_0",
+      "redacted"
+    ],
+    "notices": [
+      {
+        "title": "Status Codes",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top",
+            "rel": "glossary",
+            "href": "https://icann.org/epp",
+            "title": "More information on domain status codes"
+          }
+        ]
+      },
+      {
+        "title": "Terms of Use",
+        "description": [
+          "For more information on domain status codes, please visit https://icann.org/epp",
+          "",
+          "NOTICE: The expiration date displayed in this record is the date the",
+          "registrar's sponsorship of the domain name registration in the registry is",
+          "currently set to expire. This date does not necessarily reflect the expiration",
+          "date of the domain name registrant's agreement with the sponsoring",
+          "registrar.  Users may consult the sponsoring registrar's Whois database to",
+          "view the registrar's reported date of expiration for this registration.",
+          "",
+          "TERMS OF USE: The information in the Whois database is collected through ICANN-accredited registrars. Jiangsu bangning science & technology Co., Ltd(“BANGNING”) make this information available to you and do not guarantee its accuracy or completeness. By submitting a whois query, you agree to abide by the following terms of use: you agree that you may use this data only for lawful purposes and that under no circumstances will you use this data to:  (1) to allow， enable， or otherwise support the transmission of mass unsolicited， commercial advertising or solicitations via direct mail， electronic mail， or by telephone; (2) in contravention of any applicable data and privacy protection acts; or (3) to enable high volume， automated， electronic processes that apply to BANGNING (or its computer systems). Compilation， repackaging， dissemination， or other use of the WHOIS database in its entirety， or of a substantial portion thereof， is not allowed without BANGNING prior written permission. You agree not to use electronic processes that are automated and high-volume to access or query the whois database except as reasonably necessary to register domain names or modify existing registrations. BANGNING reserves the right to restrict your access to the whois database in its sole discretion to ensure operational stability.  BANGNING may restrict or terminate your access to the whois database for failure to abide by these terms of use. BANGNING reserves the right to modify these terms at any time without prior or subsequent notification of any kind. "
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top",
+            "rel": "terms-of-service",
+            "href": "http://www.nic.top",
+            "title": "Terms of Use"
+          }
+        ]
+      },
+      {
+        "title": "RDDS Inaccuracy Complaint Form",
+        "description": [
+          "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top",
+            "rel": "help",
+            "href": "https://icann.org/wicf",
+            "title": "ICANN RDDS Inaccuracy Complaint Form"
+          }
+        ]
+      },
+      {
+        "title": "Data Policy",
+        "description": [
+          "The object does not contain all data due to lack of authorization."
+        ],
+        "type": "object truncated due to authorization"
+      }
+    ],
+    "objectClassName": "domain",
+    "handle": "D20250311G10001G_41806374-top",
+    "links": [
+      {
+        "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top.",
+        "rel": "self",
+        "href": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top.",
+        "title": "Authoritative URL for this resource",
+        "type": "application/rdap+json"
+      },
+      {
+        "value": "https://rdap.zdnsgtld.com/top/domain/1xlite-257053.top",
+        "rel": "related",
+        "href": "https://rdap.namerider.com/domain/1xlite-257053.top",
+        "title": "URL of Sponsoring Registrar's RDAP Record",
+        "type": "application/rdap+json"
+      }
+    ],
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2025-03-10T19:59:59.0Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2027-03-10T19:59:59.0Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-06-25T13:12:19.0Z"
+      }
+    ],
+    "status": [
+      "inactive"
+    ],
+    "port43": "whois.nic.top",
+    "entities": [
+      {
+        "objectClassName": "entity",
+        "handle": "C20231011C_84138834-top",
+        "remarks": [
+          {
+            "title": "REDACTED FOR PRIVACY",
+            "description": [
+              "Some of the data in this object has been removed."
+            ],
+            "type": "object redacted due to authorization"
+          },
+          {
+            "title": "EMAIL REDACTED FOR PRIVACY",
+            "description": [
+              "Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant of the queried domain name."
+            ],
+            "type": "object redacted due to authorization"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "roles": [
+          "registrant"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ],
+            [
+              "adr",
+              {
+                "cc": "HU"
+              },
+              "text",
+              [
+                "",
+                "",
+                "",
+                "",
+                "-",
+                "",
+                ""
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "handle": "C20231011C_84138834-top",
+        "remarks": [
+          {
+            "title": "REDACTED FOR PRIVACY",
+            "description": [
+              "Some of the data in this object has been removed."
+            ],
+            "type": "object redacted due to authorization"
+          },
+          {
+            "title": "EMAIL REDACTED FOR PRIVACY",
+            "description": [
+              "Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant of the queried domain name."
+            ],
+            "type": "object redacted due to authorization"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "roles": [
+          "technical"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "handle": "C20231011C_84138834-top",
+        "remarks": [
+          {
+            "title": "REDACTED FOR PRIVACY",
+            "description": [
+              "Some of the data in this object has been removed."
+            ],
+            "type": "object redacted due to authorization"
+          },
+          {
+            "title": "EMAIL REDACTED FOR PRIVACY",
+            "description": [
+              "Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant of the queried domain name."
+            ],
+            "type": "object redacted due to authorization"
+          }
+        ],
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/C20231011C_84138834-top",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          }
+        ],
+        "roles": [
+          "administrative"
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "objectClassName": "entity",
+        "handle": "3882",
+        "links": [
+          {
+            "value": "https://rdap.zdnsgtld.com/top/entity/3882",
+            "rel": "self",
+            "href": "https://rdap.zdnsgtld.com/top/entity/3882",
+            "title": "Authoritative URL for this resource",
+            "type": "application/rdap+json"
+          },
+          {
+            "value": "https://rdap.namerider.com/",
+            "rel": "about",
+            "href": "https://namerider.com",
+            "title": "Registrar's Website"
+          }
+        ],
+        "entities": [
+          {
+            "objectClassName": "entity",
+            "handle": "not applicable",
+            "roles": [
+              "abuse"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Zsolt Bikadi"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Domain Science"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "abuse@namerider.com"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "voice"
+                  },
+                  "text",
+                  "tel:36304709717"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "fax"
+                  },
+                  "text",
+                  "30204191293"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "",
+                    "Budapest",
+                    "Budapest",
+                    "1015",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "roles": [
+          "registrar"
+        ],
+        "publicIds": [
+          {
+            "type": "IANA Registrar ID",
+            "identifier": "3882"
+          }
+        ],
+        "vcardArray": [
+          "vcard",
+          [
+            [
+              "version",
+              {},
+              "text",
+              "4.0"
+            ],
+            [
+              "fn",
+              {},
+              "text",
+              "Domain Science"
+            ],
+            [
+              "email",
+              {},
+              "text",
+              "eszter.hazai@virtuadrug.com"
+            ],
+            [
+              "tel",
+              {
+                "type": "voice"
+              },
+              "text",
+              "tel:36304709717"
+            ],
+            [
+              "tel",
+              {
+                "type": "fax"
+              },
+              "text",
+              "36204191293"
+            ],
+            [
+              "adr",
+              {
+                "cc": "HU"
+              },
+              "text",
+              [
+                "",
+                "",
+                "",
+                "Budapest",
+                "Budapest",
+                "1015",
+                ""
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "lang": "en",
+    "ldhName": "1xlite-257053.top",
+    "unicodeName": "1xlite-257053.top",
+    "secureDNS": {
+      "delegationSigned": false
+    },
+    "redacted": [
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][:3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Street"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='email')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Tech Email"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][5]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Postal Code"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='email')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Email"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='fn')][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant Name"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Phone"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Fax Ext"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Tech Phone"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[0]=='fn')][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Tech Name"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='fax')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Fax"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Registrant Phone Ext"
+        }
+      },
+      {
+        "prePath": "$.entities[?(@.roles[0]=='technical')].vcardArray[1][?(@[1].type=='voice')]",
+        "pathLang": "jsonpath",
+        "method": "removal",
+        "name": {
+          "type": "Tech Phone Ext"
+        }
+      },
+      {
+        "postPath": "$.entities[?(@.roles[0]=='registrant')].vcardArray[1][?(@[0]=='adr')][3][3]",
+        "pathLang": "jsonpath",
+        "method": "emptyValue",
+        "name": {
+          "type": "Registrant City"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-03-10T19:59:59.000Z",
+    "updated": null,
+    "expiration": "2027-03-10T19:59:59.000Z",
+    "nameservers": null,
+    "status": [
+      "inactive"
+    ],
+    "registrar": {
+      "name": "Domain Science",
+      "url": "https://rdap.zdnsgtld.com/top/entity/3882",
+      "id": "3882",
+      "email": "abuse@namerider.com",
+      "phone": "36304709717",
+      "whoisServer": "whois.nic.top"
+    },
+    "handle": "D20250311G10001G_41806374-top",
+    "dnssec": false,
+    "transferred": null,
+    "redacted": true,
+    "registrant": {
+      "org": null,
+      "country": "HU",
+      "state": null
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "inon.hk",
+  "tld": "hk",
+  "whoisServer": "whois.hkirc.hk",
+  "raw": "This domain is currently not available for registration. Please select other domain. \n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

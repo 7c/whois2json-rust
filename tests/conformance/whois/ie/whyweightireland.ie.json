@@ -1,0 +1,9 @@
+{
+  "domain": "whyweightireland.ie",
+  "tld": "ie",
+  "whoisServer": "whois.weare.ie",
+  "raw": "Error code: 01044\r\nError message: The domain name requested has usage restrictions applied to it. Please see your Registrar for more details.\r\n\r\n% Important Notice\r\n% If you believe that information published on this page is incorrect, or should not be published,please contact your Registrar, or the .IE Registration Services Department who will advise you further.\r\n% You can also contact your Registrar or .IE if your Registrant name is not showing and you would like it to be published.\r\n% Our contact information is available at https://www.weare.ie/contact-us/\r\n% Rights restricted by copyright: https://www.weare.ie/registrant-terms-conditions-policy/\r\n% Do not remove this notice\r\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

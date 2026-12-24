@@ -1,0 +1,9 @@
+{
+  "domain": "xn--e1aqbiaibf.xn--j1amh",
+  "tld": "xn--j1amh",
+  "whoisServer": "whois.dotukr.com",
+  "raw": "Whois Server Version 1.0\nNo match for domain торрентс.укр.\nNo match for domain xn--e1aqbiaibf.xn--j1amh.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

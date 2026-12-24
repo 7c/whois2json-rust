@@ -1,0 +1,9 @@
+{
+  "domain": "runtime-state.md",
+  "tld": "md",
+  "whoisServer": "whois.nic.md",
+  "raw": "% © NIC.MD\n% Whois Server  v2.8.1\n% Website       https://nic.md/en/whois/\n% Terms of use  https://nic.md/img/legal/Rules_registration_subdomain_md.pdf\n% Last  update  2026-06-27T14:10:08+03:00\n\nNo entries found [ No match for ]\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

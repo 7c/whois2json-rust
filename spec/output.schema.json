@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://whois2json/spec/output.schema.json",
+  "title": "WhoisLookupResult",
+  "description": "Canonical JSON a lookup resolves to. Union of domain (registered/free/reserved/premium/invalid/error), IP network and ASN results. Both the TS and Go implementations emit this shape; codegen/gen-types.js derives TS types and Go structs from it.",
+  "oneOf": [
+    { "$ref": "#/definitions/domain" },
+    { "$ref": "#/definitions/ipNetwork" },
+    { "$ref": "#/definitions/autnum" }
+  ],
+  "definitions": {
+    "statusCode": { "type": "string", "description": "A canonical code from status.schema.json#/properties/codes." },
+    "source": { "enum": ["rdap", "whois"] },
+    "outcome": { "enum": ["registered", "free", "reserved", "premium", "invalid", "error"] },
+    "registrar": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "id": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] },
+        "phone": { "type": ["string", "null"] },
+        "whoisServer": { "type": ["string", "null"] }
+      }
+    },
+    "registrant": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Non-PII registrant organization/geo metadata (redacted placeholders stripped).",
+      "properties": {
+        "org": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "required": ["outcome", "domain"],
+      "properties": {
+        "time": { "type": "string", "description": "ISO-8601 query timestamp (CLI)." },
+        "tld": { "type": "string" },
+        "whoisServer": { "type": "string", "description": "RDAP base URL or WHOIS host actually used." },
+        "outcome": { "$ref": "#/definitions/outcome" },
+        "domain": { "type": "string" },
+        "source": { "$ref": "#/definitions/source" },
+        "error": { "type": "string", "description": "Present only when outcome=error." },
+        "handle": { "type": ["string", "null"], "description": "Registry domain handle (RDAP handle / WHOIS Registry Domain ID or ROID)." },
+        "dnssec": { "type": ["boolean", "null"], "description": "DNSSEC delegation signed flag (RDAP secureDNS / WHOIS DNSSEC)." },
+        "redacted": { "type": ["boolean", "null"], "description": "RFC 9537 RDAP redaction flag (true when redacted[] is non-empty)." },
+        "status": { "type": ["array", "null"], "items": { "$ref": "#/definitions/statusCode" } },
+        "nameservers": { "type": ["array", "null"], "items": { "type": "string" } },
+        "created": { "type": ["string", "null"] },
+        "updated": { "type": ["string", "null"] },
+        "expiration": { "type": ["string", "null"] },
+        "transferred": { "type": ["string", "null"], "description": "ISO-8601 timestamp of last registrar transfer (RDAP transfer event)." },
+        "registrar": { "$ref": "#/definitions/registrar" },
+        "registrant": { "$ref": "#/definitions/registrant" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": ["string", "null"] },
+        "roles": { "type": ["array", "null"], "items": { "type": "string" } },
+        "name": { "type": ["string", "null"] },
+        "org": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] }
+      }
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "date": { "type": ["string", "null"] }
+      }
+    },
+    "ipNetwork": {
+      "type": "object",
+      "required": ["objectType", "query"],
+      "properties": {
+        "time": { "type": "string" },
+        "query": { "type": "string" },
+        "objectType": { "const": "ip" },
+        "handle": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "startAddress": { "type": ["string", "null"] },
+        "endAddress": { "type": ["string", "null"] },
+        "cidr": { "type": ["string", "null"] },
+        "ipVersion": { "type": ["string", "null"] },
+        "type": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "status": { "type": ["array", "null"], "items": { "type": "string" } },
+        "contacts": { "type": ["array", "null"], "items": { "$ref": "#/definitions/contact" } },
+        "events": { "type": ["array", "null"], "items": { "$ref": "#/definitions/event" } },
+        "source": { "$ref": "#/definitions/source" }
+      }
+    },
+    "autnum": {
+      "type": "object",
+      "required": ["objectType", "query"],
+      "properties": {
+        "time": { "type": "string" },
+        "query": { "type": "string" },
+        "objectType": { "const": "asn" },
+        "handle": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "startAutnum": { "type": ["number", "null"] },
+        "endAutnum": { "type": ["number", "null"] },
+        "type": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "status": { "type": ["array", "null"], "items": { "type": "string" } },
+        "contacts": { "type": ["array", "null"], "items": { "$ref": "#/definitions/contact" } },
+        "events": { "type": ["array", "null"], "items": { "$ref": "#/definitions/event" } },
+        "source": { "$ref": "#/definitions/source" }
+      }
+    }
+  }
+}

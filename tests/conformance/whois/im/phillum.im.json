@@ -1,0 +1,9 @@
+{
+  "domain": "phillum.im",
+  "tld": "im",
+  "whoisServer": "whois.nic.im",
+  "raw": "\r\nDomain Name:\tphillum.im\r\nThe domain phillum.im was not found.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

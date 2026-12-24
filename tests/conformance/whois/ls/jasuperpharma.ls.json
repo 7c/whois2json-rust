@@ -1,0 +1,10 @@
+{
+  "domain": "jasuperpharma.ls",
+  "tld": "ls",
+  "whoisServer": "whois.nic.ls",
+  "raw": "Error fetching WHOIS: timed out\r\n",
+  "expected": {
+    "outcome": "error",
+    "error": "server error"
+  }
+}

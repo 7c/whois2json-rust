@@ -1,0 +1,9 @@
+{
+  "domain": "z.sy",
+  "tld": "sy",
+  "whoisServer": "whois.tld.sy",
+  "raw": "Domain Name: z.sy\nDomain Status: Prohibited String - Object Cannot Be Registered\n>>> Last update of WHOIS database: 2026-06-27T17:12:02.811Z <<<\n\n\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

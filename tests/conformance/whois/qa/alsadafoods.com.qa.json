@@ -1,0 +1,26 @@
+{
+  "domain": "alsadafoods.com.qa",
+  "tld": "qa",
+  "whoisServer": "whois.registry.qa",
+  "raw": "Domain Name:                     alsadafoods.com.qa\r\nRegistrar ID:                    QatarTelecom\r\nRegistrar Name:                  Ooredoo QSC\r\nStatus:                          ok\r\n\r\nRegistrant:                      AL SADA FOODS\r\nEligibility Type:                Trade License\r\nEligibility ID:                  Paid---43136\r\n\r\nName Server:                     suspend1.qatar.net.qa\r\nName Server:                     suspend2.qatar.net.qa\r\n",
+  "expected": {
+    "outcome": "registered",
+    "created": null,
+    "updated": null,
+    "expiration": null,
+    "nameservers": [
+      "suspend1.qatar.net.qa",
+      "suspend2.qatar.net.qa"
+    ],
+    "status": [
+      "ok"
+    ],
+    "registrar": {
+      "name": "Ooredoo QSC",
+      "url": null,
+      "id": "QatarTelecom",
+      "email": null,
+      "phone": null
+    }
+  }
+}

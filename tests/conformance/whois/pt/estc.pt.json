@@ -1,0 +1,22 @@
+{
+  "domain": "estc.pt",
+  "tld": "pt",
+  "whoisServer": "whois.dns.pt",
+  "raw": "Domain: estc.pt\nDomain Status: Pending Delete\nCreation Date: 25/06/2025 20:17:18\nExpiration Date: 25/06/2026 20:17:18\nOwner Name: \nOwner Address: \nOwner Locality: \nOwner ZipCode: \nOwner Locality ZipCode: \nOwner Country Code: \nOwner Email: \nAdmin Name: DMNS - DOMINIOS, S.A.\nAdmin Address: Parque Multiusos, Areal Gordo, Lote   3A\nAdmin Locality: Areal Gordo\nAdmin ZipCode: 8005-409\nAdmin Locality ZipCode: FARO\nAdmin Country Code: PT\nAdmin Email: dns@dominios.pt,mailmanager@dominios.pt\nName Server: dns1.host-redirect.com | IPv4:  and IPv6: \nName Server: dns2.host-redirect.com | IPv4:  and IPv6: \nName Server: dns3.host-redirect.com | IPv4:  and IPv6: \nName Server: dns4.host-redirect.com | IPv4:  and IPv6: \n",
+  "expected": {
+    "outcome": "registered",
+    "created": "2025-06-25T20:17:18.000Z",
+    "updated": null,
+    "expiration": "2026-06-25T20:17:18.000Z",
+    "nameservers": [
+      "dns1.host-redirect.com",
+      "dns2.host-redirect.com",
+      "dns3.host-redirect.com",
+      "dns4.host-redirect.com"
+    ],
+    "status": [
+      "pendingDelete"
+    ],
+    "registrar": null
+  }
+}
