@@ -1,6 +1,6 @@
 # whois2json (Rust)
 
-[![Version](https://img.shields.io/badge/version-v3.5.1-blue)](#)
+[![Version](https://img.shields.io/badge/version-v3.5.2-blue)](#)
 [![Supported TLDs](https://img.shields.io/badge/TLDs-1353%2F1437-brightgreen)](CAPABILITIES.md)
 [![License: ISC](https://img.shields.io/badge/license-ISC-lightgrey)](LICENSE)
 
@@ -24,8 +24,10 @@ Part of the 4-language byte-identical **whois2json** client family:
 ```bash
 cargo install --git https://github.com/7c/whois2json-rust
 # or pin this release:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.5.1
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.5.2
 ```
+
+Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.5.2)**.
 
 ```bash
 whois2json example.com nic.de 8.8.8.8 AS15169
@@ -39,7 +41,7 @@ See **[CLI.md](CLI.md)** for the full `--help` reference, all flags, and real-wo
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.1" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.2" }
 ```
 
 ```rust

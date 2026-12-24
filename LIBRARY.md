@@ -8,7 +8,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.1" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.5.2" }
 serde_json = "1"
 ```
 
