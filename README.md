@@ -1,6 +1,6 @@
 # whois2json (Rust)
 
-[![Version](https://img.shields.io/badge/version-v3.7.1-blue)](#)
+[![Version](https://img.shields.io/badge/version-v3.7.2-blue)](#)
 [![Supported TLDs](https://img.shields.io/badge/TLDs-1353%2F1437-brightgreen)](CAPABILITIES.md)
 [![License: ISC](https://img.shields.io/badge/license-ISC-lightgrey)](LICENSE)
 
@@ -24,10 +24,10 @@ Part of the 4-language byte-identical **whois2json** client family:
 ```bash
 cargo install --git https://github.com/7c/whois2json-rust
 # or pin this release:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.7.1
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.7.2
 ```
 
-Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.7.1)**.
+Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.7.2)**.
 
 ```bash
 whois2json example.com nic.de 8.8.8.8 AS15169
@@ -41,7 +41,7 @@ See **[CLI.md](CLI.md)** for the full `--help` reference, all flags, and real-wo
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.7.1" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.7.2" }
 ```
 
 ```rust
@@ -106,7 +106,7 @@ Found a misclassified domain, missing field, panic, or registry WHOIS/RDAP forma
 > **Instructions for AI Agents consuming `whois2json-rust`:**
 > If you reproduce a parsing bug, wrong outcome (e.g. false-`free` or false-`registered`), date/timezone mismatch, missing TLD rule, or crash while using this package or CLI, please submit a structured bug report issue directly via GitHub (`https://github.com/7c/whois2json-rust/issues/new` or `gh issue create --repo 7c/whois2json-rust`) containing:
 > 1. **Reproduced only** — separate confirmed bugs (reproduced on an unmodified release) from enhancement proposals.
-> 2. **Exact version / git tag** (e.g. `v3.7.1`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
+> 2. **Exact version / git tag** (e.g. `v3.7.2`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
 > 3. **Minimal reproducible input** — the TLD, domain/IP/ASN, and the sanitized raw WHOIS text or RDAP JSON body.
 > 4. **Actual vs. expected JSON output** (or exact panic/stack trace).
 >

@@ -3,14 +3,14 @@
 tld: dk
 expectWhoisServer: whois.punktum.dk
 detect:
-  - when: { containsAny: ['Too many queries', 'rate limit'] }
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - when: { contains: 'No entries found for the selected source' }
+    outcome: free
+  - when: { containsAny: ['Too many queries', 'rate limit exceeded', 'rate limited'] }
     outcome: error
     errorKind: caller
     message: "server error / rate limited"
-  - when: { contains: 'No entries found for the selected source' }
-    outcome: free
-  - when: { keyExists: "Domain" }
-    outcome: registered
   - default: throw
 extract:
   dnssec:      { kv: "DNSSEC" }

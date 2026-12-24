@@ -3,7 +3,7 @@ tld: xn--3e0b707e
 expectWhoisServer: whois.kr
 lineEndings: lf
 detect:
-  - when: { containsAny: ["Idle Time Exceeded", "exceeded"] }
+  - when: { containsAny: ["Idle Time Exceeded", "Query limit exceeded", "Rate limit exceeded"] }
     outcome: error
     errorKind: caller
     message: "rate limited"

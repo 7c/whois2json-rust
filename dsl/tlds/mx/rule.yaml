@@ -3,14 +3,14 @@
 tld: mx
 expectWhoisServer: whois.mx
 detect:
-  - when: { containsAny: ['Query rate exceeded', 'rate limit', 'Too many'] }
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - when: { containsAny: ['No_Se_Encontro_El_Objeto', 'Object_Not_Found'] }
+    outcome: free
+  - when: { containsAny: ['Query rate exceeded', 'rate limit exceeded', 'rate limited', 'Too many queries', 'Too many requests'] }
     outcome: error
     errorKind: caller
     message: "server error / rate limited"
-  - when: { containsAny: ['No_Se_Encontro_El_Objeto', 'Object_Not_Found'] }
-    outcome: free
-  - when: { keyExists: "Domain Name" }
-    outcome: registered
   - default: throw
 extract:
   created:     { kv: "Created On", date: iso }

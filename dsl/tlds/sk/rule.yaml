@@ -3,14 +3,14 @@
 tld: sk
 expectWhoisServer: whois.sk-nic.sk
 detect:
-  - when: { containsAny: ['Query rate exceeded', 'rate limit'] }
+  - when: { keyExists: "Domain" }
+    outcome: registered
+  - when: { contains: 'Domain not found.' }
+    outcome: free
+  - when: { containsAny: ['Query rate exceeded', 'rate limit exceeded', 'rate limited'] }
     outcome: error
     errorKind: caller
     message: "server error / rate limited"
-  - when: { contains: 'Domain not found.' }
-    outcome: free
-  - when: { keyExists: "Domain" }
-    outcome: registered
   - default: throw
 extract:
   dnssec:      { kv: "DNSSEC" }

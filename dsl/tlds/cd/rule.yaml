@@ -13,7 +13,7 @@ detect:
     message: "server error"
   - when: { containsAny: ['is not valid!', 'violates registry policy'] }
     outcome: invalid
-  - when: { containsAny: ['reserved by the registry', 'has been reserved', 'Reserved Domain Name', 'is not available for registration', 'GlobalBlock', 'This name is reserved', 'Reserved by Registry', 'Prohibited String', 'is withheld', 'usage restrictions', 'administrative bundle'] }
+  - when: { containsAny: ['reserved by the registry', 'has been reserved', 'Reserved Domain Name', 'is not available for registration', 'GlobalBlock service', 'This name is reserved', 'Reserved by Registry', 'Prohibited String', 'is withheld', 'usage restrictions', 'administrative bundle'] }
     outcome: reserved
   - when: { containsAny: ['available for application via the Identity Digital Dropzone', 'Dropzone service', 'available for purchase', 'premium domain is available', 'available for registration via the', 'Premium String', 'Premium Domain Name'] }
     outcome: premium

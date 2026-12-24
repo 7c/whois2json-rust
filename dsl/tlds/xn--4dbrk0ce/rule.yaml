@@ -3,7 +3,7 @@ tld: xn--4dbrk0ce
 expectWhoisServer: whois.isoc.org.il
 lineEndings: lf
 detect:
-  - when: { containsAny: ["Query rate exceeded", "rate limit"] }
+  - when: { containsAny: ["Query rate exceeded", "rate limit exceeded", "rate limited"] }
     outcome: error
     errorKind: caller
     message: "rate limited"

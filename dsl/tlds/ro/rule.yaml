@@ -3,14 +3,14 @@
 tld: ro
 expectWhoisServer: whois.rotld.ro
 detect:
+  - when: { keyExists: "Domain Name" }
+    outcome: registered
+  - when: { contains: 'No entries found' }
+    outcome: free
   - when: { containsAny: ['Query rate exceeded', 'Too many queries', 'limit exceeded'] }
     outcome: error
     errorKind: caller
     message: "server error / rate limited"
-  - when: { contains: 'No entries found' }
-    outcome: free
-  - when: { keyExists: "Domain Name" }
-    outcome: registered
   - default: throw
 extract:
   dnssec:      { kv: "DNSSEC" }

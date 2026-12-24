@@ -3,7 +3,7 @@ tld: xn--pgbs0dh
 expectWhoisServer: whois.ati.tn
 lineEndings: lf
 detect:
-  - when: { containsAny: ["Authentication failure", "Erreur"] }
+  - when: { anyOf: [{ contains: "Authentication failure" }, { matches: '^Erreur\b' }] }
     outcome: error
     errorKind: registry
     message: "server error / authentication failure"

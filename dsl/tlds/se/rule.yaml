@@ -3,14 +3,14 @@
 tld: se
 expectWhoisServer: whois.iis.se
 detect:
-  - when: { containsAny: ['Query rate exceeded', 'rate limit'] }
+  - when: { keyExists: "domain" }
+    outcome: registered
+  - when: { contains: 'not found.' }
+    outcome: free
+  - when: { containsAny: ['Query rate exceeded', 'rate limit exceeded', 'rate limited'] }
     outcome: error
     errorKind: caller
     message: "server error / rate limited"
-  - when: { contains: 'not found.' }
-    outcome: free
-  - when: { keyExists: "domain" }
-    outcome: registered
   - default: throw
 extract:
   dnssec:      { kv: "DNSSEC" }

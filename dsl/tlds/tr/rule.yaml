@@ -6,7 +6,7 @@ tld: tr
 expectWhoisServer: whois.trabis.gov.tr
 lineEndings: crlf
 detect:
-  - when: { containsAny: ['Timeout'] }
+  - when: { matches: '^\s*Timeout!*\s*$' }
     outcome: error
     errorKind: registry
     message: "timeout"

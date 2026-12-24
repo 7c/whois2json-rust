@@ -8,11 +8,11 @@ detect:
     outcome: error
     errorKind: caller
     message: "rate limited"
-  - when: { containsAny: ['Timeout', 'Service busy'] }
+  - when: { anyOf: [{ matches: '^\s*Timeout!*\s*$' }, { contains: 'Service busy' }] }
     outcome: error
     errorKind: registry
     message: "server busy / timeout"
-  - when: { containsAny: ['不合規定', 'Invalid'] }
+  - when: { containsAny: ['網域名稱不合規定', 'Invalid format', 'Invalid domain', 'Invalid query'] }
     outcome: invalid
   - when: { contains: 'reserved name' }
     outcome: reserved

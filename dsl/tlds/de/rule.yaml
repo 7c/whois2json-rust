@@ -3,7 +3,7 @@
 # Ported from src/parsers/de/claude.ts.
 tld: de
 detect:
-  - when: { containsAny: ["55000000002", "access control limit"] }
+  - when: { containsAny: ["Error: 55000000002", "access control limit"] }
     outcome: error
     errorKind: caller
     message: "rate limited"
