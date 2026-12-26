@@ -1,0 +1,9 @@
+{
+  "domain": "zq7nothere8831.cr",
+  "tld": "cr",
+  "whoisServer": "whois.nic.cr",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.15.0\r\n\r\n%ERROR:101: no entries found\r\n% \r\n% No entries found.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

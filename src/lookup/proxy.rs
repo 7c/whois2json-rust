@@ -563,12 +563,13 @@ fn decode_chunked(raw: &[u8]) -> Result<Vec<u8>, String> {
 }
 
 /// Execute an HTTP/HTTPS GET request routed through `proxy` (following up to `max_redirects`).
+/// Returns `(status_code, body, retry_after_header)`.
 pub fn proxied_http_get(
     target_url: &str,
     p: &ProxyConfig,
     timeout: Duration,
     max_redirects: usize,
-) -> Result<(u16, String), String> {
+) -> Result<(u16, String, Option<String>), String> {
     let mut current = target_url.to_string();
     for _hop in 0..=max_redirects {
         let u = Url::parse(&current).map_err(|e| format!("invalid URL {current}: {e}"))?;
@@ -627,6 +628,7 @@ pub fn proxied_http_get(
             .unwrap_or(0);
 
         let mut location: Option<String> = None;
+        let mut retry_after: Option<String> = None;
         let mut chunked = false;
         let mut content_len: Option<usize> = None;
         for line in lines {
@@ -635,6 +637,8 @@ pub fn proxied_http_get(
                 let vl = v.trim();
                 if kl == "location" {
                     location = Some(vl.to_string());
+                } else if kl == "retry-after" {
+                    retry_after = Some(vl.to_string());
                 } else if kl == "transfer-encoding" && vl.to_ascii_lowercase().contains("chunked") {
                     chunked = true;
                 } else if kl == "content-length" {
@@ -663,7 +667,7 @@ pub fn proxied_http_get(
         } else {
             raw_body
         };
-        return Ok((code, String::from_utf8_lossy(&body_bytes).into_owned()));
+        return Ok((code, String::from_utf8_lossy(&body_bytes).into_owned(), retry_after));
     }
     Err(format!("too many redirects fetching {target_url}"))
 }

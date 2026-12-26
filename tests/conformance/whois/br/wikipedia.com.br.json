@@ -1,0 +1,9 @@
+{
+  "domain": "wikipedia.com.br",
+  "tld": "br",
+  "whoisServer": "whois.registro.br",
+  "raw": "% Copyright (c) Nic.br - Use of this data is governed by the Use and\n% Privacy Policy at https://registro.br/upp . Distribution,\n% commercialization, reproduction, and use for advertising or similar\n% purposes are expressly prohibited.\n% 2026-12-26T09:40:52-03:00 - 99.177.205.95\n\n% reserved:    CG\n\n% Security and mail abuse issues should also be addressed to cert.br,\n% respectivelly to cert@cert.br and mail-abuse@cert.br\n%\n% whois.registro.br only accepts exact match queries for domains,\n% registrants, contacts, tickets, providers, IPs, and ASNs.\n",
+  "expected": {
+    "outcome": "reserved"
+  }
+}

@@ -105,6 +105,7 @@
       "additionalProperties": false,
       "properties": {
         "kvMulti": { "type": "string" },
+        "regex": { "type": "string", "description": "Global multiline regex whose capture group 1 yields each nameserver." },
         "section": { "$ref": "#/definitions/section" },
         "transform": { "$ref": "#/definitions/transform" },
         "strategy": { "type": "string" }

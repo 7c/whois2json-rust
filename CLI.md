@@ -9,10 +9,10 @@
 cargo install --git https://github.com/7c/whois2json-rust
 
 # Or pin a specific release tag:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.9.0
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.10.0
 ```
 
-Prebuilt native binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, `darwin-amd64`, `windows-amd64` + `SHA256SUMS.txt`) are also attached to **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.9.0)**.
+Prebuilt native binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, `darwin-amd64`, `windows-amd64` + `SHA256SUMS.txt`) are also attached to **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.10.0)**.
 
 ## Complete `--help` Output
 
@@ -160,7 +160,7 @@ whois2json --color example.com
 cat <<'EOF' | whois2json -j 8 --ndjson --stats
 # Production fleet
 example.com
-nic.de         # WHOIS-only ccTLD
+nic.at         # WHOIS-only ccTLD
 8.8.8.8
 AS15169
 EOF
@@ -179,7 +179,7 @@ cat brand-ideas.txt | whois2json -j 6 --only free --ndjson
 cat watchlist.txt | whois2json -j 8 --only pendingDelete,redemptionPeriod --csv
 
 # Keep only WHOIS-sourced or IP results:
-whois2json --only whois,ip nic.shop nic.de 8.8.8.8 AS15169
+whois2json --only whois,ip nic.shop nic.at 8.8.8.8 AS15169
 ```
 
 ### 5. Domain Expiry Monitoring in CI / Cron (`--expiring`)

@@ -171,6 +171,10 @@ impl LookupContext {
         p.insert("domain".into(), Value::String(dom.clone()));
         p.insert("tld".into(), Value::String(tld.clone()));
         if let Some(ov) = self.engine.find_override(&dom) {
+            if ov.unsupported {
+                p.insert("source".into(), Value::String("none".into()));
+                return p;
+            }
             if let Some(rdap) = &ov.rdap_server {
                 p.insert("source".into(), Value::String("rdap".into()));
                 p.insert("server".into(), Value::String(rdap.clone()));
@@ -240,19 +244,35 @@ impl LookupContext {
             .ok_or_else(|| format!("unknown tld: {tld}"))?;
 
         if let Some(ov) = self.engine.find_override(domain) {
-            let mut ov_rate_limited: Option<&str> = None;
+            if ov.unsupported {
+                let msg = ov
+                    .note
+                    .as_deref()
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or("unsupported TLD or sub-registry");
+                let ek = ov.error_kind.as_deref().unwrap_or("domain");
+                let mut m = Map::new();
+                m.insert("outcome".into(), Value::String("error".into()));
+                m.insert("error".into(), Value::String(msg.into()));
+                m.insert("errorKind".into(), Value::String(ek.into()));
+                m.insert("raw".into(), Value::String(String::new()));
+                return Ok(annotate(m, domain, &tld, "", "none"));
+            }
+            let mut ov_rate_limited: Option<(&str, String, Option<u64>)> = None;
             if let Some(base) = &ov.rdap_server {
                 match rdap_lookup(domain, base) {
-                    Ok((Some(obj), 200)) => {
-                        let mut r = rdap::map_domain(domain, &tld, base, &obj, &self.engine.status_codes);
-                        r.insert("raw".into(), Value::String(raw_json(&obj)));
-                        return Ok(annotate(r, domain, &tld, base, "rdap"));
+                    Ok(resp) if resp.code == 200 => {
+                        if let Some(obj) = resp.obj {
+                            let mut r = rdap::map_domain(domain, &tld, base, &obj, &self.engine.status_codes);
+                            r.insert("raw".into(), Value::String(raw_json(&obj)));
+                            return Ok(annotate(r, domain, &tld, base, "rdap"));
+                        }
                     }
-                    Ok((obj_opt, 404)) => {
-                        return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, base, "rdap"));
+                    Ok(resp) if resp.code == 404 => {
+                        return Ok(annotate(not_found_result(resp.obj.as_ref()), domain, &tld, base, "rdap"));
                     }
-                    Ok((_, 429)) => {
-                        ov_rate_limited = Some(base.as_str());
+                    Ok(resp) if resp.code == 429 => {
+                        ov_rate_limited = Some((base.as_str(), resp.raw_body, resp.retry_after));
                     }
                     _ => {}
                 }
@@ -268,32 +288,43 @@ impl LookupContext {
                     }) {
                         Ok(r) => return Ok(r),
                         Err(e) => {
-                            if let Some(base) = ov_rate_limited {
-                                return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+                            if let Some((base, raw_body, retry_after)) = ov_rate_limited {
+                                return Ok(annotate(rate_limited_result(&raw_body, retry_after), domain, &tld, base, "rdap"));
                             }
                             return Err(e);
                         }
                     }
                 }
             }
-            if let Some(base) = ov_rate_limited {
-                return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+            if let Some((base, raw_body, retry_after)) = ov_rate_limited {
+                return Ok(annotate(rate_limited_result(&raw_body, retry_after), domain, &tld, base, "rdap"));
             }
         }
 
-        let mut rdap_rate_limited: Option<&str> = None;
+        let mut rdap_rate_limited: Option<(&str, String, Option<u64>)> = None;
+        let mut rdap_stub_result: Option<Map<String, Value>> = None;
         if let Some(base) = td.rdap_servers.first() {
             match rdap_lookup(domain, base) {
-                Ok((Some(obj), 200)) => {
-                    let mut r = rdap::map_domain(domain, &tld, base, &obj, &self.engine.status_codes);
-                    r.insert("raw".into(), Value::String(raw_json(&obj)));
-                    return Ok(annotate(r, domain, &tld, base, "rdap"));
+                Ok(resp) if resp.code == 200 => {
+                    if let Some(obj) = resp.obj {
+                        let mut r = rdap::map_domain(domain, &tld, base, &obj, &self.engine.status_codes);
+                        r.insert("raw".into(), Value::String(raw_json(&obj)));
+                        let annotated = annotate(r, domain, &tld, base, "rdap");
+                        if is_empty_rdap_stub(&annotated)
+                            && !td.whois_server.is_empty()
+                            && self.engine.has_rule(&tld)
+                        {
+                            rdap_stub_result = Some(annotated);
+                        } else {
+                            return Ok(annotated);
+                        }
+                    }
                 }
-                Ok((obj_opt, 404)) => {
-                    return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, base, "rdap"));
+                Ok(resp) if resp.code == 404 => {
+                    return Ok(annotate(not_found_result(resp.obj.as_ref()), domain, &tld, base, "rdap"));
                 }
-                Ok((_, 429)) => {
-                    rdap_rate_limited = Some(base.as_str());
+                Ok(resp) if resp.code == 429 => {
+                    rdap_rate_limited = Some((base.as_str(), resp.raw_body, resp.retry_after));
                 }
                 _ => {} // transient → fall through to WHOIS
             }
@@ -309,16 +340,22 @@ impl LookupContext {
                 }) {
                     Ok(r) => return Ok(r),
                     Err(e) => {
-                        if let Some(base) = rdap_rate_limited {
-                            return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+                        if let Some(stub) = rdap_stub_result {
+                            return Ok(stub);
+                        }
+                        if let Some((base, raw_body, retry_after)) = rdap_rate_limited {
+                            return Ok(annotate(rate_limited_result(&raw_body, retry_after), domain, &tld, base, "rdap"));
                         }
                         return Err(e);
                     }
                 }
             }
         }
-        if let Some(base) = rdap_rate_limited {
-            return Ok(annotate(rate_limited_result(), domain, &tld, base, "rdap"));
+        if let Some(stub) = rdap_stub_result {
+            return Ok(stub);
+        }
+        if let Some((base, raw_body, retry_after)) = rdap_rate_limited {
+            return Ok(annotate(rate_limited_result(&raw_body, retry_after), domain, &tld, base, "rdap"));
         }
         Err(format!("no RDAP/WHOIS support for: {domain}"))
     }
@@ -327,17 +364,17 @@ impl LookupContext {
     pub fn perform_server(&self, domain: &str, server: &str) -> Result<Map<String, Value>, String> {
         let tld = extract_tld(domain);
         if server.starts_with("http://") || server.starts_with("https://") {
-            let (obj_opt, code) = rdap_lookup(domain, server)?;
-            if code == 404 {
-                return Ok(annotate(not_found_result(obj_opt.as_ref()), domain, &tld, server, "rdap"));
+            let resp = rdap_lookup(domain, server)?;
+            if resp.code == 404 {
+                return Ok(annotate(not_found_result(resp.obj.as_ref()), domain, &tld, server, "rdap"));
             }
-            if code == 429 {
-                return Ok(annotate(rate_limited_result(), domain, &tld, server, "rdap"));
+            if resp.code == 429 {
+                return Ok(annotate(rate_limited_result(&resp.raw_body, resp.retry_after), domain, &tld, server, "rdap"));
             }
-            if code != 200 {
-                return Err(format!("rdap lookup failed ({code}) for {domain}"));
+            if resp.code != 200 {
+                return Err(format!("rdap lookup failed ({}) for {domain}", resp.code));
             }
-            let obj = obj_opt.ok_or_else(|| format!("empty rdap body for {domain}"))?;
+            let obj = resp.obj.ok_or_else(|| format!("empty rdap body for {domain}"))?;
             let mut r = rdap::map_domain(domain, &tld, server, &obj, &self.engine.status_codes);
             r.insert("raw".into(), Value::String(raw_json(&obj)));
             return Ok(annotate(r, domain, &tld, server, "rdap"));
@@ -357,11 +394,11 @@ impl LookupContext {
 
 /// Resolve an IPv4/IPv6 network via rdap.org bootstrap redirector.
 pub fn perform_ip(ip: &str) -> Result<Map<String, Value>, String> {
-    let (obj_opt, code) = rdap_get(&format!("https://rdap.org/ip/{ip}"))?;
-    if code != 200 {
-        return Err(format!("rdap ip lookup failed ({code}) for {ip}"));
+    let resp = rdap_get(&format!("https://rdap.org/ip/{ip}"))?;
+    if resp.code != 200 {
+        return Err(format!("rdap ip lookup failed ({}) for {ip}", resp.code));
     }
-    let obj = obj_opt.ok_or_else(|| format!("empty rdap ip response for {ip}"))?;
+    let obj = resp.obj.ok_or_else(|| format!("empty rdap ip response for {ip}"))?;
     let mut r = rdap::map_ip(ip, &obj);
     r.insert("raw".into(), Value::String(raw_json(&obj)));
     Ok(r)
@@ -371,11 +408,11 @@ pub fn perform_ip(ip: &str) -> Result<Map<String, Value>, String> {
 pub fn perform_asn(asn: &str) -> Result<Map<String, Value>, String> {
     let up = asn.trim().to_uppercase();
     let num = up.strip_prefix("AS").unwrap_or(&up);
-    let (obj_opt, code) = rdap_get(&format!("https://rdap.org/autnum/{num}"))?;
-    if code != 200 {
-        return Err(format!("rdap asn lookup failed ({code}) for {asn}"));
+    let resp = rdap_get(&format!("https://rdap.org/autnum/{num}"))?;
+    if resp.code != 200 {
+        return Err(format!("rdap asn lookup failed ({}) for {asn}", resp.code));
     }
-    let obj = obj_opt.ok_or_else(|| format!("empty rdap asn response for {asn}"))?;
+    let obj = resp.obj.ok_or_else(|| format!("empty rdap asn response for {asn}"))?;
     let mut r = rdap::map_asn(asn, &obj);
     r.insert("raw".into(), Value::String(raw_json(&obj)));
     Ok(r)
@@ -455,13 +492,120 @@ fn extract_tld(domain: &str) -> String {
         .to_string()
 }
 
-fn rate_limited_result() -> Map<String, Value> {
+struct RdapResponse {
+    obj: Option<Map<String, Value>>,
+    code: u16,
+    raw_body: String,
+    retry_after: Option<u64>,
+}
+
+fn parse_retry_after_header(hdr: Option<&str>) -> Option<u64> {
+    let s = hdr?.trim();
+    if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    s.parse::<u64>().ok()
+}
+
+fn collapse_ws(s: &str, max_chars: usize) -> String {
+    let joined = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    joined.chars().take(max_chars).collect()
+}
+
+fn extract_429_detail(raw_body: &str) -> String {
+    let trimmed = raw_body.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    if let Ok(Value::Object(doc)) = serde_json::from_str::<Value>(trimmed) {
+        let mut parts: Vec<String> = Vec::new();
+        if let Some(t) = doc.get("title").and_then(|v| v.as_str()).map(str::trim).filter(|s| !s.is_empty()) {
+            parts.push(t.to_string());
+        }
+        if let Some(arr) = doc.get("description").and_then(|v| v.as_array()) {
+            for d in arr {
+                if let Some(s) = d.as_str().map(str::trim).filter(|s| !s.is_empty()) {
+                    parts.push(s.to_string());
+                }
+            }
+        }
+        if parts.is_empty() {
+            if let Some(notices) = doc.get("notices").and_then(|v| v.as_array()) {
+                for n in notices {
+                    if let Some(nm) = n.as_object() {
+                        if let Some(t) = nm.get("title").and_then(|v| v.as_str()).map(str::trim).filter(|s| !s.is_empty()) {
+                            parts.push(t.to_string());
+                        }
+                        if let Some(arr) = nm.get("description").and_then(|v| v.as_array()) {
+                            for d in arr {
+                                if let Some(s) = d.as_str().map(str::trim).filter(|s| !s.is_empty()) {
+                                    parts.push(s.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if !parts.is_empty() {
+            return collapse_ws(&parts.join(" — "), 200);
+        }
+    }
+    let low = trimmed.to_ascii_lowercase();
+    if low.starts_with("<!doctype") || low.starts_with("<html") || low.starts_with("<head") {
+        return String::new();
+    }
+    let first_line = trimmed.lines().next().unwrap_or("");
+    collapse_ws(first_line, 200)
+}
+
+fn rate_limited_result(raw_body: &str, retry_after: Option<u64>) -> Map<String, Value> {
+    const CALLER_MARKERS: &[&str] = &[
+        "your ip", "rate limit", "quota", "too many requests from", "client limit", "per-ip", "single ip",
+    ];
+    const REGISTRY_MARKERS: &[&str] = &[
+        "high volume of requests", "server is busy", "temporarily unavailable", "service unavailable", "overloaded", "try again later",
+    ];
+    let detail = extract_429_detail(raw_body);
+    let check = if detail.is_empty() { raw_body } else { &detail };
+    let low = check.to_ascii_lowercase();
+    let error_kind = if CALLER_MARKERS.iter().any(|m| low.contains(m)) {
+        "caller"
+    } else if REGISTRY_MARKERS.iter().any(|m| low.contains(m)) {
+        "registry"
+    } else {
+        "caller"
+    };
+    let msg = if detail.is_empty() {
+        "rate limited (HTTP 429)".to_string()
+    } else if error_kind == "registry" {
+        format!("registry busy (HTTP 429): {detail}")
+    } else {
+        format!("rate limited (HTTP 429): {detail}")
+    };
+    let raw = if raw_body.trim().is_empty() {
+        "{\"status\":429}".to_string()
+    } else {
+        raw_body.to_string()
+    };
     let mut m = Map::new();
     m.insert("outcome".into(), Value::String("error".into()));
-    m.insert("error".into(), Value::String("rate limited (HTTP 429)".into()));
-    m.insert("errorKind".into(), Value::String("caller".into()));
-    m.insert("raw".into(), Value::String("{\"status\":429}".into()));
+    m.insert("error".into(), Value::String(msg));
+    m.insert("errorKind".into(), Value::String(error_kind.into()));
+    if let Some(ra) = retry_after {
+        m.insert("retryAfter".into(), Value::Number(ra.into()));
+    }
+    m.insert("raw".into(), Value::String(raw));
     m
+}
+
+fn is_empty_rdap_stub(r: &Map<String, Value>) -> bool {
+    if r.get("outcome").and_then(|v| v.as_str()) != Some("registered") {
+        return false;
+    }
+    ["status", "nameservers", "created", "updated", "expiration", "registrar"]
+        .iter()
+        .all(|k| matches!(r.get(*k), None | Some(Value::Null)))
 }
 
 fn free_result() -> Map<String, Value> {
@@ -540,23 +684,28 @@ fn whois_lookup(domain: &str, server: &str) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&buf).into_owned())
 }
 
-fn rdap_lookup(domain: &str, base: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
+fn rdap_lookup(domain: &str, base: &str) -> Result<RdapResponse, String> {
     let url = format!("{}/domain/{domain}", base.trim_end_matches('/'));
     rdap_get(&url)
 }
 
-fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
+fn rdap_get(url: &str) -> Result<RdapResponse, String> {
     if let Some(p) = proxy::get_parsed_proxy() {
         let mut last_err = String::new();
         for attempt in 0..2 {
             match proxy::proxied_http_get(url, &p, current_timeout(), 5) {
-                Ok((code, body)) => {
+                Ok((code, body, retry_hdr)) => {
                     if code == 429 {
                         if attempt == 0 {
                             std::thread::sleep(Duration::from_secs(1));
                             continue;
                         }
-                        return Ok((None, 429));
+                        return Ok(RdapResponse {
+                            obj: None,
+                            code: 429,
+                            raw_body: body,
+                            retry_after: parse_retry_after_header(retry_hdr.as_deref()),
+                        });
                     }
                     if code >= 500 {
                         last_err = format!("rdap {url}: HTTP {code}");
@@ -573,10 +722,10 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                         let obj = serde_json::from_str::<Value>(&body)
                             .ok()
                             .and_then(|v| v.as_object().cloned());
-                        return Ok((obj, 404));
+                        return Ok(RdapResponse { obj, code: 404, raw_body: String::new(), retry_after: None });
                     }
                     if code != 200 {
-                        return Ok((None, code));
+                        return Ok(RdapResponse { obj: None, code, raw_body: String::new(), retry_after: None });
                     }
                     let val: Value =
                         serde_json::from_str(&body).map_err(|e| format!("rdap json parse: {e}"))?;
@@ -584,7 +733,7 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                         .as_object()
                         .cloned()
                         .ok_or_else(|| "rdap response is not an object".to_string())?;
-                    return Ok((Some(obj), 200));
+                    return Ok(RdapResponse { obj: Some(obj), code: 200, raw_body: String::new(), retry_after: None });
                 }
                 Err(e) => {
                     last_err = e;
@@ -610,7 +759,7 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                 let code = resp.status();
                 let body = resp.into_string().map_err(|e| e.to_string())?;
                 if code != 200 {
-                    return Ok((None, code));
+                    return Ok(RdapResponse { obj: None, code, raw_body: String::new(), retry_after: None });
                 }
                 let val: Value =
                     serde_json::from_str(&body).map_err(|e| format!("rdap json parse: {e}"))?;
@@ -618,15 +767,17 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                     .as_object()
                     .cloned()
                     .ok_or_else(|| "rdap response is not an object".to_string())?;
-                return Ok((Some(obj), 200));
+                return Ok(RdapResponse { obj: Some(obj), code: 200, raw_body: String::new(), retry_after: None });
             }
             Err(ureq::Error::Status(code, resp)) => {
                 if code == 429 {
+                    let retry_after = parse_retry_after_header(resp.header("retry-after"));
+                    let body = resp.into_string().unwrap_or_default();
                     if attempt == 0 {
                         std::thread::sleep(Duration::from_secs(1));
                         continue;
                     }
-                    return Ok((None, 429));
+                    return Ok(RdapResponse { obj: None, code: 429, raw_body: body, retry_after });
                 }
                 if code >= 500 {
                     last_err = format!("rdap {url}: HTTP {code}");
@@ -644,9 +795,9 @@ fn rdap_get(url: &str) -> Result<(Option<Map<String, Value>>, u16), String> {
                     let obj = serde_json::from_str::<Value>(&body)
                         .ok()
                         .and_then(|v| v.as_object().cloned());
-                    return Ok((obj, 404));
+                    return Ok(RdapResponse { obj, code: 404, raw_body: String::new(), retry_after: None });
                 }
-                return Ok((None, code));
+                return Ok(RdapResponse { obj: None, code, raw_body: String::new(), retry_after: None });
             }
             Err(ureq::Error::Transport(e)) => {
                 last_err = e.to_string();

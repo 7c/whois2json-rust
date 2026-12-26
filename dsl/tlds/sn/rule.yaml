@@ -1,0 +1,24 @@
+# .sn — NIC Sénégal WHOIS (whois.nic.sn).
+# Used via rules/overrides.yaml because https://rdap.nic.sn/whois43/ returns HTTP 406 / non-RFC-7483 JSON.
+tld: sn
+expectWhoisServer: whois.nic.sn
+lineEndings: crlf
+detect:
+  - when: { containsAny: ["Query rate limit exceeded", "Too many requests"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ["%% NOT FOUND", "No match for"] }
+    outcome: free
+  - when: { keyMatchesDomain: "Nom de domaine" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Date de création", date: iso }
+  updated:     { kv: "Dernière modification", date: iso }
+  expiration:  { kv: "Date d'expiration", date: iso }
+  nameservers: { kvMulti: "Serveur de noms", transform: [firstToken, lower] }
+  registrar:
+    name: { kv: "Registrar" }

@@ -1,0 +1,25 @@
+{
+  "domain": "nic.cr",
+  "tld": "cr",
+  "whoisServer": "whois.nic.cr",
+  "raw": "% Domain Information over Whois protocol\r\n% \r\n% Whoisd Server Version: 3.15.0\r\n% Timestamp: Sat Dec 26 12:34:40 2026\r\n\r\ndomain:       nic.cr\r\nregistrant:   CN_1633\r\nnsset:        NS_NIC_CR\r\nkeyset:       KS_NIC_CR\r\nregistrar:    NIC-REG1\r\nregistered:   31.12.1995 18:00:00\r\nchanged:      16.03.2024 15:44:06\r\nexpire:       01.01.2035\r\n\r\nnsset:        NS_NIC_CR\r\nnserver:      a.lactld.org \r\nnserver:      ca1.nic.cr (185.159.197.100, 2620:10a:80aa::100)\r\nnserver:      ca2.nic.cr (185.159.198.100, 2620:10a:80ab::100)\r\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": [
+      "a.lactld.org",
+      "ca1.nic.cr",
+      "ca2.nic.cr"
+    ],
+    "created": "1995-12-31T18:00:00.000Z",
+    "updated": "2024-03-16T15:44:06.000Z",
+    "expiration": "2035-01-01T00:00:00.000Z",
+    "registrar": {
+      "name": "NIC-REG1",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

@@ -6,7 +6,12 @@
   "expected": {
     "outcome": "registered",
     "status": null,
-    "nameservers": null,
+    "nameservers": [
+      "ns1.jprs.jp",
+      "ns2.jprs.jp",
+      "ns3.jprs.jp",
+      "ns4.jprs.jp"
+    ],
     "created": "2001-02-02T00:00:00.000Z",
     "updated": "2026-02-28T16:05:03.000Z",
     "expiration": "2027-02-28T00:00:00.000Z",

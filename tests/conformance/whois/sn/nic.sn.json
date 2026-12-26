@@ -1,0 +1,27 @@
+{
+  "domain": "nic.sn",
+  "tld": "sn",
+  "whoisServer": "whois.nic.sn",
+  "raw": "============================================================================\r\nWhois du Registre .SN\r\n============================================================================\r\n\r\nDomain ID:                     DOM000000000002-SN\r\nNom de domaine:                nic.sn\r\nDate de création:              1998-01-01T00:00:00Z\r\nDernière modification:         2026-07-27T12:31:46.863588Z\r\nDate d'expiration:             2026-12-31T00:00:00Z\r\nRegistrar:                     Registry Operations\r\nStatut:                        actif\r\n\r\nServeur de noms:               ns.nic.sn\r\nServeur de noms:               ns1.nic.fr\r\nServeur de noms:               ns2.nic.fr\r\n\r\nDNSSEC:                        signedDelegation\r\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": [
+      "ns.nic.sn",
+      "ns1.nic.fr",
+      "ns2.nic.fr"
+    ],
+    "created": "1998-01-01T00:00:00.000Z",
+    "updated": "2026-07-27T12:31:46.863Z",
+    "expiration": "2026-12-31T00:00:00.000Z",
+    "registrar": {
+      "name": "Registry Operations",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    },
+    "handle": "DOM000000000002-SN",
+    "dnssec": true
+  }
+}

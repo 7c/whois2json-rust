@@ -9,6 +9,102 @@ overrides:
     whoisServer: whois.ja.net
     rule: ac.uk
     note: "Jisc/JANET operates .ac.uk (whois.ja.net); Nominet RDAP returns 404 for .ac.uk domains."
+  nhs.uk:
+    unsupported: true
+    errorKind: domain
+    note: "NHS operates .nhs.uk with no public RDAP or WHOIS server; Nominet RDAP returns 404 for existing .nhs.uk domains."
+  police.uk:
+    unsupported: true
+    errorKind: domain
+    note: "UK Police operates .police.uk with no public RDAP or WHOIS server; Nominet RDAP returns 404 for existing .police.uk domains."
+  ng:
+    unsupported: true
+    errorKind: registry
+    note: "rdap.nic.net.ng returns HTTP 404 for registered domains and whois.nic.net.ng is unreachable."
+
+  # Working RDAP servers not yet listed in whoisserver-world
+  ch:
+    rdapServer: https://rdap.nic.ch/
+    note: "SWITCH operates live RDAP at https://rdap.nic.ch/."
+  li:
+    rdapServer: https://rdap.nic.li/
+    note: "SWITCH operates live RDAP at https://rdap.nic.li/."
+  de:
+    rdapServer: https://rdap.denic.de/
+    whoisServer: whois.denic.de
+    rule: de
+    note: "DENIC operates live RDAP at https://rdap.denic.de/ (with automatic whois.denic.de fallback)."
+
+  # Broken-RDAP TLDs (legacy RSA-only TLS unsupported by modern Go/Rust TLS,
+  # untrusted TLS certificate, or non-RFC-7483 HTTP 406) routed directly to verified port-43 WHOIS
+  alstom:
+    whoisServer: whois.nic.alstom
+    rule: alstom
+    note: "rdap.nic.alstom requires legacy RSA key exchange; routed to whois.nic.alstom."
+  bauhaus:
+    whoisServer: whois.nic.bauhaus
+    rule: bauhaus
+    note: "rdap.nic.bauhaus requires legacy RSA key exchange; routed to whois.nic.bauhaus."
+  bayern:
+    whoisServer: whois.nic.bayern
+    rule: bayern
+    note: "rdap.nic.bayern requires legacy RSA key exchange; routed to whois.nic.bayern."
+  cat:
+    whoisServer: whois.nic.cat
+    rule: cat
+    note: "rdap.nic.cat requires legacy RSA key exchange; routed to whois.nic.cat."
+  erni:
+    whoisServer: whois.nic.erni
+    rule: erni
+    note: "rdap.nic.erni requires legacy RSA key exchange; routed to whois.nic.erni."
+  eurovision:
+    whoisServer: whois.nic.eurovision
+    rule: eurovision
+    note: "rdap.nic.eurovision requires legacy RSA key exchange; routed to whois.nic.eurovision."
+  eus:
+    whoisServer: whois.nic.eus
+    rule: eus
+    note: "rdap.nic.eus requires legacy RSA key exchange; routed to whois.nic.eus."
+  man:
+    whoisServer: whois.nic.man
+    rule: man
+    note: "rdap.nic.man requires legacy RSA key exchange; routed to whois.nic.man."
+  scot:
+    whoisServer: whois.nic.scot
+    rule: scot
+    note: "rdap.nic.scot requires legacy RSA key exchange; routed to whois.nic.scot."
+  sport:
+    whoisServer: whois.nic.sport
+    rule: sport
+    note: "rdap.nic.sport requires legacy RSA key exchange; routed to whois.nic.sport."
+  xn--80asehdb:
+    whoisServer: whois.nic.xn--80asehdb
+    rule: xn--80asehdb
+    note: "rdap.nic.xn--80asehdb requires legacy RSA key exchange; routed to whois.nic.xn--80asehdb."
+  xn--80aswg:
+    whoisServer: whois.nic.xn--80aswg
+    rule: xn--80aswg
+    note: "rdap.nic.xn--80aswg requires legacy RSA key exchange; routed to whois.nic.xn--80aswg."
+  abudhabi:
+    whoisServer: whois.nic.abudhabi
+    rule: abudhabi
+    note: "rdap.nic.abudhabi presents an untrusted TLS certificate; routed to whois.nic.abudhabi."
+  rw:
+    whoisServer: whois.ricta.org.rw
+    rule: rw
+    note: "rdap.ricta.org.rw presents an untrusted TLS certificate; routed to whois.ricta.org.rw."
+  xn--mgbca7dzdo:
+    whoisServer: whois.nic.xn--mgbca7dzdo
+    rule: xn--mgbca7dzdo
+    note: "rdap.nic.xn--mgbca7dzdo presents an untrusted TLS certificate; routed to whois.nic.xn--mgbca7dzdo."
+  cr:
+    whoisServer: whois.nic.cr
+    rule: cr
+    note: "rdap.nic.cr presents an untrusted TLS certificate; routed to whois.nic.cr."
+  sn:
+    whoisServer: whois.nic.sn
+    rule: sn
+    note: "rdap.nic.sn returns HTTP 406 / proprietary non-RDAP JSON; routed to whois.nic.sn."
 
   # Migrated RDAP endpoints synced with live IANA RDAP bootstrap (ahead of whoisserver-world)
   click:

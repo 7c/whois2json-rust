@@ -37,6 +37,8 @@ pub struct ServerOverride {
     pub whois_server: Option<String>,
     pub rdap_server: Option<String>,
     pub rule: Option<String>,
+    pub unsupported: bool,
+    pub error_kind: Option<String>,
     pub note: Option<String>,
 }
 
@@ -98,6 +100,8 @@ impl RuleEngine {
                             whois_server: obj.get("whoisServer").and_then(|v| v.as_str()).map(|s| s.to_string()),
                             rdap_server: obj.get("rdapServer").and_then(|v| v.as_str()).map(|s| s.to_string()),
                             rule: obj.get("rule").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                            unsupported: obj.get("unsupported").and_then(|v| v.as_bool()).unwrap_or(false),
+                            error_kind: obj.get("errorKind").and_then(|v| v.as_str()).map(|s| s.to_string()),
                             note: obj.get("note").and_then(|v| v.as_str()).map(|s| s.to_string()),
                         },
                     );
@@ -113,11 +117,11 @@ impl RuleEngine {
         })
     }
 
-    /// Longest-matching suffix override for `domain` (e.g. `ukserp.ac.uk` → `ac.uk`).
+    /// Longest-matching suffix override for `domain` (e.g. `ukserp.ac.uk` → `ac.uk`, `police.uk` → `police.uk`).
     pub fn find_override(&self, domain: &str) -> Option<&ServerOverride> {
         let low = domain.trim().trim_end_matches('.').to_lowercase();
         let labels: Vec<&str> = low.split('.').collect();
-        for i in 1..labels.len() {
+        for i in 0..labels.len() {
             let suffix = labels[i..].join(".");
             if let Some(ov) = self.overrides.get(&suffix) {
                 return Some(ov);
@@ -318,6 +322,16 @@ impl RuleEngine {
                 let v = apply_transforms(l.trim(), &trans);
                 if !v.is_empty() {
                     ns.push(Value::String(v));
+                }
+            }
+        } else if let Some(pat) = spec.get("regex").and_then(|v| v.as_str()) {
+            let re = cached_re(&format!("(?im){pat}"));
+            for caps in re.captures_iter(raw) {
+                if let Some(m) = caps.get(1) {
+                    let v = apply_transforms(m.as_str().trim(), &trans);
+                    if !v.is_empty() {
+                        ns.push(Value::String(v));
+                    }
                 }
             }
         } else if let Some(k) = spec.get("kvMulti").and_then(|v| v.as_str()) {

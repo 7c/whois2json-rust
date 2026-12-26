@@ -10,6 +10,8 @@ detect:
     outcome: error
     errorKind: caller
     message: "rate limited"
+  - when: { contains: "% reserved:" }
+    outcome: reserved
   - when: { containsAny: ['not registered', '% No match for', 'No match for {domain}'] }
     outcome: free
   - when: { keyMatchesDomain: "domain" }

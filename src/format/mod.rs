@@ -15,7 +15,7 @@ const KEY_ORDER: &[&str] = &[
     "ageDays", "expiresInDays", "expiringSoon",
     "registrar", "registrant", "org", "state", "dnssec", "redacted",
     "contacts", "events", "cidr", "startAddress", "endAddress", "ipVersion",
-    "type", "country", "startAutnum", "endAutnum", "source", "verify", "error",
+    "type", "country", "startAutnum", "endAutnum", "source", "verify", "error", "errorKind", "retryAfter",
 ];
 
 fn key_rank(k: &str) -> Option<usize> {

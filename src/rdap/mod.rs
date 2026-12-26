@@ -73,6 +73,49 @@ pub fn is_blocked_rdap_404(doc: &Map<String, Value>) -> bool {
     MARKERS.iter().any(|m| joined.contains(m))
 }
 
+fn remarks_indicate_reserved(rdap: &Map<String, Value>) -> bool {
+    const MARKERS: &[&str] = &[
+        "domain reserved by",
+        "reserved by the registry",
+        "reserved name",
+        "domain is reserved",
+    ];
+    if rdap
+        .get("events")
+        .and_then(|v| v.as_array())
+        .is_some_and(|a| !a.is_empty())
+    {
+        return false;
+    }
+    if rdap
+        .get("nameservers")
+        .and_then(|v| v.as_array())
+        .is_some_and(|a| !a.is_empty())
+    {
+        return false;
+    }
+    let Some(remarks) = rdap.get("remarks").and_then(|v| v.as_array()) else {
+        return false;
+    };
+    let mut texts: Vec<&str> = Vec::new();
+    for r in remarks {
+        if let Some(rm) = r.as_object() {
+            if let Some(t) = rm.get("title").and_then(|v| v.as_str()) {
+                texts.push(t);
+            }
+            if let Some(arr) = rm.get("description").and_then(|v| v.as_array()) {
+                for d in arr {
+                    if let Some(s) = d.as_str() {
+                        texts.push(s);
+                    }
+                }
+            }
+        }
+    }
+    let joined = texts.join("\n").to_ascii_lowercase();
+    MARKERS.iter().any(|m| joined.contains(m))
+}
+
 /// Map a parsed RDAP domain JSON object to a canonical result map.
 pub fn map_domain(
     _domain: &str,
@@ -81,7 +124,7 @@ pub fn map_domain(
     rdap: &Map<String, Value>,
     canonical_codes: &HashSet<String>,
 ) -> Map<String, Value> {
-    if status_has_reserved(rdap) {
+    if status_has_reserved(rdap) || remarks_indicate_reserved(rdap) {
         let mut out = Map::new();
         out.insert("outcome".into(), Value::String("reserved".into()));
         return out;

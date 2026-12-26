@@ -1,0 +1,20 @@
+{
+  "domain": "google.co.jp",
+  "tld": "jp",
+  "whoisServer": "whois.jprs.jp",
+  "raw": "[ JPRS database provides information on network administration. Its use is    ]\r\n[ restricted to network administration purposes. For further information,     ]\r\n[ use 'whois -h whois.jprs.jp help'. To suppress Japanese output, add'/e'     ]\r\n[ at the end of command, e.g. 'whois -h whois.jprs.jp xxx/e'.                 ]\r\nDomain Information:\r\na. [Domain Name]                GOOGLE.CO.JP\r\ng. [Organization]               Google Japan G.K.\r\nl. [Organization Type]          GK\r\nm. [Administrative Contact]     YN47525JP\r\nn. [Technical Contact]          SH36113JP\r\np. [Name Server]                ns1.google.com\r\np. [Name Server]                ns2.google.com\r\np. [Name Server]                ns3.google.com\r\np. [Name Server]                ns4.google.com\r\ns. [Signing Key]                \r\n[State]                         Connected (2027/03/31)\r\n[Lock Status]                   AgentChangeLocked\r\n[Registered Date]               2001/03/22\r\n[Connected Date]                2001/03/22\r\n[Last Update]                   2026/04/01 01:02:00 (JST)\r\n\r\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": [
+      "ns1.google.com",
+      "ns2.google.com",
+      "ns3.google.com",
+      "ns4.google.com"
+    ],
+    "created": "2001-03-22T00:00:00.000Z",
+    "updated": "2026-03-31T16:02:00.000Z",
+    "expiration": "2027-03-31T00:00:00.000Z",
+    "registrar": null
+  }
+}

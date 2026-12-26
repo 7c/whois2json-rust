@@ -1,0 +1,9 @@
+{
+  "domain": "zq7nothere8831.sn",
+  "tld": "sn",
+  "whoisServer": "whois.nic.sn",
+  "raw": "============================================================================\r\nWhois du Registre .SN\r\n============================================================================\r\n\r\n%% NOT FOUND\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

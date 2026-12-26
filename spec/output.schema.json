@@ -10,7 +10,7 @@
   ],
   "definitions": {
     "statusCode": { "type": "string", "description": "A canonical code from status.schema.json#/properties/codes." },
-    "source": { "enum": ["rdap", "whois"] },
+    "source": { "enum": ["rdap", "whois", "none"] },
     "outcome": { "enum": ["registered", "free", "reserved", "premium", "invalid", "error"] },
     "registrar": {
       "type": ["object", "null"],
@@ -46,6 +46,7 @@
         "source": { "$ref": "#/definitions/source" },
         "error": { "type": "string", "description": "Present only when outcome=error." },
         "errorKind": { "enum": ["caller", "registry", "domain", "unknown"], "description": "Optional machine-readable error attribution (caller=rate-limit, registry=outage/busy, domain=query-specific)." },
+        "retryAfter": { "type": "integer", "description": "Optional Retry-After delay in seconds from an HTTP 429 response." },
         "handle": { "type": ["string", "null"], "description": "Registry domain handle (RDAP handle / WHOIS Registry Domain ID or ROID)." },
         "dnssec": { "type": ["boolean", "null"], "description": "DNSSEC delegation signed flag (RDAP secureDNS / WHOIS DNSSEC)." },
         "redacted": { "type": ["boolean", "null"], "description": "RFC 9537 RDAP redaction flag (true when redacted[] is non-empty)." },
