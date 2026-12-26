@@ -360,7 +360,19 @@ impl RuleEngine {
         let k = spec.get("kvMulti").and_then(|v| v.as_str()).unwrap_or("");
         let trans = str_vec(spec.get("transform"));
         let map_name = spec.get("map").and_then(|v| v.as_str()).unwrap_or("epp");
-        let mut values = if k.is_empty() {
+        let mut values = if let Some(pat) = spec.get("regex").and_then(|v| v.as_str()) {
+            let re = cached_re(&format!("(?im){pat}"));
+            let mut v = Vec::new();
+            for caps in re.captures_iter(raw) {
+                if let Some(m) = caps.get(1) {
+                    let s = m.as_str().trim();
+                    if !s.is_empty() {
+                        v.push(s.to_string());
+                    }
+                }
+            }
+            v
+        } else if k.is_empty() {
             Vec::new()
         } else {
             kv_multi(raw, k)

@@ -281,4 +281,29 @@ fn test_no_rule_guesses_on_garbage_or_panics_on_unicode_dates() {
     let normal: Map<String, Value> =
         serde_json::from_str(r#"{"errorCode":404,"title":"Not Found"}"#).unwrap();
     assert!(!rdap::is_blocked_rdap_404(&normal));
+
+    // B9: Offline HTTP 429 attribution & result builder (available without `network` feature).
+    assert_eq!(
+        rdap::error_kind_429(r#"{"title":"Too Many Requests","description":["We are currently experiencing a high volume of requests. Please try again later."]}"#),
+        "registry"
+    );
+    assert_eq!(
+        rdap::error_kind_429(r#"{"description":["Server is busy now, please try again later."]}"#),
+        "registry"
+    );
+    assert_eq!(rdap::error_kind_429(r#"{"title":"Rate limit exceeded"}"#), "caller");
+    assert_eq!(
+        rdap::error_kind_429(r#"{"description":["Too many requests from your IP address. Please try again later."]}"#),
+        "caller"
+    );
+    assert_eq!(rdap::error_kind_429(""), "caller");
+    assert_eq!(rdap::parse_retry_after_header(Some("0")), Some(0));
+    assert_eq!(rdap::parse_retry_after_header(Some("3600")), Some(3600));
+    assert_eq!(rdap::parse_retry_after_header(Some("bad")), None);
+    let busy = rdap::rate_limited_result(
+        r#"{"description":["Server is busy now, please try again later."]}"#,
+        Some(0),
+    );
+    assert_eq!(busy.get("errorKind").and_then(|v| v.as_str()), Some("registry"));
+    assert_eq!(busy.get("retryAfter").and_then(|v| v.as_u64()), Some(0));
 }

@@ -1,0 +1,34 @@
+{
+  "domain": "nic.mtr",
+  "tld": "mtr",
+  "whoisServer": "whois.nic.mtr",
+  "raw": "\r\n\r\nDomain Name: NIC.MTR \r\nDomain ID: D1137502-MTR\r\nWHOIS Server: whois.nic.mtr\r\nReferral URL: http://nic.mtr\r\nUpdated Date: 2015-09-10T12:03:36Z  \r\nCreation Date: 2015-08-25T15:52:38Z \r\nRegistry Expiry Date: 2025-08-25T15:52:39Z \r\nSponsoring Registrar: MTR\r\nSponsoring Registrar IANA ID: 9999\r\nDomain Status: OK (https://www.icann.org/epp#OK)\r\nRegistrant Organization: MTR CORPORATION LIMITED \r\nRegistrant State/Province: HK\r\nRegistrant Country: HK\r\nName Server: NS7.NIC.MTR\r\nName Server: NS8.NIC.MTR\r\nDNSSEC: signedDelegation \r\n\r\nMTR in its sole discretion may terminate your access for excessive use of the WHOIS search enquiry service.\r\n",
+  "expected": {
+    "outcome": "registered",
+    "status": [
+      "ok"
+    ],
+    "nameservers": [
+      "ns7.nic.mtr",
+      "ns8.nic.mtr"
+    ],
+    "created": "2015-08-25T15:52:38.000Z",
+    "updated": "2015-09-10T12:03:36.000Z",
+    "expiration": "2025-08-25T15:52:39.000Z",
+    "registrar": {
+      "name": "MTR",
+      "url": null,
+      "id": "9999",
+      "email": null,
+      "phone": null,
+      "whoisServer": "whois.nic.mtr"
+    },
+    "registrant": {
+      "org": "MTR CORPORATION LIMITED",
+      "country": "HK",
+      "state": "HK"
+    },
+    "handle": "D1137502-MTR",
+    "dnssec": true
+  }
+}

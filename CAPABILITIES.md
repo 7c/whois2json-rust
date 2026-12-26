@@ -8,11 +8,11 @@
 | --- | ---: |
 | TLD dataset | `whoisserver-world 1.1.36` (1437 known TLDs) |
 | **Total supported TLDs** | **1354 / 1437** |
-| RDAP-only TLDs | 1144 |
+| RDAP-only TLDs | 1142 |
 | Dual-protocol (RDAP + WHOIS fallback) | 40 |
-| WHOIS-only TLDs (declarative DSL) | 170 |
-| Total declarative WHOIS rules | 210 |
-| Quota / rate-limit detection (`errorKind: "caller"`) | 1295 / 1354 TLDs (145/210 WHOIS rules + all RDAP via HTTP 429) |
+| WHOIS-only TLDs (declarative DSL) | 172 |
+| Total declarative WHOIS rules | 212 |
+| Quota / rate-limit detection (`errorKind: "caller"`) | 1295 / 1354 TLDs (147/212 WHOIS rules + all RDAP via HTTP 429) |
 | IP & ASN lookups | IPv4, IPv6, ASN (RDAP) |
 | Extended structured fields (#1–#5) | `dnssec`, `handle`, `registrant {org,country,state}`, `registrar.whoisServer`, `transferred`, `redacted` |
 
@@ -84,7 +84,7 @@
 | .app | rdap+whois | `RFVpieq` | `CUXNSG` | `DHRWtx` | clientHold, inactive |
 | .apple | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .aquarelle | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .ar | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
+| .ar | whois-only | `RF...eq` | `CUXN.G` | `......` | - |
 | .arab | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .aramco | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .archi | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -606,7 +606,7 @@
 | .joburg | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jot | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .joy | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .jp | whois-only | `RF...e.` | `CUXN..` | `......` | - |
+| .jp | whois-only | `RF...e.` | `CUXNS.` | `......` | pendingDelete, serverHold |
 | .jpmorgan | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .jprs | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .juegos | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
@@ -763,7 +763,7 @@
 | .ms | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .msd | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .mtn | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
-| .mtr | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
+| .mtr | whois-only | `RF...eq` | `CUXNSG` | `DHRW..` | supported (unobserved) |
 | .mu | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .museum | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |
 | .music | rdap | `rfv..eq` | `cuxnsg` | `dhrwtx` | supported (unobserved) |

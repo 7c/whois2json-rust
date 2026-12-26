@@ -1,0 +1,26 @@
+{
+  "domain": "nic.ar",
+  "tld": "ar",
+  "whoisServer": "whois.nic.ar",
+  "raw": "% La información a la que estás accediendo se provee exclusivamente para\r\n% fines relacionados con operaciones sobre nombres de dominios y DNS.\r\n\r\ndomain:\t\tnic.ar\r\nregistrant:\t30710551665\r\nregistrar:\tnicar\r\nregistered:\t1998-05-29 00:00:00\r\nchanged:\t2023-07-17 17:23:05.989470\r\nexpire:\t\t2100-12-31 00:00:00\r\n\r\ncontact:\t30710551665\r\nname:\t\tSECRETARIA LEGAL Y TECNICA\r\nregistrar:\tnicar\r\ncreated:\t2013-08-19 00:00:00\r\nchanged:\t2024-04-18 15:16:11.362047\r\n\r\nnserver:\tns5.rdns.ar ()\r\nnserver:\tns6.rdns.ar ()\r\nnserver:\tns1.rdns.ar ()\r\nnserver:\tns2.rdns.ar ()\r\nregistrar:\tnicar\r\ncreated:\t2019-07-12 17:36:57.685138\r\n",
+  "expected": {
+    "outcome": "registered",
+    "status": null,
+    "nameservers": [
+      "ns5.rdns.ar",
+      "ns6.rdns.ar",
+      "ns1.rdns.ar",
+      "ns2.rdns.ar"
+    ],
+    "created": "1998-05-29T00:00:00.000Z",
+    "updated": "2023-07-17T17:23:05.000Z",
+    "expiration": "2100-12-31T00:00:00.000Z",
+    "registrar": {
+      "name": "nicar",
+      "url": null,
+      "id": null,
+      "email": null,
+      "phone": null
+    }
+  }
+}

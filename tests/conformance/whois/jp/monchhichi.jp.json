@@ -5,7 +5,9 @@
   "raw": "[ JPRS database provides information on network administration. Its use is    ]\r\n[ restricted to network administration purposes. For further information,     ]\r\n[ use 'whois -h whois.jprs.jp help'. To suppress Japanese output, add'/e'     ]\r\n[ at the end of command, e.g. 'whois -h whois.jprs.jp xxx/e'.                 ]\r\nDomain Information: [ドメイン情報]\r\n[Domain Name]                   MONCHHICHI.JP\r\n\r\n[登録者名]                       \r\n[Registrant]                     \r\n\r\n[Name Server]                   \r\n[Signing Key]                   \r\n\r\n[登録年月日]                    2023/05/15\r\n[有効期限]                      2026/06/30\r\n[状態]                          Suspended\r\n[最終更新]                      2026/06/01 00:14:47 (JST)\r\n\r\nContact Information: [公開連絡窓口]\r\n[名前]                           \r\n[Name]                           \r\n[Email]                         \r\n[Web Page]                       \r\n[郵便番号]                       \r\n[住所]                           \r\n[Postal Address]                 \r\n[電話番号]                      \r\n[FAX番号]                       \r\n\r\n",
   "expected": {
     "outcome": "registered",
-    "status": null,
+    "status": [
+      "serverHold"
+    ],
     "nameservers": null,
     "created": "2023-05-15T00:00:00.000Z",
     "updated": "2026-05-31T15:14:47.000Z",

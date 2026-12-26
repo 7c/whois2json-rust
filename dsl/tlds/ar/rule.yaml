@@ -1,0 +1,24 @@
+# .ar — NIC Argentina WHOIS (whois.nic.ar).
+# Used via rules/overrides.yaml because https://rdap.nic.ar/ returns an HTML maintenance
+# page on HTTP 404 for unregistered domains.
+tld: ar
+expectWhoisServer: whois.nic.ar
+lineEndings: crlf
+detect:
+  - when: { containsAny: ["Query rate limit exceeded", "Too many requests"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ["El dominio no se encuentra registrado", "no se encuentra registrado en NIC Argentina"] }
+    outcome: free
+  - when: { keyMatchesDomain: "domain" }
+    outcome: registered
+  - default: throw
+extract:
+  created:     { section: { start: "domain:", end: "blank" }, kv: "registered", date: ymdhms }
+  updated:     { section: { start: "domain:", end: "blank" }, kv: "changed", date: ymdhms }
+  expiration:  { section: { start: "domain:", end: "blank" }, kv: "expire", date: ymdhms }
+  nameservers: { kvMulti: "nserver", transform: [firstToken, lower] }
+  registrar:
+    section: { start: "domain:", end: "blank" }
+    name:    { kv: "registrar" }

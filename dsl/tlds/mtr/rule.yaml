@@ -1,0 +1,32 @@
+# .mtr — MTR Corporation / HKIRC WHOIS (whois.nic.mtr).
+# Used via rules/overrides.yaml because https://whois.nic.mtr/rdap/ returns HTTP 500 HTML
+# for unregistered domains.
+tld: mtr
+expectWhoisServer: whois.nic.mtr
+lineEndings: crlf
+detect:
+  - when: { containsAny: ["Query rate limit exceeded", "Too many requests"] }
+    outcome: error
+    errorKind: caller
+    message: "rate limited"
+  - when: { containsAny: ["The domain has not been registered.", "Domain not found"] }
+    outcome: free
+  - when: { keyMatchesDomain: "Domain Name" }
+    outcome: registered
+  - default: throw
+extract:
+  handle:      { kv: "Domain ID" }
+  dnssec:      { kv: "DNSSEC" }
+  created:     { kv: "Creation Date", date: iso }
+  updated:     { kv: "Updated Date", date: iso }
+  expiration:  { kv: "Registry Expiry Date", date: iso }
+  nameservers: { kvMulti: "Name Server", transform: [firstToken, lower] }
+  status:      { kvMulti: "Domain Status", transform: [firstToken], map: epp }
+  registrar:
+    name:        { kv: "Sponsoring Registrar" }
+    id:          { kv: "Sponsoring Registrar IANA ID" }
+    whoisServer: { kv: "WHOIS Server" }
+  registrant:
+    org:     { kv: "Registrant Organization" }
+    country: { kv: "Registrant Country" }
+    state:   { kv: "Registrant State/Province" }

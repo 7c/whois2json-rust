@@ -73,6 +73,119 @@ pub fn is_blocked_rdap_404(doc: &Map<String, Value>) -> bool {
     MARKERS.iter().any(|m| joined.contains(m))
 }
 
+/// Parse a numeric HTTP `Retry-After` header value (seconds).
+pub fn parse_retry_after_header(hdr: Option<&str>) -> Option<u64> {
+    let s = hdr?.trim();
+    if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    s.parse::<u64>().ok()
+}
+
+fn collapse_ws(s: &str, max_chars: usize) -> String {
+    let joined = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    joined.chars().take(max_chars).collect()
+}
+
+/// Extract a concise human-readable message from an RDAP HTTP 429 body (JSON or plain text).
+pub fn extract_429_detail(raw_body: &str) -> String {
+    let trimmed = raw_body.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    if let Ok(Value::Object(doc)) = serde_json::from_str::<Value>(trimmed) {
+        let mut parts: Vec<String> = Vec::new();
+        if let Some(t) = doc.get("title").and_then(|v| v.as_str()).map(str::trim).filter(|s| !s.is_empty()) {
+            parts.push(t.to_string());
+        }
+        if let Some(arr) = doc.get("description").and_then(|v| v.as_array()) {
+            for d in arr {
+                if let Some(s) = d.as_str().map(str::trim).filter(|s| !s.is_empty()) {
+                    parts.push(s.to_string());
+                }
+            }
+        }
+        if parts.is_empty() {
+            if let Some(notices) = doc.get("notices").and_then(|v| v.as_array()) {
+                for n in notices {
+                    if let Some(nm) = n.as_object() {
+                        if let Some(t) = nm.get("title").and_then(|v| v.as_str()).map(str::trim).filter(|s| !s.is_empty()) {
+                            parts.push(t.to_string());
+                        }
+                        if let Some(arr) = nm.get("description").and_then(|v| v.as_array()) {
+                            for d in arr {
+                                if let Some(s) = d.as_str().map(str::trim).filter(|s| !s.is_empty()) {
+                                    parts.push(s.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if !parts.is_empty() {
+            return collapse_ws(&parts.join(" — "), 200);
+        }
+    }
+    let low = trimmed.to_ascii_lowercase();
+    if low.starts_with("<!doctype") || low.starts_with("<html") || low.starts_with("<head") {
+        return String::new();
+    }
+    let first_line = trimmed.lines().next().unwrap_or("");
+    collapse_ws(first_line, 200)
+}
+
+/// Offline HTTP 429 attribution: returns `"registry"` when the body reports
+/// server-wide overload/busyness without mentioning client/IP limits, and
+/// `"caller"` otherwise (safe default). Available without the `network` feature.
+pub fn error_kind_429(raw_body: &str) -> &'static str {
+    const CALLER_MARKERS: &[&str] = &[
+        "your ip", "rate limit", "quota", "too many requests from", "client limit", "per-ip", "single ip",
+    ];
+    const REGISTRY_MARKERS: &[&str] = &[
+        "high volume of requests", "server is busy", "temporarily unavailable", "service unavailable", "overloaded", "try again later",
+    ];
+    let detail = extract_429_detail(raw_body);
+    let check = if detail.is_empty() { raw_body } else { &detail };
+    let low = check.to_ascii_lowercase();
+    if CALLER_MARKERS.iter().any(|m| low.contains(m)) {
+        "caller"
+    } else if REGISTRY_MARKERS.iter().any(|m| low.contains(m)) {
+        "registry"
+    } else {
+        "caller"
+    }
+}
+
+/// Build a structured RDAP HTTP 429 error result preserving the response body,
+/// numeric `Retry-After` seconds, and `caller` vs `registry` attribution.
+/// Available without the `network` feature.
+pub fn rate_limited_result(raw_body: &str, retry_after: Option<u64>) -> Map<String, Value> {
+    let detail = extract_429_detail(raw_body);
+    let error_kind = error_kind_429(raw_body);
+    let msg = if detail.is_empty() {
+        "rate limited (HTTP 429)".to_string()
+    } else if error_kind == "registry" {
+        format!("registry busy (HTTP 429): {detail}")
+    } else {
+        format!("rate limited (HTTP 429): {detail}")
+    };
+    let raw = if raw_body.trim().is_empty() {
+        "{\"status\":429}".to_string()
+    } else {
+        raw_body.to_string()
+    };
+    let mut m = Map::new();
+    m.insert("outcome".into(), Value::String("error".into()));
+    m.insert("error".into(), Value::String(msg));
+    m.insert("errorKind".into(), Value::String(error_kind.into()));
+    if let Some(ra) = retry_after {
+        m.insert("retryAfter".into(), Value::Number(ra.into()));
+    }
+    m.insert("raw".into(), Value::String(raw));
+    m
+}
+
 fn remarks_indicate_reserved(rdap: &Map<String, Value>) -> bool {
     const MARKERS: &[&str] = &[
         "domain reserved by",

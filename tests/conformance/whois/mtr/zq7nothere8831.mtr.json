@@ -1,0 +1,9 @@
+{
+  "domain": "zq7nothere8831.mtr",
+  "tld": "mtr",
+  "whoisServer": "whois.nic.mtr",
+  "raw": "The domain has not been registered.\r\n",
+  "expected": {
+    "outcome": "free"
+  }
+}

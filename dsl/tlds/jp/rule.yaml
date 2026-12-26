@@ -20,3 +20,4 @@ extract:
   updated:     { regex: "^\\[(?:Last Updated?|最終更新)\\][ \\t]*(.+)", date: ymd-slash }
   expiration:  { regex: "^(?:\\[(?:Expires on|有効期限)\\][ \\t]*|\\[(?:State|状態)\\][^\\r\\n]*\\()([0-9]{4}/[0-9]{2}/[0-9]{2})", date: ymd-slash }
   nameservers: { regex: "^(?:[a-z]\\.[ \\t]+)?\\[(?:Name Server|ネームサーバ)\\][ \\t]*(\\S+)", transform: [lower] }
+  status:      { regex: "^\\[(?:Status|State|状態|Lock Status|ロック状態)\\][ \\t]*([^\\r\\n(]+)", transform: [trim], map: jp }

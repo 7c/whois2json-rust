@@ -21,6 +21,10 @@ overrides:
     unsupported: true
     errorKind: registry
     note: "rdap.nic.net.ng returns HTTP 404 for registered domains and whois.nic.net.ng is unreachable."
+  es:
+    unsupported: true
+    errorKind: registry
+    note: "whois.nic.es requires an IP-whitelisted contract with Red.es; no public RDAP or WHOIS server."
 
   # Working RDAP servers not yet listed in whoisserver-world
   ch:
@@ -105,6 +109,14 @@ overrides:
     whoisServer: whois.nic.sn
     rule: sn
     note: "rdap.nic.sn returns HTTP 406 / proprietary non-RDAP JSON; routed to whois.nic.sn."
+  ar:
+    whoisServer: whois.nic.ar
+    rule: ar
+    note: "rdap.nic.ar returns an HTML maintenance page on 404 for unregistered domains; routed to whois.nic.ar."
+  mtr:
+    whoisServer: whois.nic.mtr
+    rule: mtr
+    note: "whois.nic.mtr/rdap/ returns HTTP 500 HTML for unregistered domains; routed to whois.nic.mtr."
 
   # Migrated RDAP endpoints synced with live IANA RDAP bootstrap (ahead of whoisserver-world)
   click:

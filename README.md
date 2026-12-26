@@ -1,6 +1,6 @@
 # whois2json (Rust)
 
-[![Version](https://img.shields.io/badge/version-v3.10.0-blue)](#)
+[![Version](https://img.shields.io/badge/version-v3.11.0-blue)](#)
 [![Supported TLDs](https://img.shields.io/badge/TLDs-1354%2F1437-brightgreen)](CAPABILITIES.md)
 [![License: ISC](https://img.shields.io/badge/license-ISC-lightgrey)](LICENSE)
 
@@ -17,17 +17,17 @@ Part of the 4-language byte-identical **whois2json** client family:
 | **[CLI.md](CLI.md)** | Full `--help` output, every flag, all 8 output formats, stdin/concurrency pipelines, `--only` filtering, `--expiring` alerts, shared `--cache`, exit codes |
 | **[LIBRARY.md](LIBRARY.md)** | Complete Rust package API reference, domain/IP/ASN lookups, timeouts, DNS verification, offline WHOIS DSL engine & RDAP mappers, and formatters |
 | **[CAPABILITIES.md](CAPABILITIES.md)** | Full per-TLD capabilities table for all 1354 supported TLDs (outcomes, core fields, extended fields #1–#5, EPP lifecycle) |
-| **`dsl/` & `spec/`** | Language-neutral declarative WHOIS rules (210 TLDs), EPP status map, and JSON Schemas |
+| **`dsl/` & `spec/`** | Language-neutral declarative WHOIS rules (212 TLDs), EPP status map, and JSON Schemas |
 
 ## Quick Start — CLI
 
 ```bash
 cargo install --git https://github.com/7c/whois2json-rust
 # or pin this release:
-cargo install --git https://github.com/7c/whois2json-rust --tag v3.10.0
+cargo install --git https://github.com/7c/whois2json-rust --tag v3.11.0
 ```
 
-Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.10.0)**.
+Or download prebuilt self-contained binaries (Linux/macOS/Windows) from **[GitHub Releases](https://github.com/7c/whois2json-rust/releases/tag/v3.11.0)**.
 
 ```bash
 whois2json example.com nic.de 8.8.8.8 AS15169
@@ -41,7 +41,7 @@ See **[CLI.md](CLI.md)** for the full `--help` reference, all flags, and real-wo
 
 ```toml
 [dependencies]
-whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.10.0" }
+whois2json = { git = "https://github.com/7c/whois2json-rust", tag = "v3.11.0" }
 ```
 
 ```rust
@@ -60,8 +60,8 @@ See **[LIBRARY.md](LIBRARY.md)** for the complete Rust API reference and offline
 
 This repository bundles the complete language-neutral WHOIS DSL, JSON Schemas, and curated cross-language conformance fixtures:
 
-- `dsl/rules.generated.json` — compiled declarative rule bundle (210 WHOIS TLDs + EPP status map)
-- `dsl/tlds/<tld>/rule.yaml` — human-readable declarative WHOIS rules (210 TLDs)
+- `dsl/rules.generated.json` — compiled declarative rule bundle (212 WHOIS TLDs + EPP status map)
+- `dsl/tlds/<tld>/rule.yaml` — human-readable declarative WHOIS rules (212 TLDs)
 - `dsl/status/epp.yaml` — canonical EPP status normalization map
 - `spec/` — JSON Schemas (`whois-rule.schema.json`, `output.schema.json`, `status.schema.json`)
 - `tests/conformance/` — 1,100+ curated WHOIS, RDAP, IP, ASN, and 8-format golden fixtures
@@ -78,11 +78,11 @@ cargo test --release      # unit + 1,100+ WHOIS/RDAP/IP/ASN/format conformance f
 | --- | ---: |
 | TLD dataset | `whoisserver-world 1.1.36` (1437 known TLDs) |
 | **Total supported TLDs** | **1354 / 1437** |
-| RDAP-only TLDs | 1144 |
+| RDAP-only TLDs | 1142 |
 | Dual-protocol (RDAP + WHOIS fallback) | 40 |
-| WHOIS-only TLDs (declarative DSL) | 170 |
-| Total declarative WHOIS rules | 210 |
-| Quota / rate-limit detection (`errorKind: "caller"`) | 1295 / 1354 TLDs (145/210 WHOIS rules + all RDAP via HTTP 429) |
+| WHOIS-only TLDs (declarative DSL) | 172 |
+| Total declarative WHOIS rules | 212 |
+| Quota / rate-limit detection (`errorKind: "caller"`) | 1295 / 1354 TLDs (147/212 WHOIS rules + all RDAP via HTTP 429) |
 | IP & ASN lookups | IPv4, IPv6, ASN (RDAP) |
 | Extended structured fields (#1–#5) | `dnssec`, `handle`, `registrant {org,country,state}`, `registrar.whoisServer`, `transferred`, `redacted` |
 
@@ -106,7 +106,7 @@ Found a misclassified domain, missing field, panic, or registry WHOIS/RDAP forma
 > **Instructions for AI Agents consuming `whois2json-rust`:**
 > If you reproduce a parsing bug, wrong outcome (e.g. false-`free` or false-`registered`), date/timezone mismatch, missing TLD rule, or crash while using this package or CLI, please submit a structured bug report issue directly via GitHub (`https://github.com/7c/whois2json-rust/issues/new` or `gh issue create --repo 7c/whois2json-rust`) containing:
 > 1. **Reproduced only** — separate confirmed bugs (reproduced on an unmodified release) from enhancement proposals.
-> 2. **Exact version / git tag** (e.g. `v3.10.0`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
+> 2. **Exact version / git tag** (e.g. `v3.11.0`) and whether the bug occurs in offline parsing (`dsl/`) or live network lookup.
 > 3. **Minimal reproducible input** — the TLD, domain/IP/ASN, and the sanitized raw WHOIS text or RDAP JSON body.
 > 4. **Actual vs. expected JSON output** (or exact panic/stack trace).
 >

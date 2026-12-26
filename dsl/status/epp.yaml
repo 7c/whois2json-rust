@@ -43,6 +43,7 @@ codes:
 maps:
   epp:
     active: ok
+    OK: ok
   # .ru/.su (whois.tcinet.ru) `state:` field — first token only (REGISTERED, …).
   ru:
     REGISTERED: ok
@@ -80,3 +81,18 @@ maps:
     Active: ok
     Inactive: inactive
     HiddenInWhois: hiddenInWhois
+  # .jp (whois.jprs.jp) [Status]/[State]/[状態] + [Lock Status]/[ロック状態]
+  jp:
+    Active: ok
+    Connected: ok
+    Suspended: serverHold
+    Deleted: pendingDelete
+    To be suspended: pendingDelete
+    DomainTransferLocked: serverTransferProhibited
+    AgentChangeLocked: clientTransferProhibited
+    ServerTransferProhibited: serverTransferProhibited
+    ServerUpdateProhibited: serverUpdateProhibited
+    ServerDeleteProhibited: serverDeleteProhibited
+    ClientTransferProhibited: clientTransferProhibited
+    ClientUpdateProhibited: clientUpdateProhibited
+    ClientDeleteProhibited: clientDeleteProhibited

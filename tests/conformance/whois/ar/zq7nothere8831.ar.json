@@ -1,0 +1,9 @@
+{
+  "domain": "zq7nothere8831.ar",
+  "tld": "ar",
+  "whoisServer": "whois.nic.ar",
+  "raw": "El dominio no se encuentra registrado en NIC Argentina",
+  "expected": {
+    "outcome": "free"
+  }
+}
